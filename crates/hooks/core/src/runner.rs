@@ -93,6 +93,47 @@ fn parse_hook_budget(raw: Option<&str>) -> Duration {
         .min(MAX_HOOK_BUDGET)
 }
 
+/// Environment variable choosing what a hook does when Sondera itself fails.
+///
+/// `closed` denies preventive events when the engine cannot decide (unreachable
+/// server, schema or policy configuration error, timeout). Any other value, or
+/// none, leaves the agent unblocked: `open` is the default.
+pub const FAIL_MODE_ENV: &str = "SONDERA_FAIL_MODE";
+
+/// What a hook does when the engine could not reach a decision.
+///
+/// CONTEXT: operator decision (2026-12-15): a failure of Sondera itself must not
+/// block the agent. This only governs the case where the engine could not decide;
+/// a decision the engine did make (deny, ask) is always honored in both modes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FailMode {
+    /// Let the action proceed when the engine could not decide.
+    Open,
+    /// Deny preventive events when the engine could not decide.
+    Closed,
+}
+
+/// The fail mode for this process, read once from [`FAIL_MODE_ENV`].
+#[must_use]
+pub fn fail_mode() -> FailMode {
+    static MODE: LazyLock<FailMode> =
+        LazyLock::new(|| parse_fail_mode(std::env::var(FAIL_MODE_ENV).ok().as_deref()));
+    *MODE
+}
+
+/// Interpret a raw [`FAIL_MODE_ENV`] value: only `closed` (any case) selects
+/// [`FailMode::Closed`]. Split out so it is testable without touching the process
+/// environment.
+fn parse_fail_mode(raw: Option<&str>) -> FailMode {
+    match raw
+        .map(|value| value.trim().to_ascii_lowercase())
+        .as_deref()
+    {
+        Some("closed") => FailMode::Closed,
+        _ => FailMode::Open,
+    }
+}
+
 /// Resolve a hook command to a response, **failing closed on every error path**.
 ///
 /// The event is read from stdin (as raw JSON), then `connect` and `dispatch`
@@ -377,6 +418,16 @@ mod tests {
         )
         .await;
         assert_eq!(response, "DENY", "a budget overrun must fail closed");
+    }
+
+    #[test]
+    fn fail_mode_is_open_unless_closed_is_asked_for() {
+        assert_eq!(parse_fail_mode(None), FailMode::Open);
+        assert_eq!(parse_fail_mode(Some("")), FailMode::Open);
+        assert_eq!(parse_fail_mode(Some("open")), FailMode::Open);
+        assert_eq!(parse_fail_mode(Some("nonsense")), FailMode::Open);
+        assert_eq!(parse_fail_mode(Some("closed")), FailMode::Closed);
+        assert_eq!(parse_fail_mode(Some(" Closed ")), FailMode::Closed);
     }
 
     #[test]

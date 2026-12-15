@@ -47,7 +47,7 @@ pub enum ConsoleError {
 
     /// Nothing is listening — nearly always a `sondera serve` that is not
     /// running.
-    #[error("could not reach the console at {endpoint} — is `sondera serve` running? ({reason})")]
+    #[error("could not reach the console at {endpoint} — is `sdr serve` running? ({reason})")]
     Unavailable { endpoint: String, reason: String },
 
     /// The console refused the call.

@@ -32,7 +32,7 @@ use std::path::{Path, PathBuf};
 
 use crate::error::{HookResultExt as _, Result};
 
-const BINARY_NAME: &str = "sondera";
+const BINARY_NAME: &str = "sdr";
 
 /// Canonicalize `path`, preferring an ordinary Windows path over the
 /// extended-length verbatim form.
@@ -75,7 +75,7 @@ fn validate(path: PathBuf) -> Option<PathBuf> {
 fn is_sondera_exe(path: &Path) -> bool {
     matches!(
         path.file_name().and_then(|n| n.to_str()),
-        Some(BINARY_NAME) | Some("sondera.exe")
+        Some(BINARY_NAME) | Some("sdr.exe")
     )
 }
 

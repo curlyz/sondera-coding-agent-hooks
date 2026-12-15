@@ -44,7 +44,9 @@ use sondera_harness_client::Agent;
 use sondera_hooks::diagnostics::{hook_debug_enabled, should_warn};
 use sondera_hooks::error::HookError;
 use sondera_hooks::event::HookEvent;
-use sondera_hooks::runner::{catch_hook_panic, hook_budget, read_event_within};
+use sondera_hooks::runner::{
+    FailMode, catch_hook_panic, fail_mode, hook_budget, read_event_within,
+};
 use sondera_hooks::{agent_id, flush_output, output_response};
 
 #[derive(Args, Debug)]
@@ -86,12 +88,51 @@ fn hook_agent(platform: HookPlatform) -> Agent {
     }
 }
 
+/// The degraded response under the configured [`FailMode`] (see
+/// [`sondera_hooks::runner::FAIL_MODE_ENV`]). Every runtime path uses this one;
+/// [`degraded_hook_response`] pins the strict mode for the fail-closed tests.
+fn degraded_for_run(
+    hook: &Command,
+    error: &HookError,
+    diagnostics_enabled: bool,
+    hook_input: Option<&Value>,
+    platform: HookPlatform,
+) -> sondera_hooks::error::Result<HookResponse> {
+    degraded_hook_response_in_mode(
+        hook,
+        error,
+        diagnostics_enabled,
+        hook_input,
+        platform,
+        fail_mode(),
+    )
+}
+
+#[cfg(test)]
 fn degraded_hook_response(
     hook: &Command,
     error: &HookError,
     diagnostics_enabled: bool,
     hook_input: Option<&Value>,
     platform: HookPlatform,
+) -> sondera_hooks::error::Result<HookResponse> {
+    degraded_hook_response_in_mode(
+        hook,
+        error,
+        diagnostics_enabled,
+        hook_input,
+        platform,
+        FailMode::Closed,
+    )
+}
+
+fn degraded_hook_response_in_mode(
+    hook: &Command,
+    error: &HookError,
+    diagnostics_enabled: bool,
+    hook_input: Option<&Value>,
+    platform: HookPlatform,
+    mode: FailMode,
 ) -> sondera_hooks::error::Result<HookResponse> {
     if should_warn(error.category()) {
         eprintln!("{}", error.remediation());
@@ -123,6 +164,17 @@ fn degraded_hook_response(
             category = error.category(),
             "hooks.claude.degraded: fallback path entered"
         );
+    }
+
+    // CONTEXT: reached only when the engine could not decide. In open mode the
+    // agent is not blocked; a decision the engine did make never gets here.
+    if mode == FailMode::Open {
+        if matches!(hook, Command::SessionStart) {
+            return Ok(HookResponse::session_start_with_context(
+                error.fallback_context().to_string(),
+            ));
+        }
+        return Ok(HookResponse::allow());
     }
 
     if let Some(response) = claude_fail_closed_response(hook_name, hook_input, error) {
@@ -241,7 +293,7 @@ pub async fn main(
                 Ok(value) => value,
                 Err(error) => {
                     let response =
-                        degraded_hook_response(&hook, &error, diagnostics_enabled, None, platform)?;
+                        degraded_for_run(&hook, &error, diagnostics_enabled, None, platform)?;
                     output_response(response)?;
                     flush_output();
                     return Ok(());
@@ -263,7 +315,7 @@ pub async fn main(
                     {
                         Ok(harness) => Hooks::new(harness, agent_def, platform),
                         Err(err) => {
-                            return degraded_hook_response(
+                            return degraded_for_run(
                                 &hook,
                                 &HookError::from(err),
                                 diagnostics_enabled,
@@ -335,21 +387,21 @@ pub async fn main(
             .await
             {
                 Ok(Some(Ok(response))) => response,
-                Ok(Some(Err(err))) => degraded_hook_response(
+                Ok(Some(Err(err))) => degraded_for_run(
                     &timeout_hook,
                     &err,
                     diagnostics_enabled,
                     Some(&raw_event_for_degraded),
                     platform,
                 )?,
-                Ok(None) => degraded_hook_response(
+                Ok(None) => degraded_for_run(
                     &timeout_hook,
                     &HookError::Panicked,
                     diagnostics_enabled,
                     Some(&raw_event_for_degraded),
                     platform,
                 )?,
-                Err(_) => degraded_hook_response(
+                Err(_) => degraded_for_run(
                     &timeout_hook,
                     &HookError::BudgetExceeded {
                         budget_secs: hook_budget().as_secs(),
@@ -388,7 +440,7 @@ mod tests {
             "outer hook timeout reason must not claim harness reachability: {reason}"
         );
         assert!(
-            !reason.contains("sondera serve"),
+            !reason.contains("sdr serve"),
             "timeout reason must not steer toward connectivity checks: {reason}"
         );
         assert!(
@@ -449,11 +501,54 @@ mod tests {
                     output
                         .permission_decision_reason
                         .as_deref()
-                        .is_some_and(|reason| reason.contains("sondera serve")),
+                        .is_some_and(|reason| reason.contains("sdr serve")),
                     "deny reason should include an actionable diagnostic step"
                 );
             }
             other => panic!("expected PreToolUse deny output, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn open_mode_lets_the_agent_proceed_when_the_engine_cannot_decide() {
+        let response = degraded_hook_response_in_mode(
+            &Command::PreToolUse,
+            &HookError::Unreachable("transport unavailable".into()),
+            false,
+            None,
+            HookPlatform::ClaudeCode,
+            FailMode::Open,
+        )
+        .expect("open-mode fallback should serialize");
+
+        match response.hook_specific_output.as_ref() {
+            Some(HookSpecificOutput::PreToolUse(output)) => assert_ne!(
+                output.permission_decision,
+                Some(PermissionDecision::Deny),
+                "an engine failure must not deny in open mode"
+            ),
+            None => {}
+            other => panic!("expected no deny output in open mode, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn open_mode_does_not_block_a_user_prompt_or_a_permission_request() {
+        for hook in [Command::UserPromptSubmit, Command::PermissionRequest] {
+            let response = degraded_hook_response_in_mode(
+                &hook,
+                &HookError::ServerRejected("schema".into()),
+                false,
+                None,
+                HookPlatform::ClaudeCode,
+                FailMode::Open,
+            )
+            .expect("open-mode fallback should serialize");
+            let json = serde_json::to_value(&response).expect("serialize response");
+            assert!(
+                json["decision"].is_null() && json["continue"] != false,
+                "open mode must not block {hook:?}: {json}"
+            );
         }
     }
 
@@ -478,7 +573,7 @@ mod tests {
                         .decision
                         .message
                         .as_deref()
-                        .is_some_and(|message| message.contains("sondera serve")),
+                        .is_some_and(|message| message.contains("sdr serve")),
                     "deny message should include an actionable diagnostic step"
                 );
             }
@@ -528,7 +623,7 @@ mod tests {
             response
                 .reason
                 .as_deref()
-                .is_some_and(|reason| reason.contains("sondera serve")),
+                .is_some_and(|reason| reason.contains("sdr serve")),
             "block reason should include an actionable diagnostic step"
         );
         assert!(matches!(
@@ -558,7 +653,7 @@ mod tests {
                 response
                     .reason
                     .as_deref()
-                    .is_some_and(|reason| reason.contains("sondera serve")),
+                    .is_some_and(|reason| reason.contains("sdr serve")),
                 "{command:?} should include actionable diagnostic guidance"
             );
         }
@@ -582,7 +677,7 @@ mod tests {
                 response
                     .stop_reason
                     .as_deref()
-                    .is_some_and(|reason| reason.contains("sondera serve")),
+                    .is_some_and(|reason| reason.contains("sdr serve")),
                 "{command:?} should include actionable diagnostic guidance"
             );
         }

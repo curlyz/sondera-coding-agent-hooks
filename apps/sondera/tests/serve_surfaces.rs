@@ -69,7 +69,7 @@ fn free_addr() -> SocketAddr {
 /// Start `sondera serve` against an empty database and wait for it to listen.
 fn start_server(db: &std::path::Path) -> ServerProcess {
     let addr = free_addr();
-    let child = Command::new(env!("CARGO_BIN_EXE_sondera"))
+    let child = Command::new(env!("CARGO_BIN_EXE_sdr"))
         .args([
             "serve",
             "--addr",

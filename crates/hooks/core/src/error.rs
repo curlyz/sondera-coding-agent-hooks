@@ -154,7 +154,7 @@ impl HookError {
                 "[sondera] Configuration error in ~/.sondera/env. Check file format."
             }
             Self::Unreachable(_) => {
-                "[sondera] Cannot reach Sondera service. Start it with `sondera serve`, or point SONDERA_HARNESS_ENDPOINT at a running one (default http://127.0.0.1:50051)."
+                "[sondera] Cannot reach Sondera service. Start it with `sdr serve`, or point SONDERA_HARNESS_ENDPOINT at a running one (default http://127.0.0.1:50051)."
             }
             Self::ServiceTimeout => {
                 "[sondera] Sondera service timed out while policy adjudication was in progress. The service was reachable; check harness latency/load or contact your admin."
@@ -171,7 +171,7 @@ impl HookError {
             | Self::Context { .. }
             | Self::Io(_)
             | Self::Json(_) => {
-                "[sondera] Sondera service temporarily unavailable. Check that `sondera serve` is running at SONDERA_HARNESS_ENDPOINT, or contact your admin."
+                "[sondera] Sondera service temporarily unavailable. Check that `sdr serve` is running at SONDERA_HARNESS_ENDPOINT, or contact your admin."
             }
         }
     }
@@ -341,14 +341,14 @@ mod tests {
         let message = HookError::BudgetExceeded { budget_secs: 30 }.remediation();
         assert!(message.contains("hook setup latency"));
         assert!(!message.contains("reachable"));
-        assert!(!message.contains("sondera serve"));
+        assert!(!message.contains("sdr serve"));
     }
 
     #[test]
     fn server_rejection_does_not_steer_toward_connectivity() {
         let message = HookError::ServerRejected("schema".into()).remediation();
         assert!(message.contains("server-side"));
-        assert!(!message.contains("sondera serve"));
+        assert!(!message.contains("sdr serve"));
     }
 
     // ── Fallback context ─────────────────────────────────────────────────

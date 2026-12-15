@@ -8,7 +8,7 @@ repository.workspace = true
 description = "Unified Sondera CLI: coding-agent hook adapters and the Sondera server"
 
 [[bin]]
-name = "sondera"
+name = "sdr"
 path = "src/main.rs"
 
 [dependencies]

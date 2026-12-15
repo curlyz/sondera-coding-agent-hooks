@@ -2012,7 +2012,7 @@ mod tests {
             "timeout reason should point at latency/load: {reason}"
         );
         assert!(
-            !reason.contains("sondera serve"),
+            !reason.contains("sdr serve"),
             "timeout reason must not steer toward doctor: {reason}"
         );
         assert!(

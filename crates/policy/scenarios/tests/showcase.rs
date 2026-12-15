@@ -7,8 +7,28 @@ use std::path::{Path, PathBuf};
 
 const CONFIG_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../../.sondera");
 
+/// The folder of the rule `rule`, wherever it is nested: the registry places rules by
+/// category, so the id is the folder name and the depth is not fixed.
+fn find_rule_dir(dir: &Path, rule: &str) -> Option<PathBuf> {
+    for entry in std::fs::read_dir(dir).ok()?.filter_map(Result::ok) {
+        let path = entry.path();
+        if !path.is_dir() {
+            continue;
+        }
+        if path.file_name().is_some_and(|name| name == rule) && path.join("metadata.yaml").is_file()
+        {
+            return Some(path);
+        }
+        if let Some(found) = find_rule_dir(&path, rule) {
+            return Some(found);
+        }
+    }
+    None
+}
+
 fn rule_scenarios(rule: &str) -> Vec<(PathBuf, Scenario)> {
-    let root = Path::new(CONFIG_DIR).join("policies/cedar").join(rule);
+    let root = find_rule_dir(&Path::new(CONFIG_DIR).join("policies/cedar"), rule)
+        .unwrap_or_else(|| panic!("no rule folder with a metadata.yaml named {rule}"));
     let files = discover(&root, true).expect("discover");
     assert!(files.len() >= 3, "{rule} needs at least three scenarios");
     files

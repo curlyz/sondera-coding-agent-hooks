@@ -20,7 +20,7 @@ fn wait_for_exit(child: &mut Child, timeout_message: &str) -> ExitStatus {
 
 #[test]
 fn timed_out_stdin_does_not_keep_the_hook_process_alive() {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_sondera"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_sdr"))
         .args(["hook", "gemini", "before-agent"])
         .env("SONDERA_HOOK_BUDGET_SECS", "1")
         .stdin(Stdio::piped())
@@ -47,7 +47,7 @@ fn timed_out_stdin_does_not_keep_the_hook_process_alive() {
 
 #[test]
 fn output_failure_after_stdin_timeout_does_not_keep_process_alive() {
-    let mut child = Command::new(env!("CARGO_BIN_EXE_sondera"))
+    let mut child = Command::new(env!("CARGO_BIN_EXE_sdr"))
         .args(["hook", "claude", "session-start"])
         .env("SONDERA_HOOK_BUDGET_SECS", "1")
         .stdin(Stdio::piped())

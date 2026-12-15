@@ -609,7 +609,7 @@ mod tests {
             "outer hook timeout reason must not claim harness reachability: {reason}"
         );
         assert!(
-            !reason.contains("sondera serve"),
+            !reason.contains("sdr serve"),
             "timeout reason must not steer toward doctor: {reason}"
         );
         assert!(
@@ -868,7 +868,7 @@ mod tests {
                 response
                     .reason
                     .as_deref()
-                    .is_some_and(|reason| reason.contains("sondera serve")),
+                    .is_some_and(|reason| reason.contains("sdr serve")),
                 "{event_name} should include actionable diagnostic guidance"
             );
         }
@@ -886,7 +886,7 @@ mod tests {
                 response
                     .stop_reason
                     .as_deref()
-                    .is_some_and(|reason| reason.contains("sondera serve")),
+                    .is_some_and(|reason| reason.contains("sdr serve")),
                 "{event_name} should use continue=false with diagnostic guidance"
             );
         }
@@ -1059,7 +1059,7 @@ mod tests {
             "server reason should name the server-side cause: {server_reason}"
         );
         assert!(
-            !server_reason.contains("sondera serve"),
+            !server_reason.contains("sdr serve"),
             "server reason must not steer toward connectivity: {server_reason}"
         );
 
@@ -1081,7 +1081,7 @@ mod tests {
             "RPC timeout reason should name that the service was reachable: {timeout_reason}"
         );
         assert!(
-            !timeout_reason.contains("sondera serve"),
+            !timeout_reason.contains("sdr serve"),
             "timeout reason must not steer toward doctor: {timeout_reason}"
         );
         assert!(
@@ -1111,7 +1111,7 @@ mod tests {
             "hook timeout reason must not claim reachability: {hook_timeout_reason}"
         );
         assert!(
-            !hook_timeout_reason.contains("sondera serve"),
+            !hook_timeout_reason.contains("sdr serve"),
             "hook timeout reason must not steer toward doctor: {hook_timeout_reason}"
         );
         assert!(
@@ -1128,7 +1128,7 @@ mod tests {
         .expect("UserPromptSubmit response");
         let network_reason = network.reason.as_deref().expect("block reason");
         assert!(
-            network_reason.contains("sondera serve"),
+            network_reason.contains("sdr serve"),
             "network reason should retain connectivity guidance: {network_reason}"
         );
     }

@@ -30,7 +30,7 @@ impl Drop for ServerProcess {
 /// proves the console is dialed lazily and cannot gate startup.
 #[test]
 fn mcp_exposes_unary_console_tools_over_stdio() {
-    let child = Command::new(env!("CARGO_BIN_EXE_sondera"))
+    let child = Command::new(env!("CARGO_BIN_EXE_sdr"))
         // Port 1 needs no privileges to *dial* and has nothing behind it.
         .args(["mcp", "--endpoint", "http://127.0.0.1:1"])
         .stdin(Stdio::piped())

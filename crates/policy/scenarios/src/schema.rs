@@ -14,6 +14,11 @@ const DEFAULT_CWD: &str = "/workspace";
 #[serde(deny_unknown_fields)]
 pub struct Scenario {
     pub name: String,
+    /// The plain-language reason for the expected result, shown to a person reading
+    /// the rule: why this event is blocked, or why it looks similar but is allowed.
+    /// The runner ignores it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub why: Option<String>,
     /// A draft documents a rule that is not installed yet. It runs and is
     /// reported, but its failure does not fail a suite.
     #[serde(default)]

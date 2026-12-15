@@ -1804,7 +1804,7 @@ impl ServerHandler for CedarMcpServer {
              fire. The `autoformalize` prompt runs this loop for one intent. The \
              remaining tools are a Cedar scratchpad (load a schema and policies, \
              manage entities, run is_authorized) for trying a policy out by hand. \
-             Agent and trajectory tools read a running `sondera serve` over its \
+             Agent and trajectory tools read a running `sdr serve` over its \
              console API and report what it projects; they are unavailable when \
              none is running, which does not affect the Cedar tools. Live \
              streams and trajectory sparkline batches remain gRPC-only.",
@@ -1961,7 +1961,7 @@ mod tests {
         // The remedy has to survive the trip to the caller: a bare "internal
         // error" would leave a fixable condition looking like a server bug.
         assert!(
-            error.message.contains("sondera serve"),
+            error.message.contains("sdr serve"),
             "the failure should name the server to start, got: {}",
             error.message
         );

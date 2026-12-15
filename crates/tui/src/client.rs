@@ -64,7 +64,7 @@ impl ConsoleClient {
             .await
             .map_err(|e| {
                 ClientError(format!(
-                    "could not reach the console at {endpoint} ({e}) — is `sondera serve` running?"
+                    "could not reach the console at {endpoint} ({e}) — is `sdr serve` running?"
                 ))
             })?;
         Ok(Self {

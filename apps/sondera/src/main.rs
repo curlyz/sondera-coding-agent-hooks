@@ -27,8 +27,8 @@ use tracing_subscriber::fmt::format::FmtSpan;
 
 #[derive(Parser, Debug)]
 #[command(
-    name = "sondera",
-    bin_name = "sondera",
+    name = "sdr",
+    bin_name = "sdr",
     version,
     about = "Unified Sondera CLI: coding-agent hook adapters and the Sondera server"
 )]

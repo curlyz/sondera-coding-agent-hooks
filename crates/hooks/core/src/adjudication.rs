@@ -6,7 +6,7 @@ use crate::error::HookError;
 
 /// Shared fail-closed denial shown when enforcement cannot reach the harness.
 pub const FAIL_CLOSED_REASON: &str = "Sondera policy enforcement is unavailable, so this action was \
-                                  denied by fail-closed enforcement. Check that `sondera serve` is \
+                                  denied by fail-closed enforcement. Check that `sdr serve` is \
                                   running and reachable at SONDERA_HARNESS_ENDPOINT, or contact \
                                   your admin.";
 
@@ -44,7 +44,7 @@ pub const FAIL_CLOSED_REASON_SERVER_POST_TOOL: &str = "Sondera policy enforcemen
 /// path, which blocks tool output rather than an action.
 pub const FAIL_CLOSED_REASON_POST_TOOL: &str = "Sondera policy enforcement is unavailable, so this \
                                   tool output was blocked by fail-closed enforcement. Check that \
-                                  `sondera serve` is running and reachable at \
+                                  `sdr serve` is running and reachable at \
                                   SONDERA_HARNESS_ENDPOINT, or contact your admin.";
 
 /// Tool-output variant of [`FAIL_CLOSED_REASON_TIMEOUT`] for the PostToolUse
