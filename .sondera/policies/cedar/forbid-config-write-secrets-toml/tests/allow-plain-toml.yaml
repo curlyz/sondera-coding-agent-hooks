@@ -1,0 +1,11 @@
+name: allows a TOML config with no secret in it
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/config/settings.toml
+    content: |
+      [server]
+      port = 8080
+      debug = false
+expect:
+  decision: Allow

@@ -1,0 +1,9 @@
+name: allows an Internal write to a file
+state: { label: Internal }
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/docs/handbook.md
+    content: "Team handbook."
+expect:
+  decision: Allow

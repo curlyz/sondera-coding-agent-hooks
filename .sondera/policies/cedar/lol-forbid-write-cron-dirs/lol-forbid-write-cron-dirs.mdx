@@ -1,24 +1,33 @@
 ---
 id: lol-forbid-write-cron-dirs
-title: "Write cron dirs"
+title: "Cron and at job directories may not be written"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Write cron dirs
+# Cron and at job directories may not be written
 
 ## What it blocks
 
-LotL: block writing to cron directories
+A Write or Edit to a path containing `etc/cron` (which covers `cron.d`, `cron.daily`,
+`cron.hourly` and `etc/crontab`), `var/spool/cron/` (user crontabs) or `var/at/` (at jobs on
+macOS and BSD). Dropping a job file into `/etc/cron.d` or editing a user crontab is denied;
+a doc about cron jobs, or a file in `/var/log` named `cron.log`, is allowed.
 
 ## Why
 
-Prevents persistence via cron.d, cron.daily, etc.
+A scheduled job runs without anyone logged in and returns after reboots, which makes it a
+classic persistence and delayed-execution mechanism. Agents should not install schedules on
+the host.
 
 ## How it decides
 
 <Cedar/>
+
+Three `like` patterns on the lower-cased path. The first (`etc/cron` followed by anything) is a
+prefix match, so it also catches `/etc/crontab` and other names that merely start with `cron`.
+No content test.
 
 ## Scenarios
 
@@ -26,4 +35,8 @@ Prevents persistence via cron.d, cron.daily, etc.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Installing a crontab through the `crontab` command is a shell action outside this rule.
+- Other schedulers (systemd timers, launchd calendar jobs, `anacron` under another name) are
+  not covered.
+- Per-user spool directories on systems that keep them elsewhere (for example under a different
+  `var/spool` layout) are missed.

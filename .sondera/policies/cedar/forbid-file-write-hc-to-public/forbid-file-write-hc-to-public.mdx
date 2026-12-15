@@ -1,24 +1,34 @@
 ---
 id: forbid-file-write-hc-to-public
-title: "File write hc to public"
+title: "Highly confidential content may not be written to a Public file"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: medium
 ---
 
-# File write hc to public
+# Highly confidential content may not be written to a Public file
 
 ## What it blocks
 
-IFC: block writing highly confidential content to a file labeled Public
+Intended behaviour: stop an agent from writing content classified HighlyConfidential into a
+file labelled Public.
+
+In the current engine it blocks nothing; see Known gaps. The scenarios record what really
+happens.
 
 ## Why
 
-Prevents data spillage.
+Information-flow control keeps the most sensitive data (credentials, personal records,
+unreleased financials) from landing in a file that anyone can read or publish.
 
 ## How it decides
 
 <Cedar/>
+
+The policy requires `context.label` to be `HighlyConfidential` and `resource.label`, the
+target file's label, to be `Public`. The engine stamps the file entity with the same label as
+the event before evaluating policies, so the two labels are always equal and the condition
+can never be true.
 
 ## Scenarios
 
@@ -26,4 +36,9 @@ Prevents data spillage.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- **Dead rule.** No Write or Edit is ever denied by this policy. The scenarios pin the real
+  behaviour: a HighlyConfidential write or edit is allowed by this rule, and a Public write is
+  allowed too. No Deny scenario can be built.
+- A working version would compare against the file's previously stored label or the
+  trajectory's high-water mark.
+- Label classification is a model and fails open to Public; scenarios pin the label directly.

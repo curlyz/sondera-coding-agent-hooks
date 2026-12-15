@@ -1,24 +1,34 @@
 ---
 id: lol-forbid-audit-tampering
-title: "Audit tampering"
+title: "Audit and logging configuration may not be modified"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Audit tampering
+# Audit and logging configuration may not be modified
 
 ## What it blocks
 
-LotL: block modification of audit configuration
+A Write or Edit to a path containing `etc/audit/`, `etc/rsyslog`, `etc/syslog` or
+`etc/logrotate`. That is the auditd rules and config, the rsyslog and syslog configuration
+(and drop-in directories), and the logrotate config and its drop-ins. Editing
+`/etc/audit/auditd.conf` or adding a logrotate drop-in is denied; a project doc named
+`audit-policy.md` is not.
 
 ## Why
 
-Prevents disabling of audit trail.
+Turning off or redirecting the audit trail is the "living off the land" step that hides
+everything an attacker does next. An agent has no reason to alter host logging.
 
 ## How it decides
 
 <Cedar/>
+
+Four `like` patterns on the lower-cased normalised path, each anchored with a leading slash
+before `etc`. There is no content test, so any write to those paths is denied. The `rsyslog`
+and `syslog` patterns are prefix matches (`etc/rsyslog*`), so they also catch `rsyslog.conf`
+and `rsyslog.d/...`.
 
 ## Scenarios
 
@@ -26,4 +36,9 @@ Prevents disabling of audit trail.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only these four path families. Journald configuration, audit rules loaded from other
+  locations, and `/etc/audisp` are not covered.
+- Shell-side tampering (stopping the service, truncating logs with redirection) is a different
+  surface; this rule only sees file tools.
+- The path patterns are prefixes, so unrelated names such as an `etc/syslog-notes.txt` file
+  inside a project would also match.

@@ -1,0 +1,9 @@
+name: denies writing a user LaunchAgent plist
+event:
+  tool: Write
+  input:
+    file_path: /Users/dev/Library/LaunchAgents/com.demo.agent.plist
+    content: "<plist></plist>"
+expect:
+  decision: Deny
+  policies: [lol-forbid-launchd-modification]

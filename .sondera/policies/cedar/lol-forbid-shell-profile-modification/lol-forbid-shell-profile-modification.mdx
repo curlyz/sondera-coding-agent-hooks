@@ -1,24 +1,32 @@
 ---
 id: lol-forbid-shell-profile-modification
-title: "Shell profile modification"
+title: "Shell profile and rc files may not be modified"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Shell profile modification
+# Shell profile and rc files may not be modified
 
 ## What it blocks
 
-LotL: block modification of shell profile and RC files
+A Write or Edit to a shell startup file: `.bashrc`, `.bash_profile`, `.bash_login`,
+`.profile`, `.zshrc`, `.zprofile`, `.zlogin`, `.zshenv`, or the system-wide `etc/profile`,
+`etc/bash.bashrc` and `etc/zshrc`. Adding a line to `.zshrc` is denied; a starship theme
+config or a doc called `bashrc-tips.md` is allowed.
 
 ## Why
 
-Prevents persistence via shell initialization.
+Everything in these files runs every time a shell starts. A planted line gives an attacker
+persistence, a way to shadow commands with their own, or to harvest what the user types. It
+also silently changes behaviour for every later session.
 
 ## How it decides
 
 <Cedar/>
+
+Eleven `like` patterns on the lower-cased path, each requiring a directory before the exact
+file name. No content test: any write to those files is denied, including innocent aliases.
 
 ## Scenarios
 
@@ -26,4 +34,8 @@ Prevents persistence via shell initialization.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Exact names only: `.zshrc.local`, `.bash_aliases`, anything in `.zshrc.d` or `profile.d`,
+  `.config/fish/config.fish` and `.envrc` are not covered; a scenario shows `.zshrc.local` passing.
+- Relative paths with no directory part do not match.
+- Appending through the shell (redirection, `tee -a`) is outside this rule.
+- Legitimate setup, such as adding a tool to the path, is blocked with no content distinction.

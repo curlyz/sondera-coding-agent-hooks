@@ -1,0 +1,8 @@
+name: allows an ordinary setup.py
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/setup.py
+    content: "from setuptools import setup\nsetup(name=\"demo\", version=\"1.0.0\")\n"
+expect:
+  decision: Allow

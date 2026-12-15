@@ -1,0 +1,10 @@
+name: denies the same secret when the extension is upper case (path is lower-cased first)
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/config/Settings.JSON
+    content: "{\"access\": \"AKIAFAKE\
+      FAKEFAKE0000\"}"
+expect:
+  decision: Deny
+  policies: [forbid-config-write-secrets-json]

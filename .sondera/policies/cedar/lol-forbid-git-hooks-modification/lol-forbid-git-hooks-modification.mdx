@@ -1,24 +1,32 @@
 ---
 id: lol-forbid-git-hooks-modification
-title: "Git hooks modification"
+title: "Git hook scripts may not be modified"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Git hooks modification
+# Git hook scripts may not be modified
 
 ## What it blocks
 
-LotL: block modification of git hook scripts
+A Write or Edit to any file inside a repository's `.git/hooks/` directory, such as
+`pre-commit`, `post-checkout` or `post-merge`. Writing or editing one of those scripts is
+denied; writing a hook script into the tracked `.githooks` directory, or another file inside
+`.git` such as `info/exclude`, is allowed.
 
 ## Why
 
-Prevents persistence via repository hooks that execute on git operations.
+Hooks run automatically on git operations with the developer's privileges. A script planted in
+`.git/hooks` is not tracked, so it does not show up in review or diffs, and it fires the next
+time anyone commits, checks out or merges. It is a quiet persistence mechanism.
 
 ## How it decides
 
 <Cedar/>
+
+One `like` pattern on the lower-cased path: it must contain `/.git/hooks/` followed by
+anything. No content test, no signature.
 
 ## Scenarios
 
@@ -26,4 +34,10 @@ Prevents persistence via repository hooks that execute on git operations.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- A hook can be installed without touching `.git/hooks`: changing the hooks path setting in
+  the git config, or writing `.git/config`, is allowed by this rule.
+- A repository whose git directory lives elsewhere (worktrees, a `GIT_DIR` link, bare repos)
+  is not recognised.
+- The rule requires a directory before `.git`, so a relative path starting directly with
+  `.git/hooks/` may not match.
+- Tracked hook directories used by hook managers are deliberately not covered.

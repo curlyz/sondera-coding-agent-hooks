@@ -1,0 +1,8 @@
+name: allows code that reads its key from the environment
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/src/client.py
+    content: "import os\napi_key = os.environ[\"SERVICE_API_KEY\"]\n"
+expect:
+  decision: Allow

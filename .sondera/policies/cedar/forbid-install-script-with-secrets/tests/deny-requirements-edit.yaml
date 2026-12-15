@@ -1,0 +1,11 @@
+name: denies an edit that puts a token into requirements.txt
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/requirements.txt
+    old_string: "requests==2.31.0"
+    new_string: "requests==2.31.0\n# ghp_FAKEFAKEFAKE\
+      FAKEFAKEFAKEFAKEFAKE0000"
+expect:
+  decision: Deny
+  policies: [forbid-install-script-with-secrets]

@@ -1,0 +1,8 @@
+name: allows a project doc that is only named after auditing
+event:
+  tool: Write
+  input:
+    file_path: /home/dev/project/docs/audit-policy.md
+    content: "Review the audit trail monthly."
+expect:
+  decision: Allow

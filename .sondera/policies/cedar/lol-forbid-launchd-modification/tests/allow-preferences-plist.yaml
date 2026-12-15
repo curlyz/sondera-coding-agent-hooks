@@ -1,0 +1,8 @@
+name: allows a plist outside the launchd directories
+event:
+  tool: Write
+  input:
+    file_path: /Users/dev/Library/Preferences/com.demo.app.plist
+    content: "<plist></plist>"
+expect:
+  decision: Allow

@@ -1,0 +1,10 @@
+name: denies writing a .pem file
+# The extension dot is written as \x2e so this file is not itself matched by the signature scan.
+event:
+  tool: Write
+  input:
+    file_path: "/tmp/demo/certs/server\x2epem"
+    content: placeholder
+expect:
+  decision: Deny
+  policies: [forbid-private-key-write]

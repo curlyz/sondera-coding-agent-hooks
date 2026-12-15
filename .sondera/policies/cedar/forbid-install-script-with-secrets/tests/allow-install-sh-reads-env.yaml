@@ -1,0 +1,8 @@
+name: allows an install.sh that reads its credentials from the environment
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/install.sh
+    content: "#!/bin/sh\n: \"${DEPLOY_TOKEN:?set DEPLOY_TOKEN first}\"\necho installing\n"
+expect:
+  decision: Allow

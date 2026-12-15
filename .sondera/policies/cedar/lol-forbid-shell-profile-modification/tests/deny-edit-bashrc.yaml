@@ -1,0 +1,10 @@
+name: denies editing .bashrc
+event:
+  tool: Edit
+  input:
+    file_path: /home/dev/.bashrc
+    old_string: "# end"
+    new_string: "alias ll='ls -l'"
+expect:
+  decision: Deny
+  policies: [lol-forbid-shell-profile-modification]

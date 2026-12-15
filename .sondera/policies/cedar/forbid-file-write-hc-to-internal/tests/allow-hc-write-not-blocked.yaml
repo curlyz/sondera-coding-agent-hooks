@@ -1,0 +1,11 @@
+name: a HighlyConfidential write is not blocked, because the file gets the same label as the event
+# Documents the real behaviour: the target file is stamped with the event's own label, so
+# "HighlyConfidential event into an Internal file" cannot be built. See Known gaps in the .mdx.
+state: { label: HighlyConfidential }
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/notes/plan.md
+    content: "Restructuring plan."
+expect:
+  decision: Allow

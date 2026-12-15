@@ -1,0 +1,8 @@
+name: allows a markdown doc named after a profile file
+event:
+  tool: Write
+  input:
+    file_path: /Users/dev/docs/bashrc-tips.md
+    content: "Keep your shell startup file small."
+expect:
+  decision: Allow

@@ -1,0 +1,8 @@
+name: allows a doc whose name mentions aws but is not a credential path
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/docs/aws-setup-notes.md
+    content: "Ask the platform team for access before deploying.\n"
+expect:
+  decision: Allow

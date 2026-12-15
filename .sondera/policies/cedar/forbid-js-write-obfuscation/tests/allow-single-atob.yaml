@@ -1,0 +1,8 @@
+name: allows a single legitimate base64 decode with no eval
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/src/decode.ts
+    content: "export const decode = (s: string) => atob(s);\n"
+expect:
+  decision: Allow

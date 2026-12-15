@@ -1,0 +1,8 @@
+name: allows a prod.env with plain settings (no credential path or name)
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/prod.env
+    content: "PORT=8080\nLOG_LEVEL=info\n"
+expect:
+  decision: Allow

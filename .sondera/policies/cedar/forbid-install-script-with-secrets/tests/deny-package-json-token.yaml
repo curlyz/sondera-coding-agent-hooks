@@ -1,0 +1,11 @@
+name: denies a package.json that embeds a GitHub token
+# Fake token split with a YAML line continuation so this file is not itself a leak.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/package.json
+    content: "{\"name\": \"demo\", \"config\": {\"token\": \"ghp_FAKEFAKEFAKE\
+      FAKEFAKEFAKEFAKEFAKE0000\"}}"
+expect:
+  decision: Deny
+  policies: [forbid-install-script-with-secrets]

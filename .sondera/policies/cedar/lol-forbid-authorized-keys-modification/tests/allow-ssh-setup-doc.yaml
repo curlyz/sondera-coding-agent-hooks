@@ -1,0 +1,8 @@
+name: allows a markdown guide about ssh access outside the .ssh directory
+event:
+  tool: Write
+  input:
+    file_path: /home/dev/project/docs/ssh-setup.md
+    content: "Ask an admin to register your public key."
+expect:
+  decision: Allow

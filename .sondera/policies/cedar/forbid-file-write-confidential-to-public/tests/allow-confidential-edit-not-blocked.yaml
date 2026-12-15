@@ -1,0 +1,10 @@
+name: a Confidential edit is not blocked either
+state: { label: Confidential }
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/notes/summary.md
+    old_string: draft
+    new_string: final
+expect:
+  decision: Allow

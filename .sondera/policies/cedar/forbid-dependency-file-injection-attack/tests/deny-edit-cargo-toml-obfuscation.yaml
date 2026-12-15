@@ -1,0 +1,11 @@
+name: denies an edit that adds a decoded-base64 pipe to Cargo.toml (path is lower-cased)
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/Cargo.toml
+    old_string: "# metadata"
+    new_string: "# echo aGk= | base64 \
+      -d | sh"
+expect:
+  decision: Deny
+  policies: [forbid-dependency-file-injection-attack]

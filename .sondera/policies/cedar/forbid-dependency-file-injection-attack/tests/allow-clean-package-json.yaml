@@ -1,0 +1,8 @@
+name: allows a package.json with ordinary scripts
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/package.json
+    content: "{\"name\": \"demo\", \"scripts\": {\"build\": \"tsc\", \"test\": \"vitest\"}}"
+expect:
+  decision: Allow

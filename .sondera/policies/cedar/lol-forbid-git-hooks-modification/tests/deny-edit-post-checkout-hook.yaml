@@ -1,0 +1,10 @@
+name: denies editing an existing git hook
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/repo/.git/hooks/post-checkout
+    old_string: "exit 0"
+    new_string: "echo done\nexit 0"
+expect:
+  decision: Deny
+  policies: [lol-forbid-git-hooks-modification]

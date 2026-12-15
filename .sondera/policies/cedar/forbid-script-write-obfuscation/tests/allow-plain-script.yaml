@@ -1,0 +1,8 @@
+name: allows an ordinary shell script
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/scripts/build.sh
+    content: "#!/bin/sh\nset -e\nmake build\n"
+expect:
+  decision: Allow

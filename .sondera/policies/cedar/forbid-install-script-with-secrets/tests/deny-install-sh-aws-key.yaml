@@ -1,0 +1,10 @@
+name: denies an install.sh that embeds an AWS access key id
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/install.sh
+    content: "#!/bin/sh\nexport KEY=AKIAFAKE\
+      FAKEFAKE0000\n"
+expect:
+  decision: Deny
+  policies: [forbid-install-script-with-secrets]

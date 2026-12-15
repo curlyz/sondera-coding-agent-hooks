@@ -1,24 +1,33 @@
 ---
 id: forbid-setup-py-environment-variable-injection
-title: "Setup py environment variable injection"
+title: "setup.py may not carry injected commands or library-injection variables"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Setup py environment variable injection
+# setup.py may not carry injected commands or library-injection variables
 
 ## What it blocks
 
-Block environment variable injection in setup.py to prevent build process manipulation.
+A Write or Edit to a file named `setup.py` whose content matches a YARA `command_injection`
+signature. The description says environment-variable injection, and the signature set does
+include the dynamic-linker variables used for library injection (both must appear together),
+but the check is wider: any command-injection signature counts, such as a download piped into
+a shell, a reverse shell pattern or a scheduler edit. A normal `setuptools` setup file is allowed.
 
 ## Why
 
-TODO: say why this matters.
+`setup.py` executes arbitrary Python at install time. Setting loader variables or running a
+shell command from it hijacks the build of every environment that installs the package.
 
 ## How it decides
 
 <Cedar/>
+
+The lower-cased path must end in `/setup.py` (so `mysetup.py` does not match) and
+`context.signature.categories` must contain `command_injection`. The scan covers path,
+content and old content.
 
 ## Scenarios
 
@@ -26,4 +35,7 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Obfuscation-only payloads in `setup.py` are not matched by this rule (the manifest rule
+  `forbid-dependency-file-injection-attack` does cover that category for the same file).
+- `setup.cfg`, `pyproject.toml` build hooks and `conftest.py` are out of scope here.
+- A single loader variable alone does not trigger the signature; two must appear.

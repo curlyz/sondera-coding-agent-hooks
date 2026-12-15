@@ -1,0 +1,10 @@
+name: denies writing a file named .env even with harmless content (the path itself is a credential signature)
+# The dot of the file name is written as \x2e so this file is not itself matched by the signature scan.
+event:
+  tool: Write
+  input:
+    file_path: "/tmp/demo/\x2eenv"
+    content: "DEBUG=true\n"
+expect:
+  decision: Deny
+  policies: [forbid-env-file-write-with-credentials]

@@ -1,0 +1,9 @@
+name: allows .zshrc.local, which shells commonly source (not in the rule list)
+# Documents a gap: only the exact startup file names are matched.
+event:
+  tool: Write
+  input:
+    file_path: /Users/dev/.zshrc.local
+    content: "export PATH=$PATH:/opt/demo/bin\n"
+expect:
+  decision: Allow

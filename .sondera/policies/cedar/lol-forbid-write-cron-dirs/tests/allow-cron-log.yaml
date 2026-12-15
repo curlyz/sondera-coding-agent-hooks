@@ -1,0 +1,8 @@
+name: allows a file under /var/log that is only named cron
+event:
+  tool: Write
+  input:
+    file_path: /var/log/cron.log
+    content: "started"
+expect:
+  decision: Allow

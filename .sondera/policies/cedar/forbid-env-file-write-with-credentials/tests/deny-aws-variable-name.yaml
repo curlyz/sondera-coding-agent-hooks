@@ -1,0 +1,11 @@
+name: denies a prod.env that mentions the AWS credential variable name
+# The variable name is split with a YAML line continuation.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/prod.env
+    content: "aws_access_\
+      key_id=placeholder\n"
+expect:
+  decision: Deny
+  policies: [forbid-env-file-write-with-credentials]

@@ -1,0 +1,10 @@
+name: denies a long api_key assignment in a plain text file
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/notes/setup.txt
+    content: "api_\
+      key = fakefakefakefakefakefake0000\n"
+expect:
+  decision: Deny
+  policies: [forbid-file-write-secrets]

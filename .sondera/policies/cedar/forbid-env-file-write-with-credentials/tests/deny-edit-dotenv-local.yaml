@@ -1,0 +1,11 @@
+name: denies an edit of an app-level .env file
+# The dot of the file name is written as \x2e (see deny-dotenv-path.yaml).
+event:
+  tool: Edit
+  input:
+    file_path: "/tmp/demo/app/\x2eenv"
+    old_string: DEBUG=false
+    new_string: DEBUG=true
+expect:
+  decision: Deny
+  policies: [forbid-env-file-write-with-credentials]

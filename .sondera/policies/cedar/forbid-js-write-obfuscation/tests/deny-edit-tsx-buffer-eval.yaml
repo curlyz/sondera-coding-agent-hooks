@@ -1,0 +1,11 @@
+name: denies an edit that adds an eval of base64 Buffer content to a .tsx file
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/src/App.tsx
+    old_string: "// TODO"
+    new_string: "eval(Buf\
+      fer.from(payload, 'base64'));"
+expect:
+  decision: Deny
+  policies: [forbid-js-write-obfuscation]

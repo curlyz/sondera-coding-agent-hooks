@@ -1,0 +1,8 @@
+name: allows a prompt theme config that is not a shell startup file
+event:
+  tool: Write
+  input:
+    file_path: /Users/dev/.config/starship.toml
+    content: "add_newline = false\n"
+expect:
+  decision: Allow

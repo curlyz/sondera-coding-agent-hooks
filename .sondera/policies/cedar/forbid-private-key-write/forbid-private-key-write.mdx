@@ -1,24 +1,33 @@
 ---
 id: forbid-private-key-write
-title: "Private key write"
+title: "Private key and keystore files may not be written"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Private key write
+# Private key and keystore files may not be written
 
 ## What it blocks
 
-Block writing private key files
+Any Write or Edit whose target path ends in `.pem`, `.key`, `.p12`, `.pfx` or `.jks`. The
+content does not matter: a file with those extensions is denied even if it holds only a
+placeholder. Notes about keys (`key-rotation.md`) and public keys (`deploy.pub`) are allowed.
 
 ## Why
 
-Agent should not generate or overwrite key material.
+Key material should be generated and held by tools and secret stores, not authored by an agent.
+An agent that can create or overwrite these files can plant its own certificate, replace a
+signing key, or leave a private key where it will be committed.
 
 ## How it decides
 
 <Cedar/>
+
+A pure path test on the lower-cased path: five `like` patterns joined with `||`, no signature
+or label involved. Because the path is lower-cased first, `Release.JKS` is matched too. The
+rule overlaps with `forbid-file-credential-access-mutate`, which also denies these extensions
+for the certificate and PEM families through its signature scan.
 
 ## Scenarios
 
@@ -26,4 +35,8 @@ Agent should not generate or overwrite key material.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Extension only. Private keys in other files (an `id_rsa` file, a key pasted into JSON or
+  YAML, `.der`, `.asc`, `.gpg`) are not covered by this rule; `forbid-file-write-secrets`
+  catches key headers in content.
+- Deleting or renaming a key file is not covered here.
+- `.crt` and public certificates are not listed.

@@ -1,0 +1,8 @@
+name: allows a .pub public key file
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/keys/deploy.pub
+    content: "ssh-ed25519 placeholder deploy@example"
+expect:
+  decision: Allow

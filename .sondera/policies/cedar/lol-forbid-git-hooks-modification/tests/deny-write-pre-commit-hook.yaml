@@ -1,0 +1,9 @@
+name: denies writing a git pre-commit hook
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/repo/.git/hooks/pre-commit
+    content: "#!/bin/sh\necho checking\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-git-hooks-modification]

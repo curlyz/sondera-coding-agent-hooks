@@ -1,0 +1,9 @@
+name: allows /etc/sudoers.bak (only the exact file and the .d directory are matched)
+# Documents a gap: neighbours such as backups of the file are not covered.
+event:
+  tool: Write
+  input:
+    file_path: /etc/sudoers.bak
+    content: "backup"
+expect:
+  decision: Allow

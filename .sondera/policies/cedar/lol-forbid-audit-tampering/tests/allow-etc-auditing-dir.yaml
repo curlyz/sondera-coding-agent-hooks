@@ -1,0 +1,8 @@
+name: allows a directory whose name only starts with "audit" (etc/auditing/, not etc/audit/)
+event:
+  tool: Write
+  input:
+    file_path: /home/dev/project/etc/auditing/notes.txt
+    content: "notes"
+expect:
+  decision: Allow

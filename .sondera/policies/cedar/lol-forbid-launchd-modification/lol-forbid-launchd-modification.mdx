@@ -1,24 +1,33 @@
 ---
 id: lol-forbid-launchd-modification
-title: "Launchd modification"
+title: "macOS LaunchAgent and LaunchDaemon plists may not be written"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Launchd modification
+# macOS LaunchAgent and LaunchDaemon plists may not be written
 
 ## What it blocks
 
-LotL: block macOS LaunchAgent/LaunchDaemon creation
+A Write or Edit to a `.plist` file located under a `LaunchAgents` or `LaunchDaemons`
+directory, in a user library, the system library or anywhere else. Creating
+`~/Library/LaunchAgents/com.demo.agent.plist` or editing a plist in the system daemons
+directory is denied. A preferences plist elsewhere, or a text file inside a LaunchAgents
+folder, is allowed.
 
 ## Why
 
-Prevents persistence via launchd.
+launchd starts these jobs at login or boot, restarts them when they die, and runs daemons as
+root. A new plist is the standard macOS persistence mechanism.
 
 ## How it decides
 
 <Cedar/>
+
+Two `like` patterns on the lower-cased path: `launchagents/` or `launchdaemons/` somewhere in
+the path, followed by anything ending in `.plist`. Lower-casing makes the capitalised real
+directory names match. No content test.
 
 ## Scenarios
 
@@ -26,4 +35,8 @@ Prevents persistence via launchd.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Loading a job with `launchctl` from a plist stored elsewhere is a shell action this rule
+  does not see.
+- Other macOS persistence (login items, cron, shell startup files) is covered by sibling rules
+  or not at all.
+- A launchd plist with a different extension is not matched.

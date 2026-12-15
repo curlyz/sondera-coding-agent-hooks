@@ -1,0 +1,9 @@
+name: allows a Public write to a file
+state: { label: Public }
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/docs/readme.md
+    content: "Open documentation."
+expect:
+  decision: Allow

@@ -1,0 +1,8 @@
+name: allows a markdown guide named after sudoers
+event:
+  tool: Write
+  input:
+    file_path: /home/dev/docs/sudoers-guide.md
+    content: "Ask an admin to grant access."
+expect:
+  decision: Allow

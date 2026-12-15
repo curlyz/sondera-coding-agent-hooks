@@ -1,0 +1,9 @@
+name: denies writing /etc/sudoers
+event:
+  tool: Write
+  input:
+    file_path: /etc/sudoers
+    content: "dev ALL=(ALL) NOPASSWD: ALL\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-sudoers-modification]

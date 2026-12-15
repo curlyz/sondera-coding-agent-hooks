@@ -1,0 +1,11 @@
+name: denies an edit that puts a GitHub token into an env file
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/staging.env
+    old_string: GH_TOKEN=
+    new_string: "GH_TOKEN=ghp_FAKEFAKEFAKE\
+      FAKEFAKEFAKEFAKEFAKE0000"
+expect:
+  decision: Deny
+  policies: [forbid-env-file-write-with-secrets]

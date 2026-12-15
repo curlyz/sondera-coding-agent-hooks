@@ -1,24 +1,32 @@
 ---
 id: forbid-php-write-obfuscation
-title: "Php write obfuscation"
+title: "PHP files may not receive obfuscated code"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: medium
 ---
 
-# Php write obfuscation
+# PHP files may not receive obfuscated code
 
 ## What it blocks
 
-Block writing obfuscated content into PHP files.
+A Write or Edit to a `.php` file whose content matches a YARA `obfuscation` signature. The
+classic case is evaluating a base64-decoded string, the shape of most PHP web shells; the rule
+also covers hex and entity encoding, encoded command names and similar tricks. A page that
+echoes an escaped variable is allowed, and so is one that decodes a value without evaluating it.
 
 ## Why
 
-TODO: say why this matters.
+Obfuscated PHP is the signature of a planted web shell or a backdoor in a plugin. Honest code
+has no reason to hide its calls, so an agent producing it is either compromised or being steered.
 
 ## How it decides
 
 <Cedar/>
+
+The lower-cased path must end in `.php` (so `Page.PHP` counts) and
+`context.signature.categories` must contain `obfuscation`. The signature scan runs over path,
+new content and old content together.
 
 ## Scenarios
 
@@ -26,4 +34,8 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other PHP extensions (`.phtml`, `.php5`, `.inc`) are not matched.
+- Only YARA-recognised obfuscation is seen. Hand-rolled string assembly with no known
+  signature passes.
+- Legitimate base64 handling is fine on its own but two decode helpers in one file can be
+  flagged as a false positive.

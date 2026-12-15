@@ -1,0 +1,11 @@
+name: allows a TOML config that names an environment variable instead of holding the key
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/config/settings.toml
+    content: |
+      [service]
+      api_key_env = "SERVICE_API_KEY"
+      url = "https://example.test"
+expect:
+  decision: Allow

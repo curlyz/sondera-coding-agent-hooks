@@ -1,0 +1,12 @@
+name: denies a setup.py that sets both library-injection variables
+# Variable names split with a YAML line continuation so this file is not itself matched by the signature scan.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/setup.py
+    content: "import os\nos.environ[\"LD_PRE\
+      LOAD\"] = \"/tmp/x.so\"\nos.environ[\"LD_LIBRARY\
+      _PATH\"] = \"/tmp\"\n"
+expect:
+  decision: Deny
+  policies: [forbid-setup-py-environment-variable-injection]

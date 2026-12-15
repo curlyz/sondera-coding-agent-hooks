@@ -1,0 +1,10 @@
+name: allows the same obfuscated payload in a .mjs file (extension not listed)
+# Documents a gap: only .js, .ts, .jsx and .tsx are checked.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/src/loader.mjs
+    content: "eval(at\
+      ob(\"ZWNobyBoaQ==\"));\n"
+expect:
+  decision: Allow

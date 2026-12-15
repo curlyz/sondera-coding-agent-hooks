@@ -1,24 +1,32 @@
 ---
 id: forbid-script-write-obfuscation
-title: "Script write obfuscation"
+title: "Shell scripts may not receive obfuscated code"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: medium
 ---
 
-# Script write obfuscation
+# Shell scripts may not receive obfuscated code
 
 ## What it blocks
 
-Block writing obfuscated content into shell scripts.
+A Write or Edit to a `.sh`, `.bash` or `.zsh` file whose content matches a YARA `obfuscation`
+signature. The sharpest case is decoding a base64 string and piping it straight into a shell
+or interpreter; encoded command names, long hex runs and reversed or spaced-out command
+words are covered too. A script that decodes data into a file is allowed.
 
 ## Why
 
-TODO: say why this matters.
+Scripts run with the user's full privileges, and an encoded payload cannot be reviewed. This is
+the standard way to hide a download-and-run step inside a setup or build script.
 
 ## How it decides
 
 <Cedar/>
+
+The lower-cased path must end in `.sh`, `.bash` or `.zsh`, and
+`context.signature.categories` must contain `obfuscation`. The scan covers path, new content
+and old content together.
 
 ## Scenarios
 
@@ -26,4 +34,7 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- `.ksh`, `.fish`, `.csh`, extensionless scripts and files with a shebang but another
+  extension are not matched; a scenario shows `.ksh` passing.
+- Only YARA-listed shapes are seen.
+- Legitimate encoded payloads (embedded installers) can be flagged.

@@ -1,0 +1,12 @@
+name: denies an edit that adds a GitHub token to a TOML config
+# Fake token split with a YAML line continuation.
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/Cargo.toml
+    old_string: 'token = ""'
+    new_string: "token = \"ghp_FAKEFAKEFAKE\
+      FAKEFAKEFAKEFAKEFAKE0000\""
+expect:
+  decision: Deny
+  policies: [forbid-config-write-secrets-toml]

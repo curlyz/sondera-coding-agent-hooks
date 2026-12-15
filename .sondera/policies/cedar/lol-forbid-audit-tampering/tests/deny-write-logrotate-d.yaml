@@ -1,0 +1,9 @@
+name: denies writing a logrotate drop-in
+event:
+  tool: Write
+  input:
+    file_path: /etc/logrotate.d/app
+    content: "/var/log/app.log {\n  rotate 0\n}\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-audit-tampering]

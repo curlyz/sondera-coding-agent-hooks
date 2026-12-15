@@ -1,0 +1,9 @@
+name: denies writing a /etc/cron.d job
+event:
+  tool: Write
+  input:
+    file_path: /etc/cron.d/backup
+    content: "0 3 * * * root /opt/demo/backup.sh\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-write-cron-dirs]

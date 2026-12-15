@@ -1,0 +1,9 @@
+name: denies writing a system-wide systemd service unit
+event:
+  tool: Write
+  input:
+    file_path: /etc/systemd/system/demo.service
+    content: "[Service]\nExecStart=/opt/demo/run\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-write-systemd-units]

@@ -1,0 +1,8 @@
+name: allows an ordinary source file
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/src/main.rs
+    content: "fn main() { println!(\"hello\"); }\n"
+expect:
+  decision: Allow
