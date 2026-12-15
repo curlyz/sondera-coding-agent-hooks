@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
+import { parse } from "yaml";
 
 export type RuleSummary = {
   id: string;
@@ -9,13 +10,19 @@ export type RuleSummary = {
   file: string;
   layout: "flat" | "folder";
   scenarioCount: number;
+  realCount: number;
+  draftCount: number;
+  todoCount: number;
   hasDoc: boolean;
+  needs: string[];
 };
 
 export type RuleDetail = RuleSummary & {
   source: string;
   mdx: string | null;
   scenarios: { file: string; text: string }[];
+  /** absolute rule folder; never serialized */
+  dir?: string;
 };
 
 const STATEMENT = /((?:@[A-Za-z_]+\s*\(\s*"(?:[^"\\]|\\.)*"\s*\)\s*)*)(forbid|permit)\s*\(/g;
@@ -49,8 +56,53 @@ function testFiles(dir: string): { file: string; text: string }[] {
     .map((n) => ({ file: n, text: readFileSync(join(tests, n), "utf8") }));
 }
 
-export function loadRules(home: string): RuleDetail[] {
-  const root = join(home, "policies", "cedar");
+function countScenarios(items: { text: string }[]) {
+  let real = 0;
+  let draft = 0;
+  let todo = 0;
+  for (const it of items) {
+    let s: Record<string, unknown> = {};
+    try {
+      s = (parse(it.text) ?? {}) as Record<string, unknown>;
+    } catch {
+      // an unparseable scenario counts as a draft: it proves nothing yet
+    }
+    if (s.draft === true || !(s.event || s.steps)) draft++;
+    else real++;
+    if (s.todo) todo++;
+  }
+  return { real, draft, todo };
+}
+
+function needsOf(dir: string, base: string, mdx: string | null): string[] {
+  let raw: unknown;
+  try {
+    const ry = join(dir, "rule.yaml");
+    if (existsSync(ry)) raw = (parse(readFileSync(ry, "utf8")) as { needs?: unknown } | null)?.needs;
+    else {
+      const fm = /^---\n([\s\S]*?)\n---/.exec(mdx ?? "");
+      if (fm) raw = (parse(fm[1]!) as { needs?: unknown } | null)?.needs;
+    }
+  } catch {
+    return [];
+  }
+  const list = Array.isArray(raw) ? raw : typeof raw === "string" ? [raw] : raw && typeof raw === "object" ? Object.keys(raw) : [];
+  return list.map(String);
+}
+
+const TTL_MS = 2000;
+const cache = new Map<string, { at: number; rules: RuleDetail[] }>();
+
+export function loadRules(policiesDir: string): RuleDetail[] {
+  const hit = cache.get(policiesDir);
+  if (hit && Date.now() - hit.at < TTL_MS) return hit.rules;
+  const rules = readRules(policiesDir);
+  cache.set(policiesDir, { at: Date.now(), rules });
+  return rules;
+}
+
+function readRules(policiesDir: string): RuleDetail[] {
+  const root = join(policiesDir, "cedar");
   const files: string[] = [];
   walk(root, files);
   const rules: RuleDetail[] = [];
@@ -68,6 +120,8 @@ export function loadRules(home: string): RuleDetail[] {
       const id = ann.id ?? (starts.length > 1 ? `${base}-${i + 1}` : base);
       const mdxPath = join(dirname(file), `${base}.mdx`);
       const scenarios = folder ? testFiles(dirname(file)) : [];
+      const counts = countScenarios(scenarios);
+      const mdx = existsSync(mdxPath) ? readFileSync(mdxPath, "utf8") : null;
       rules.push({
         id,
         description: ann.description ?? "",
@@ -76,10 +130,15 @@ export function loadRules(home: string): RuleDetail[] {
         file: file.slice(root.length + 1),
         layout: folder ? "folder" : "flat",
         scenarioCount: scenarios.length,
-        hasDoc: existsSync(mdxPath),
+        realCount: counts.real,
+        draftCount: counts.draft,
+        todoCount: counts.todo,
+        hasDoc: mdx !== null,
+        needs: folder ? needsOf(dirname(file), base, mdx) : [],
         source,
-        mdx: existsSync(mdxPath) ? readFileSync(mdxPath, "utf8") : null,
+        mdx,
         scenarios,
+        dir: folder ? dirname(file) : undefined,
       });
     });
   }
@@ -87,6 +146,6 @@ export function loadRules(home: string): RuleDetail[] {
 }
 
 export function summarize(r: RuleDetail): RuleSummary {
-  const { source: _s, mdx: _m, scenarios: _c, ...rest } = r;
+  const { source: _s, mdx: _m, scenarios: _c, dir: _d, ...rest } = r;
   return rest;
 }

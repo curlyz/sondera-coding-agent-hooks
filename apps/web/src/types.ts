@@ -36,7 +36,11 @@ export type RuleSummary = {
   file: string;
   layout: "flat" | "folder";
   scenarioCount: number;
+  realCount: number;
+  draftCount: number;
+  todoCount: number;
   hasDoc: boolean;
+  needs: string[];
 };
 export type RuleDetail = RuleSummary & {
   source: string;
@@ -49,6 +53,8 @@ export type Expect = { decision: string; policies?: string[]; matched?: string[]
 export type ScenarioStep = { event: ScenarioEvent; expect?: Expect };
 export type Scenario = {
   name?: string;
+  draft?: boolean;
+  todo?: string;
   config?: { settings?: string[] };
   state?: { label?: string };
   models?: Record<string, "yes" | "no" | "unknown">;
@@ -66,3 +72,15 @@ export type Trace = {
   decision: "Allow" | "Deny" | "Escalate";
   mode: "Enforce" | "Monitor";
 };
+
+export type RunStep = { index: number; decision: string; expected: string | null; determining: string[]; failures: string[] };
+export type RunScenario = {
+  file: string;
+  name: string;
+  draft: boolean;
+  passed: boolean;
+  status: string;
+  error: string | null;
+  steps: RunStep[];
+};
+export type RuleRun = { ruleId: string; ok: boolean; warnings: string[]; summary: Record<string, number>; scenarios: RunScenario[] };
