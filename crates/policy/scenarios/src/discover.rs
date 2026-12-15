@@ -36,7 +36,8 @@ pub fn load_file(path: &Path) -> Result<Vec<Scenario>, ScenarioError> {
 /// With `tests_dirs_only`, only `.yaml`/`.yml` files inside a directory named
 /// `tests` count (the layout for a rule folder's own scenarios); without it,
 /// every YAML file does, for an explicit scenarios directory. A rule's
-/// `rule.yaml` (matcher declarations, not a scenario) is never returned. A `root` that is
+/// `rule.yaml` (matcher declarations) and `metadata.yaml` (the registry entry that points
+/// at the scenarios) are not scenarios and are never returned. A `root` that is
 /// itself a file is returned as is, and one that does not exist yields nothing.
 ///
 /// # Errors
@@ -64,9 +65,12 @@ fn walk(dir: &Path, in_scope: bool, out: &mut Vec<PathBuf>) -> Result<(), Scenar
             let scope = in_scope || path.file_name().is_some_and(|name| name == "tests");
             walk(&path, scope, out)?;
         } else if in_scope
-            && !path
-                .file_name()
-                .is_some_and(|name| name == "rule.yaml" || name == "rule.yml")
+            && !path.file_name().is_some_and(|name| {
+                name == "rule.yaml"
+                    || name == "rule.yml"
+                    || name == "metadata.yaml"
+                    || name == "metadata.yml"
+            })
             && path
                 .extension()
                 .is_some_and(|ext| ext == "yaml" || ext == "yml")
@@ -92,8 +96,10 @@ mod tests {
         write("rule-a/tests/one.yaml");
         write("rule-a/tests/deep/two.yml");
         write("rule-a/rule.yaml");
+        write("rule-a/metadata.yaml");
         write("tests/suite.yaml");
         write("tests/rule.yaml");
+        write("tests/metadata.yaml");
 
         let found = discover(dir.path(), true).expect("discover");
 
