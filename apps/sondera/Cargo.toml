@@ -29,6 +29,8 @@ sondera-hooks = { workspace = true }
 sondera-harness = { workspace = true, features = ["server", "scanner"] }
 # The Cedar policy engine behind that service.
 sondera-cedar-policy = { workspace = true }
+# Registers operator-supplied YARA rule directories before the first scan.
+sondera-signature = { workspace = true }
 # The trajectory scanner `serve` constructs from `[scanner]` in sondera.toml.
 sondera-trajectory = { workspace = true }
 # The store shared by the Cedar engine and console service.

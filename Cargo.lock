@@ -5977,6 +5977,7 @@ dependencies = [
  "sondera-opencode",
  "sondera-openhands",
  "sondera-schema",
+ "sondera-signature",
  "sondera-storage",
  "sondera-trajectory",
  "sondera-tui",

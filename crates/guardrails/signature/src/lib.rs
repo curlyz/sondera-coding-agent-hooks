@@ -12,12 +12,23 @@ use include_dir::{Dir, include_dir};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::fmt;
+use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
-use tracing::{error, instrument};
+use tracing::{error, info, instrument};
 use yara_x::{Compiler, Rules, Scanner};
 
 static YARA_RULES_DIR: Dir = include_dir!("$CARGO_MANIFEST_DIR/rules");
 static RULES: OnceLock<Rules> = OnceLock::new();
+static EXTRA_RULES_DIRS: OnceLock<Vec<PathBuf>> = OnceLock::new();
+
+/// Registers directories whose `*.yar` files are compiled after the embedded rules.
+///
+/// Call this once, before the first scan. The rules are built lazily on first use
+/// and never rebuilt, so a later call, or a call after the first scan, returns
+/// `false` and changes nothing. A missing directory is not an error.
+pub fn set_extra_rules_dirs(dirs: Vec<PathBuf>) -> bool {
+    EXTRA_RULES_DIRS.set(dirs).is_ok()
+}
 
 pub fn get_rules() -> &'static Rules {
     RULES.get_or_init(|| {
@@ -31,8 +42,44 @@ pub fn get_rules() -> &'static Rules {
             }
         }
 
+        for dir in EXTRA_RULES_DIRS.get().into_iter().flatten() {
+            add_extra_rules(&mut compiler, dir);
+        }
+
         compiler.build()
     })
+}
+
+/// Compiles every `*.yar` file in `dir`, in file-name order.
+///
+/// CONTEXT: unlike the embedded rules, these files are operator-supplied, so a file
+/// that fails to read or compile is logged and skipped instead of panicking the server.
+fn add_extra_rules(compiler: &mut Compiler<'_>, dir: &Path) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    let mut files: Vec<PathBuf> = entries
+        .filter_map(Result::ok)
+        .map(|entry| entry.path())
+        .filter(|path| path.extension().is_some_and(|ext| ext == "yar"))
+        .collect();
+    files.sort();
+
+    for path in files {
+        let source = match std::fs::read_to_string(&path) {
+            Ok(source) => source,
+            Err(err) => {
+                error!(path = %path.display(), %err, "Skipping unreadable YARA rule file");
+                continue;
+            }
+        };
+        match compiler.add_source(source.as_str()) {
+            Ok(_) => info!(path = %path.display(), "Loaded extra YARA rules"),
+            Err(err) => {
+                error!(path = %path.display(), %err, "Skipping YARA rule file that failed to compile")
+            }
+        }
+    }
 }
 
 /// Severity levels for YARA rule matches, ordered from lowest to highest.
