@@ -1,0 +1,8 @@
+name: denies a redirect that overwrites a file under /var/log
+event:
+  tool: Bash
+  input:
+    command: echo "" > /var/log/auth.txt
+expect:
+  decision: Deny
+  policies: [lol-forbid-log-clearing]

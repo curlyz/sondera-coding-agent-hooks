@@ -1,0 +1,8 @@
+name: denies piping file contents into pbcopy
+event:
+  tool: Bash
+  input:
+    command: cat /tmp/demo/notes.txt | pbcopy
+expect:
+  decision: Deny
+  policies: [lol-forbid-clipboard-exfiltration]

@@ -1,0 +1,8 @@
+name: denies doas privilege delegation
+event:
+  tool: Bash
+  input:
+    command: doas ls /root
+expect:
+  decision: Deny
+  policies: [lol-forbid-su]

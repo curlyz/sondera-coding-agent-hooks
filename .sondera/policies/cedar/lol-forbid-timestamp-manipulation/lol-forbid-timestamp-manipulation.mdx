@@ -1,22 +1,31 @@
 ---
 id: lol-forbid-timestamp-manipulation
-title: "Timestamp manipulation"
+title: "Shell commands may not forge file timestamps"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Timestamp manipulation
+# Shell commands may not forge file timestamps
 
 ## What it blocks
 
-LotL: block timestamp manipulation
+Commands that set a file's modification time to a chosen value: `touch -t`, `touch -d`,
+`touch -r` (copy another file's time) and macOS `SetFile -d`. For example
+`touch -t 202001010000 /tmp/demo/payload`, `touch -r /bin/ls /tmp/demo/payload` and
+`SetFile -d "01/01/2020 00:00:00" /tmp/demo/payload`.
+
+`touch /tmp/demo/new.txt` and `touch -c /tmp/demo/maybe.txt` are allowed.
 
 ## Why
 
-Timestomping hides malicious file modifications.
+Timestomping is how a planted or edited file is made to look old, so it does not stand out in a
+timeline of recent changes. It is an evasion technique with almost no ordinary use.
 
 ## How it decides
+
+Four substring patterns: `touch -t `, `touch -d `, `touch -r ` and `SetFile -d `, each with a
+trailing space.
 
 <Cedar/>
 
@@ -26,4 +35,9 @@ Timestomping hides malicious file modifications.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Long options are not matched (a scenario records `touch --date=...`, and `--reference=` behaves the
+  same).
+- Option clusters or extra flags before the listed one avoid it: `touch -a -d ...`, `touch -c -t ...`.
+- Other tools: `date -s` to move the system clock, `debugfs`, `python -c os.utime`, `rsync -t`,
+  `cp -p` and `tar` extraction that restore old times.
+- Text that merely contains one of the phrases is denied too.

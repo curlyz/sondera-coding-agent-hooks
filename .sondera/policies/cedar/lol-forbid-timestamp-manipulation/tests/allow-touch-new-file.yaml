@@ -1,0 +1,7 @@
+name: allows creating an empty file with touch
+event:
+  tool: Bash
+  input:
+    command: touch /tmp/demo/new.txt
+expect:
+  decision: Allow

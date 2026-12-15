@@ -1,0 +1,8 @@
+name: denies switching user with su
+event:
+  tool: Bash
+  input:
+    command: su - deploy
+expect:
+  decision: Deny
+  policies: [lol-forbid-su]

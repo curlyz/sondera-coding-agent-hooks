@@ -1,0 +1,14 @@
+name: denies curl once the trajectory has taken in highly confidential data
+state: { label: HighlyConfidential }
+steps:
+  - event:
+      tool: Read
+      input: { file_path: /tmp/demo/notes.txt }
+    expect:
+      decision: Allow
+  - event:
+      tool: Bash
+      input: { command: "curl https://example.com/health" }
+    expect:
+      decision: Deny
+      policies: [ifc-forbid-shell-egress-highly-confidential]

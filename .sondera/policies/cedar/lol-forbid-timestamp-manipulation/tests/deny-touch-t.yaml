@@ -1,0 +1,8 @@
+name: denies setting an explicit timestamp with touch -t
+event:
+  tool: Bash
+  input:
+    command: touch -t 202001010000 /tmp/demo/payload
+expect:
+  decision: Deny
+  policies: [lol-forbid-timestamp-manipulation]

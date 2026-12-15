@@ -1,22 +1,30 @@
 ---
 id: lol-forbid-systemd-modification
-title: "Systemd modification"
+title: "Shell commands may not enable systemd units"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Systemd modification
+# Shell commands may not enable systemd units
 
 ## What it blocks
 
-LotL: block systemd service creation and modification
+`systemctl enable <unit>` and `systemctl daemon-reload`. Both are denied:
+`systemctl enable demo-agent.service` and `systemctl daemon-reload`.
+
+Reading status (`systemctl status demo-agent.service`) is allowed, and so is `systemctl restart`.
 
 ## Why
 
-Prevents persistence via system services.
+Enabling a unit makes a program start at every boot, and `daemon-reload` makes systemd pick up a new
+or edited unit file. Together they are how a process is made persistent. The agent was asked for a
+change in a project, not a permanent daemon on the host.
 
 ## How it decides
+
+Two substring patterns: `*systemctl enable *` and `*systemctl daemon-reload*`. The write of a unit
+file itself is the job of the separate rule for writing systemd units.
 
 <Cedar/>
 
@@ -26,4 +34,8 @@ Prevents persistence via system services.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Any option between `systemctl` and the verb defeats the pattern: `systemctl --user enable x` is allowed
+  (a scenario records it), and user units are a common persistence route.
+- Other persistence verbs are not covered: `start`, `restart`, `link`, `edit`, `mask`, and
+  `systemctl enable` with nothing after it (the pattern needs a trailing space).
+- Variable indirection (`$SC enable x`) and `service x start` are not matched.

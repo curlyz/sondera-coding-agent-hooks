@@ -1,0 +1,8 @@
+name: denies find for setuid files with the symbolic /u=s form
+event:
+  tool: Bash
+  input:
+    command: find /usr -perm /u=s
+expect:
+  decision: Deny
+  policies: [lol-forbid-suid-discovery]

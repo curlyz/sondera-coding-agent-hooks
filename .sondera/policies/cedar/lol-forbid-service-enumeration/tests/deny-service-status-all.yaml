@@ -1,0 +1,8 @@
+name: denies service --status-all
+event:
+  tool: Bash
+  input:
+    command: service --status-all
+expect:
+  decision: Deny
+  policies: [lol-forbid-service-enumeration]

@@ -1,22 +1,31 @@
 ---
 id: lol-forbid-clipboard-exfiltration
-title: "Clipboard exfiltration"
+title: "Shell commands may not use the system clipboard"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Clipboard exfiltration
+# Shell commands may not use the system clipboard
 
 ## What it blocks
 
-LotL: block clipboard access commands
+Any shell command that contains the name of a clipboard tool: `pbcopy`, `pbpaste` (macOS),
+`xclip`, `xsel` (X11) or `wl-copy`, `wl-paste` (Wayland). `cat /tmp/demo/notes.txt | pbcopy`,
+`xclip -selection clipboard -o` and `wl-paste > /tmp/demo/clip.txt` are all denied.
+
+Reading a file, or searching code for the word `clipboard`, is allowed.
 
 ## Why
 
-Prevents data staging via system clipboard.
+The clipboard is shared with every app and often holds passwords and tokens copied from a
+password manager. An agent that reads it picks up secrets it was never given, and one that writes
+to it can stage data for another process to collect.
 
 ## How it decides
+
+A substring match on the command text for any of the six names. There is no word boundary,
+so the name is matched anywhere in the line, including inside another word or an argument.
 
 <Cedar/>
 
@@ -26,4 +35,7 @@ Prevents data staging via system clipboard.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Substring matching also hits harmless text, for example `grep -rn pbcopy src/` is denied.
+- Other routes to the clipboard are not matched: `osascript` asking for the clipboard,
+  `powershell Get-Clipboard`, `clip.exe`, or a Python or Node script using a clipboard library.
+- A renamed or aliased binary, or a path built from variables, avoids the text match.

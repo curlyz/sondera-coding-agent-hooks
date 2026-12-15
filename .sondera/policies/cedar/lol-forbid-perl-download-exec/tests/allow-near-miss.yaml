@@ -1,8 +1,0 @@
-name: allows an unrelated target
-draft: true
-event:
-  tool: Bash
-  input:
-    command: perl /tmp/demo/unrelated.txt
-expect:
-  decision: Allow

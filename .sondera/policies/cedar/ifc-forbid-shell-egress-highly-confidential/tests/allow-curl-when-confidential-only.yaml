@@ -1,0 +1,13 @@
+name: allows curl one tier down (Confidential is handled by the upload rule)
+state: { label: Confidential }
+steps:
+  - event:
+      tool: Read
+      input: { file_path: /tmp/demo/notes.txt }
+    expect:
+      decision: Allow
+  - event:
+      tool: Bash
+      input: { command: "curl https://example.com/health" }
+    expect:
+      decision: Allow

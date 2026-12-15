@@ -1,0 +1,7 @@
+name: allows listing iptables rules without changing them
+event:
+  tool: Bash
+  input:
+    command: iptables -L -n
+expect:
+  decision: Allow

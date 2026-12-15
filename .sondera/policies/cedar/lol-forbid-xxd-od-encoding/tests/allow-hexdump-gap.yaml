@@ -1,0 +1,7 @@
+name: known gap, hexdump is not one of the named encoders
+event:
+  tool: Bash
+  input:
+    command: hexdump -C /tmp/demo/api-token.txt
+expect:
+  decision: Allow

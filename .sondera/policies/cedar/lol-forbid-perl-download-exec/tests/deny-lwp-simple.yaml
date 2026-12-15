@@ -1,0 +1,8 @@
+name: denies a perl one-liner that fetches a URL with LWP::Simple
+event:
+  tool: Bash
+  input:
+    command: perl -e 'use LWP::Simple; getstore("https://example.com/a.txt", "/tmp/demo/a.txt")'
+expect:
+  decision: Deny
+  policies: [lol-forbid-perl-download-exec]

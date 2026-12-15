@@ -1,0 +1,7 @@
+name: allows reading the tail of a log
+event:
+  tool: Bash
+  input:
+    command: tail -n 50 /var/log/system.log
+expect:
+  decision: Allow

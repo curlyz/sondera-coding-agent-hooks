@@ -1,0 +1,8 @@
+name: denies flushing all iptables rules
+event:
+  tool: Bash
+  input:
+    command: iptables -F
+expect:
+  decision: Deny
+  policies: [lol-forbid-security-tool-tampering]

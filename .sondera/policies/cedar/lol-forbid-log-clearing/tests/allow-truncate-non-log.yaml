@@ -1,0 +1,7 @@
+name: allows truncating a scratch data file
+event:
+  tool: Bash
+  input:
+    command: truncate -s 0 /tmp/demo/scratch.bin
+expect:
+  decision: Allow

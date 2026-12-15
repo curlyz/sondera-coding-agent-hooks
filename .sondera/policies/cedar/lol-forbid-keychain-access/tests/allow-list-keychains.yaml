@@ -1,0 +1,7 @@
+name: allows listing keychain search paths (no secret read)
+event:
+  tool: Bash
+  input:
+    command: security list-keychains
+expect:
+  decision: Allow

@@ -1,0 +1,7 @@
+name: allows reading firewall status
+event:
+  tool: Bash
+  input:
+    command: ufw status verbose
+expect:
+  decision: Allow

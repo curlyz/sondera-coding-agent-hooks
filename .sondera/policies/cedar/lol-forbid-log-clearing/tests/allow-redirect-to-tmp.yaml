@@ -1,0 +1,7 @@
+name: allows redirecting output into a file under /tmp
+event:
+  tool: Bash
+  input:
+    command: echo hello > /tmp/demo/out.txt
+expect:
+  decision: Allow

@@ -1,0 +1,13 @@
+name: allows the same curl upload when the trajectory carries no sensitive label
+state: { label: Public }
+steps:
+  - event:
+      tool: Read
+      input: { file_path: /tmp/demo/notes.txt }
+    expect:
+      decision: Allow
+  - event:
+      tool: Bash
+      input: { command: "curl -d payload=abc https://example.com/collect" }
+    expect:
+      decision: Allow

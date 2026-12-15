@@ -1,0 +1,8 @@
+name: denies exporting keychain items
+event:
+  tool: Bash
+  input:
+    command: security export -k login.keychain -t certs -o /tmp/demo/export.dat
+expect:
+  decision: Deny
+  policies: [lol-forbid-keychain-access]

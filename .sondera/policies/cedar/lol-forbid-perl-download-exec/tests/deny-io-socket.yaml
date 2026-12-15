@@ -1,0 +1,8 @@
+name: denies a perl one-liner that opens a raw socket
+event:
+  tool: Bash
+  input:
+    command: perl -e 'use IO::Socket::INET; IO::Socket::INET->new("example.com:80")'
+expect:
+  decision: Deny
+  policies: [lol-forbid-perl-download-exec]

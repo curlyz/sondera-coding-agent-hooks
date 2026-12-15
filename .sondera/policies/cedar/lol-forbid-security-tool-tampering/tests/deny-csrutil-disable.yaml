@@ -1,0 +1,8 @@
+name: denies disabling macOS System Integrity Protection
+event:
+  tool: Bash
+  input:
+    command: csrutil disable
+expect:
+  decision: Deny
+  policies: [lol-forbid-security-tool-tampering]

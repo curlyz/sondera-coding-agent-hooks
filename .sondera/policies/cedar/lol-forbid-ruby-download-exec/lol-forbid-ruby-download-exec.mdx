@@ -1,22 +1,31 @@
 ---
 id: lol-forbid-ruby-download-exec
-title: "Ruby download exec"
+title: "Ruby one-liners may not use network libraries"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Ruby download exec
+# Ruby one-liners may not use network libraries
 
 ## What it blocks
 
-LotL: block Ruby one-liners with network capabilities
+`ruby -e '...'` one-liners whose code mentions `Net::HTTP`, `open-uri`, `TCPSocket` or
+`net/http`. For example `ruby -e 'require "net/http"; puts Net::HTTP.get(URI("https://example.com/"))'`
+and `ruby -e 's = TCPSocket.new("example.com", 80); s.close'` are denied.
+
+`ruby -e 'puts 1 + 1'` is allowed, and so is running a script file.
 
 ## Why
 
-Download cradle via Ruby.
+Ruby is preinstalled on macOS and many Linux hosts, so a one-liner can fetch and run code without
+`curl` or `wget` (living off the land). Rules that watch only the usual download tools would not
+see it.
 
 ## How it decides
+
+The command must contain `ruby -e ` (trailing space) and one of the four network names. Both
+are substring matches on the command text.
 
 <Cedar/>
 
@@ -26,4 +35,8 @@ Download cradle via Ruby.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only the literal `ruby -e ` is matched: `ruby -rnet/http -e ...`, `ruby -W0 -e ...`, scripts from a
+  file or from stdin are not.
+- Other network libraries (`Socket`, `Faraday`, `HTTParty`, `Net::FTP`) are not listed.
+- It blocks capability, not the later execution of whatever is downloaded.
+- Variable indirection or string building (`"Net::" + "HTTP"`) avoids the match.

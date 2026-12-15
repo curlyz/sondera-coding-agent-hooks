@@ -1,0 +1,8 @@
+name: denies stripping the Gatekeeper quarantine attribute
+event:
+  tool: Bash
+  input:
+    command: xattr -d com.apple.quarantine /tmp/demo/App.app
+expect:
+  decision: Deny
+  policies: [lol-forbid-security-tool-tampering]

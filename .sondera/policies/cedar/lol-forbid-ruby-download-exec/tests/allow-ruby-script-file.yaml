@@ -1,0 +1,7 @@
+name: allows running a ruby script file that happens to be named after net-http
+event:
+  tool: Bash
+  input:
+    command: ruby scripts/net-http-check.rb
+expect:
+  decision: Allow

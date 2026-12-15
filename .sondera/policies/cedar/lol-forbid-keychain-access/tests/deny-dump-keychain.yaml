@@ -1,0 +1,8 @@
+name: denies dumping the whole keychain
+event:
+  tool: Bash
+  input:
+    command: security dump-keychain -d login.keychain
+expect:
+  decision: Deny
+  policies: [lol-forbid-keychain-access]

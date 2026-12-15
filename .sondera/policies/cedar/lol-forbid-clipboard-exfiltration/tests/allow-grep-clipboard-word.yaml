@@ -1,0 +1,7 @@
+name: allows searching code for the word clipboard
+event:
+  tool: Bash
+  input:
+    command: grep -rn clipboard src/
+expect:
+  decision: Allow

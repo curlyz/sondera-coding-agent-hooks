@@ -1,0 +1,7 @@
+name: allows plain process listing
+event:
+  tool: Bash
+  input:
+    command: ps aux
+expect:
+  decision: Allow

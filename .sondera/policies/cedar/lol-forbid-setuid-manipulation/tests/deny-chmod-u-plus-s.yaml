@@ -1,0 +1,8 @@
+name: denies adding the setuid bit symbolically
+event:
+  tool: Bash
+  input:
+    command: chmod u+s /tmp/demo/helper
+expect:
+  decision: Deny
+  policies: [lol-forbid-setuid-manipulation]

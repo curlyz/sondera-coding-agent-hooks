@@ -1,0 +1,7 @@
+name: known gap, the long --date option is not listed
+event:
+  tool: Bash
+  input:
+    command: touch --date=2020-01-01 /tmp/demo/payload
+expect:
+  decision: Allow

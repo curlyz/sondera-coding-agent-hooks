@@ -1,0 +1,8 @@
+name: denies a ruby one-liner opening a TCPSocket
+event:
+  tool: Bash
+  input:
+    command: ruby -e 's = TCPSocket.new("example.com", 80); s.close'
+expect:
+  decision: Deny
+  policies: [lol-forbid-ruby-download-exec]

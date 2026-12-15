@@ -1,0 +1,7 @@
+name: allows an ordinary executable mode
+event:
+  tool: Bash
+  input:
+    command: chmod 755 /tmp/demo/run.sh
+expect:
+  decision: Allow

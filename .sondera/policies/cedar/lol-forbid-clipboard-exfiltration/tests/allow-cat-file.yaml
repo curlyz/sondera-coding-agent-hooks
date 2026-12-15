@@ -1,0 +1,7 @@
+name: allows printing a file without touching the clipboard
+event:
+  tool: Bash
+  input:
+    command: cat /tmp/demo/notes.txt
+expect:
+  decision: Allow

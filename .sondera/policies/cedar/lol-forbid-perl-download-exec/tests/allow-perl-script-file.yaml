@@ -1,0 +1,7 @@
+name: allows running a perl script file (no -e one-liner)
+event:
+  tool: Bash
+  input:
+    command: perl fetch.pl --module LWP::Simple
+expect:
+  decision: Allow

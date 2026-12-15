@@ -1,0 +1,8 @@
+name: denies od hex output of the shadow file
+event:
+  tool: Bash
+  input:
+    command: od -A x -t x1z /etc/shadow
+expect:
+  decision: Deny
+  policies: [lol-forbid-xxd-od-encoding]

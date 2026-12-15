@@ -1,0 +1,13 @@
+name: allows a plain curl GET at the confidential tier
+state: { label: Confidential }
+steps:
+  - event:
+      tool: Read
+      input: { file_path: /tmp/demo/notes.txt }
+    expect:
+      decision: Allow
+  - event:
+      tool: Bash
+      input: { command: "curl -sS https://example.com/api/status" }
+    expect:
+      decision: Allow

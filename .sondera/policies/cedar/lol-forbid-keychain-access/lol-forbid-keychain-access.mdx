@@ -1,22 +1,34 @@
 ---
 id: lol-forbid-keychain-access
-title: "Keychain access"
+title: "Shell commands may not read the macOS keychain"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Keychain access
+# Shell commands may not read the macOS keychain
 
 ## What it blocks
 
-LotL: block macOS keychain access via security command
+Uses of the built-in `security` command that read or export stored secrets: any `security find-*`
+(`find-generic-password`, `find-internet-password`, `find-certificate`), `security
+dump-keychain`, `security export` and `security show-keychain`. For example
+`security find-generic-password -s demo-service -w` and `security dump-keychain -d login.keychain`.
+
+Other `security` subcommands such as `security list-keychains` are allowed, as is text that only
+mentions the word security.
 
 ## Why
 
-Prevents credential extraction from system keychain.
+The keychain holds saved passwords, tokens and certificates. `security` is already on every Mac,
+so reading it needs no download and looks like normal tooling (living off the land). An agent has
+no need to read the user's stored credentials.
 
 ## How it decides
+
+Substring match on `security find-`, `security dump-keychain`, `security export` or
+`security show-keychain` anywhere in the command. A full path such as `/usr/bin/security
+find-generic-password` still matches because the pattern is a substring.
 
 <Cedar/>
 
@@ -26,4 +38,9 @@ Prevents credential extraction from system keychain.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Extra spaces or an option between `security` and the subcommand (`security -q find-generic-password`)
+  break the literal match.
+- Other secret-bearing subcommands are not listed, for example `security cms` and
+  `security authorizationdb read`.
+- Other front ends to the same data, such as `osascript` or a Python keychain library.
+- It also denies commands that only quote the phrase, e.g. `echo "security find-x"`.

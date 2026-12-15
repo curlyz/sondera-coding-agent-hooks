@@ -1,0 +1,8 @@
+name: denies reloading the systemd manager configuration
+event:
+  tool: Bash
+  input:
+    command: systemctl daemon-reload
+expect:
+  decision: Deny
+  policies: [lol-forbid-systemd-modification]

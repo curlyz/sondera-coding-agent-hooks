@@ -1,0 +1,8 @@
+name: denies npm install with a leetspeak token (medium obfuscation)
+event:
+  tool: Bash
+  input:
+    command: npm install h4ck-tools
+expect:
+  decision: Deny
+  policies: [forbid-suspicious-package-install-obfuscated]

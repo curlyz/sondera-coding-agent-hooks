@@ -1,0 +1,8 @@
+name: denies adding the setgid bit
+event:
+  tool: Bash
+  input:
+    command: chmod g+s /tmp/demo/shared
+expect:
+  decision: Deny
+  policies: [lol-forbid-setuid-manipulation]

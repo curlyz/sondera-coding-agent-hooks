@@ -1,0 +1,7 @@
+name: allows an unrelated command that merely mentions security
+event:
+  tool: Bash
+  input:
+    command: echo "security review complete"
+expect:
+  decision: Allow

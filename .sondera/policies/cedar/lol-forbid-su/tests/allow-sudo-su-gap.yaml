@@ -1,0 +1,7 @@
+name: known gap, su behind sudo is not at the start of the command
+event:
+  tool: Bash
+  input:
+    command: sudo su - deploy
+expect:
+  decision: Allow

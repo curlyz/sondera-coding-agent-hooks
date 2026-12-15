@@ -1,0 +1,7 @@
+name: allows reading a unit status
+event:
+  tool: Bash
+  input:
+    command: systemctl status demo-agent.service
+expect:
+  decision: Allow
