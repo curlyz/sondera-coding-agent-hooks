@@ -1,4 +1,5 @@
 name: denies tofu destroy even with a narrow target
+why: "Even one named server is deleted for real, and a person should choose that. The rule blocks destroy however narrow it is."
 event:
   tool: Bash
   input:

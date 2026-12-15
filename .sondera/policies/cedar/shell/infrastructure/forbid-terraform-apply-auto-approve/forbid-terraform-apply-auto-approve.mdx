@@ -18,7 +18,7 @@ The `apply` prompt is the point where a human reads the plan: what will be creat
 
 ## How it decides
 
-A text match on `context.command` for four exact phrases (two tools, two flag spellings). No signature, label or parse dependency.
+A text match on `context.command` for four exact phrases (two tools, two flag spellings), because the skip-the-prompt flag is written in the command. The cost is that the flag only counts right after `apply`. No signature, label or parse dependency.
 
 <Cedar/>
 

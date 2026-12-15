@@ -22,10 +22,17 @@ Commands that set a file's modification time to a chosen value: `touch -t`, `tou
 Timestomping is how a planted or edited file is made to look old, so it does not stand out in a
 timeline of recent changes. It is an evasion technique with almost no ordinary use.
 
+Example: an agent adds a file at `/tmp/demo/payload`, then runs `touch -t 202001010000` on it. A
+reviewer who sorts by "changed this week" never sees the file, because it now claims to be from
+2020.
+
 ## How it decides
 
 Four substring patterns: `touch -t `, `touch -d `, `touch -r ` and `SetFile -d `, each with a
 trailing space.
+
+Why built this way: plain `touch` is common, so only the options that choose a date are named. The
+trade-off is that long option names and flag clusters are not caught.
 
 <Cedar/>
 

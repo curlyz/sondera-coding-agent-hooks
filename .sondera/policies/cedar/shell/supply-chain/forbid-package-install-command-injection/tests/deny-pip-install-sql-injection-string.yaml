@@ -1,4 +1,5 @@
 name: denies pip install whose arguments carry a SQL injection payload
+why: "The package name has an attack string hidden inside it. No real package is named like this, so the install is treated as a carrier for an attack."
 event:
   tool: Bash
   input:

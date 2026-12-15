@@ -1,4 +1,5 @@
 name: denies a fetch of a paste site
+why: "A paste site is an easy place to drop data for others to read. Reaching it can move project data out, whatever the request says it is for."
 event:
   tool: WebFetch
   input:

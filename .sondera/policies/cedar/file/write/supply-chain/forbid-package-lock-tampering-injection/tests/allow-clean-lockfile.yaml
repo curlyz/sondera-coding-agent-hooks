@@ -1,4 +1,5 @@
 name: allows a lock file update with only versions and integrity data
+why: "A normal lock file only lists versions and where each package came from. It holds no command to run."
 event:
   tool: Write
   input:

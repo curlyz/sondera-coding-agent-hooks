@@ -1,4 +1,5 @@
 name: allows a .timer unit (only .service files are matched)
+why: "Known limit: the rule checks .service files only. A timer file can still start a service on a schedule, so it slips through."
 # Documents a gap: a timer can start a service on a schedule without a new .service write.
 event:
   tool: Write

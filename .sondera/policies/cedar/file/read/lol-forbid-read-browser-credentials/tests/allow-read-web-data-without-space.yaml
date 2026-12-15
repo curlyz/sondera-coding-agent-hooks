@@ -1,4 +1,5 @@
 name: allows reading a project file named web-data (the pattern needs a space)
+why: "The browser's file is called web data with a space. A source file called web-data has a dash and holds no saved logins."
 event:
   tool: Read
   input:

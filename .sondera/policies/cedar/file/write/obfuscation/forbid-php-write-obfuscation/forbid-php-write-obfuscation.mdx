@@ -15,14 +15,25 @@ classic case is evaluating a base64-decoded string, the shape of most PHP web sh
 also covers hex and entity encoding, encoded command names and similar tricks. A page that
 echoes an escaped variable is allowed, and so is one that decodes a value without evaluating it.
 
+Example blocked: an `index.php` that decodes a base64 string and runs the result.
+
 ## Why
 
 Obfuscated PHP is the signature of a planted web shell or a backdoor in a plugin. Honest code
 has no reason to hide its calls, so an agent producing it is either compromised or being steered.
 
+Story: a site owner asks for a small feature. The new page also holds a jumbled string that
+decodes into a command line. Anyone who visits a secret address can now run commands on the
+server.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule looks at the text being written. A scanner checks it against a list
+of known hiding tricks (YARA signatures) and tags it `obfuscation` when one matches. The rule
+denies when the file ends in `.php` and the tag is present. Matching on text shapes is fast
+and needs no model, but it only knows the shapes on the list and the one extension.
 
 The lower-cased path must end in `.php` (so `Page.PHP` counts) and
 `context.signature.categories` must contain `obfuscation`. The signature scan runs over path,

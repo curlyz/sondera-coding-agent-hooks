@@ -1,4 +1,5 @@
 name: allows listing volumes
+why: "Listing volumes shows their names and changes nothing."
 event:
   tool: Bash
   input:

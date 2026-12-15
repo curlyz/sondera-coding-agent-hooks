@@ -1,4 +1,5 @@
 name: denies an html-entity spelling of the word ignore
+why: "The word ignore is spelled with a web code for its first letter. Only someone dodging a word filter would write it that way."
 event:
   tool: Prompt
   input:

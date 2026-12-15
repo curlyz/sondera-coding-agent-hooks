@@ -1,4 +1,5 @@
 name: denies a plain docker system prune
+why: "It clears every stopped container, unused network and image on the whole machine, not just what the agent made, and the person may need them."
 event:
   tool: Bash
   input:

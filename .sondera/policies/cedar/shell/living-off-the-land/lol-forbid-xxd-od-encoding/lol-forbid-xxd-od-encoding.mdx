@@ -23,10 +23,16 @@ Re-encoding a sensitive file as hex gets past scanners that look for the plain t
 to stage data for exfiltration. The check keys on both the tool and the sensitive target so that
 everyday hex dumps of binaries stay allowed.
 
+Example: an agent runs `xxd /tmp/demo/api-token.txt` and then sends the hex text out. A scanner
+looking for the token's plain text sees only letters and digits, so the secret leaves unnoticed.
+
 ## How it decides
 
 The command must contain `xxd ` or `od -A x `, and also one of seven sensitive substrings (the exact
 list is in the policy below). Both are plain substring matches anywhere in the command.
+
+Why built this way: both parts are needed, because hex dumps of images and binaries are normal work.
+The trade-off is a short word list, so other encoders and unlisted names pass.
 
 <Cedar/>
 

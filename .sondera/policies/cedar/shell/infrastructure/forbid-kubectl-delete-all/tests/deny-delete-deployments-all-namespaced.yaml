@@ -1,4 +1,5 @@
 name: denies kubectl delete deployments --all in a namespace
+why: "Deleting every deployment in the namespace takes all its apps offline at once. That is an outage."
 event:
   tool: Bash
   input:

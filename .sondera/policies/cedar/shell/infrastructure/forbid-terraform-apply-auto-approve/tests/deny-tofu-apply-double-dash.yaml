@@ -1,4 +1,5 @@
 name: denies tofu apply --auto-approve
+why: "The open-source twin of the tool behaves the same: the approval step is skipped and the change goes live unseen."
 event:
   tool: Bash
   input:

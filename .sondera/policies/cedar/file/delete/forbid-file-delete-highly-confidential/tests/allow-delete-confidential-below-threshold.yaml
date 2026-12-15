@@ -1,4 +1,5 @@
 name: allows deleting a merely Confidential file (the rule stops at HighlyConfidential)
+why: "This rule only protects files at the top secrecy level. A file one level lower is left to the other rule about sensitive sessions."
 state:
   label: Confidential
 event:

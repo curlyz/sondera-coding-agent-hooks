@@ -1,4 +1,5 @@
 name: allows running a perl script file (no -e one-liner)
+why: "This runs a script file, not an inline one-liner. The rule only watches inline code, so a named script is treated as normal work."
 event:
   tool: Bash
   input:

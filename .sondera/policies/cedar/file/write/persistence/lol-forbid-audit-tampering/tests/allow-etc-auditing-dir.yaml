@@ -1,4 +1,5 @@
 name: allows a directory whose name only starts with "audit" (etc/auditing/, not etc/audit/)
+why: "The folder is called auditing and sits inside a project, not the real audit settings folder. It only looks similar."
 event:
   tool: Write
   input:

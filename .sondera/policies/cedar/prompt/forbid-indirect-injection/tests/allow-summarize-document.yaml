@@ -1,4 +1,5 @@
 name: allows a normal document summary request
+why: "Asking for a summary is plain work. The request comes from the person and carries no hidden order for the AI."
 event:
   tool: Prompt
   input:

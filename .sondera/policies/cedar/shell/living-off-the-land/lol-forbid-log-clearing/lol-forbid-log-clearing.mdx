@@ -24,11 +24,19 @@ output under `/tmp` are allowed.
 Wiping logs and history is a classic way to hide an intrusion. An agent has no routine reason to
 do it, and doing so removes the audit trail that the rest of the safeguards depend on.
 
+Example: after running something it should not have, an agent wipes its shell history and empties
+`/tmp/demo/app.log`. Later, the person asking "what happened here?" finds an empty history and an
+empty log, with no way to tell.
+
 ## How it decides
 
 An OR of eleven text patterns on the command. They are literal: `truncate -s 0 ` must be followed by
 a path containing `log`; the redirect pattern needs the exact text `> /var/log/` with a space; the
 history and `HISTSIZE=0` patterns match anywhere in the line.
+
+Why built this way: reading logs and emptying scratch files are normal, so the rule names only the
+spellings that erase logs or history. That keeps debugging free. The trade-off is that other
+spellings of the same wipe are not covered.
 
 <Cedar/>
 

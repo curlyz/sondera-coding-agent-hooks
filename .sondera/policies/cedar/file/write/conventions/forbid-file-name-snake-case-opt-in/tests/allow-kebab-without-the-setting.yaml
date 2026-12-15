@@ -1,4 +1,5 @@
 name: allows a kebab-case file in a repo without the setting
+why: "The repo never asked for snake_case, so the rule stays off. It only applies where a repo opts in."
 event:
   tool: Write
   input: { file_path: /workspace/src/my-file.ts, content: "export {};" }

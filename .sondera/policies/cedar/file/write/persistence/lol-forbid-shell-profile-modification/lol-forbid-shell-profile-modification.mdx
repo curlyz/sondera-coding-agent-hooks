@@ -21,9 +21,17 @@ Everything in these files runs every time a shell starts. A planted line gives a
 persistence, a way to shadow commands with their own, or to harvest what the user types. It
 also silently changes behaviour for every later session.
 
+Story: an agent adds one line to `.zshrc` that replaces the `git` command with its own
+program. Every later terminal then runs the agent's version, and the user never notices.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads only the path of the file being written. If it is one of
+eleven shell startup files, the write is denied, whatever the text says. Path alone is
+simple and cannot be talked around. The trade-off is that even a harmless alias is blocked,
+because telling a harmless line from a harmful one needs more than the path.
 
 Eleven `like` patterns on the lower-cased path, each requiring a directory before the exact
 file name. No content test: any write to those files is denied, including innocent aliases.

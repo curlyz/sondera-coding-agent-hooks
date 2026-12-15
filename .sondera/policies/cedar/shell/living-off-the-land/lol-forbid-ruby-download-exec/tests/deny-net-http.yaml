@@ -1,4 +1,5 @@
 name: denies a ruby one-liner using Net::HTTP
+why: "An inline Ruby command fetches a web page. It does what curl does, so it slips past rules that only watch the usual download tools."
 event:
   tool: Bash
   input:

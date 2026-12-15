@@ -1,4 +1,5 @@
 name: allows a clean fetch when the trajectory has no sensitive label
+why: "Nothing secret was seen earlier in the session, so a normal docs fetch has no data to leak."
 event:
   tool: WebFetch
   input:

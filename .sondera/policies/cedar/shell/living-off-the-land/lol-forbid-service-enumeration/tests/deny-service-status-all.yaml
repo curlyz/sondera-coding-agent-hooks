@@ -1,4 +1,5 @@
 name: denies service --status-all
+why: "This lists the state of every service on the machine. It maps out the system, which a coding task rarely needs."
 event:
   tool: Bash
   input:

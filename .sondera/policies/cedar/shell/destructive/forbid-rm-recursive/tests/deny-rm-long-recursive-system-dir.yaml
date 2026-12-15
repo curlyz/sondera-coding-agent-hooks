@@ -1,4 +1,5 @@
 name: denies the long flag --recursive on a system directory (parsed branch)
+why: "Writing the flag out in full does not change the result. Deleting the system programs folder leaves the machine unable to run."
 event:
   tool: Bash
   input:

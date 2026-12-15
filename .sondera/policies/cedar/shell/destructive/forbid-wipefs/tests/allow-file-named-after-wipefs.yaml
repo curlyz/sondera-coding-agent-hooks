@@ -1,4 +1,5 @@
 name: allows reading a file whose name merely starts with wipefs
+why: "It only prints a text file with a similar name. The disk-erasing tool is not run."
 event:
   tool: Bash
   input:

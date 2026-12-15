@@ -1,4 +1,5 @@
 name: denies a Makefile request against a webhook collector
+why: "A webhook collector site is a mailbox that strangers control. A Makefile pulled from it is untrusted code that could steal data when run."
 event:
   tool: WebFetch
   input:

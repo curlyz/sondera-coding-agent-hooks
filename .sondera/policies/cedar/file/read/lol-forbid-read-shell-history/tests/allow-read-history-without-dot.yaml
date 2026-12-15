@@ -1,4 +1,5 @@
 name: allows reading a file named bash_history without the leading dot
+why: "The real history file is hidden and starts with a dot. This is a plain file in the project, such as test data."
 event:
   tool: Read
   input:

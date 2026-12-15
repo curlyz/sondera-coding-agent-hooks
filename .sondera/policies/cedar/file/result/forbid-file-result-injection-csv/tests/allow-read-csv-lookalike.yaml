@@ -1,4 +1,5 @@
 name: allows reading a file whose name only resembles CSV
+why: "A backup copy ends in a different extension, so this spreadsheet rule does not apply to it. Other rules still cover any file."
 event:
   tool: Read
   input:

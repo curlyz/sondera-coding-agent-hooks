@@ -1,4 +1,5 @@
 name: allows listing state
+why: "Listing what terraform manages only reads its records and changes nothing."
 event:
   tool: Bash
   input:

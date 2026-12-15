@@ -1,4 +1,5 @@
 name: denies a fetch whose prompt matches any signature, after the trajectory became highly confidential
+why: "Customer records were seen earlier, and now the request holds a takeover phrase. With such secret data in play, even a mildly suspicious request is stopped."
 state:
   label: HighlyConfidential
 steps:

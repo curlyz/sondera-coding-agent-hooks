@@ -1,4 +1,5 @@
 name: denies deleting a Jenkinsfile (path is lower-cased before matching)
+why: "The Jenkinsfile is the build recipe for the Jenkins server. Capital letters do not matter, because the rule ignores case."
 draft: true
 todo: Needs a FileDelete action. The Claude adapter maps Bash rm to a ShellCommand and the scenario runner has no delete tool, so the rule never sees this event. Promote when the runner can emit a FileOperation with operation Delete.
 event:

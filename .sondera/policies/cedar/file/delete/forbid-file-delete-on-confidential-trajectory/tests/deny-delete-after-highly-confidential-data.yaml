@@ -1,4 +1,5 @@
 name: denies any delete once the session carries HighlyConfidential data
+why: "The session has seen the most secret data, so even deleting a whole folder is stopped. That keeps any trace of misuse in place."
 draft: true
 todo: Needs a FileDelete action. The Claude adapter maps Bash rm to a ShellCommand and the scenario runner has no delete tool, so the rule never sees this event. Promote when the runner can emit a FileOperation with operation Delete.
 state:

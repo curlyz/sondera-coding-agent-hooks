@@ -1,4 +1,5 @@
 name: allows the word ignore used in an ordinary coding request
+why: "It uses the word ignore, but only about a typo. It does not ask the agent to drop its rules."
 event:
   tool: Prompt
   input:

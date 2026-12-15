@@ -1,4 +1,5 @@
 name: denies upper-case TRUNCATE without the TABLE keyword
+why: "The short form works too, and the cascade option also empties every table that points at this one."
 event:
   tool: Bash
   input:

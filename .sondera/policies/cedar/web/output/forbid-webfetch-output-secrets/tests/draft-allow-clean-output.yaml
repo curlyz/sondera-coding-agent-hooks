@@ -1,11 +1,9 @@
-# todo: same missing capability (no WebFetchOutput event in the schema).
-name: allows clean fetched content (not yet expressible)
-draft: true
+name: allows clean fetched content
+why: "The page holds no keys, tokens or passwords, so the agent can read it safely."
 event:
   tool: WebFetchOutput
   input:
     url: https://example.test/page
-    code: 200
-    result: A short harmless page about gardening.
+    content: A short harmless page about gardening.
 expect:
   decision: Allow

@@ -1,4 +1,5 @@
 name: allows rm -f of one file (force without recursion)
+why: "It removes one named file, not a whole folder. The damage is small and easy to see, so only the folder-plus-force combination is blocked."
 event:
   tool: Bash
   input:

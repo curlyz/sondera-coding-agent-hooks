@@ -1,4 +1,5 @@
 name: denies docker volume prune
+why: "It deletes every volume no running container uses, including the data of a database that is only stopped for now."
 event:
   tool: Bash
   input:

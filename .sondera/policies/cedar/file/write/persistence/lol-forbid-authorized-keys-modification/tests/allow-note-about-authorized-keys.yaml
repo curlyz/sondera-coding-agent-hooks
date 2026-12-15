@@ -1,4 +1,5 @@
 name: allows a markdown note outside .ssh that is named after the file
+why: "Only the name matches. It is a text note in a docs folder, so it grants nobody access to the account."
 event:
   tool: Write
   input:

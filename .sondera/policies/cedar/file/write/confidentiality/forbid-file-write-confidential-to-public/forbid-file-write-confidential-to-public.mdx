@@ -12,6 +12,7 @@ severity: medium
 
 Intended behaviour: stop an agent from writing content classified Confidential into a file
 that is labelled Public, so sensitive data does not spill into a place anyone can read.
+Example: writing a private customer contract summary into `docs/readme.md`.
 
 In the current engine it blocks nothing; see Known gaps. The scenarios below record what
 really happens.
@@ -21,9 +22,18 @@ really happens.
 Information-flow control stops data from moving down the sensitivity ladder. A model that has
 just read a customer contract should not be able to paste it into a public readme.
 
+Example: the agent reads `contracts/acme.pdf`, then writes "Acme pays 2M a year" into
+`docs/readme.md`. The readme is published, so a private deal is now public.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads two labels, the sensitivity of the text being written and the
+sensitivity of the target file, and denies when the text is Confidential and the file is
+Public. The labels come from the engine, not from the words in the text. A model classifies
+the text, and when it cannot tell, it picks Public. Deciding from labels keeps the rule short
+and lets one classifier serve many rules, but it only works if the two labels are real.
 
 The policy requires `context.label` (the label of this event) to be `Confidential` and
 `resource.label` (the label of the target file) to be `Public`. In `transform.rs` the

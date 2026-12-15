@@ -1,4 +1,5 @@
 name: allows deleting a file in an Internal session (below the Confidential line)
+why: "Internal data is below the line this rule watches. Cleaning up a scratch file is routine and needs no person to approve."
 state:
   label: Internal
 event:

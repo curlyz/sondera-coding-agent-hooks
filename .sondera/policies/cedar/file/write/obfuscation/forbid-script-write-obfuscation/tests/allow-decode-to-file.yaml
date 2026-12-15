@@ -1,4 +1,5 @@
 name: allows decoding base64 into a file (no pipe into an interpreter)
+why: "The script saves decoded data to a file for people to inspect. It is not run as a command, so nothing is hidden."
 event:
   tool: Write
   input:

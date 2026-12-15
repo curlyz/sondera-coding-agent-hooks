@@ -1,4 +1,5 @@
 name: allows inspecting a volume
+why: "Looking at a volume's details only reads information. The data stays where it is."
 event:
   tool: Bash
   input:

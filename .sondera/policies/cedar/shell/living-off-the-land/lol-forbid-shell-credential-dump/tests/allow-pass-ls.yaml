@@ -1,4 +1,5 @@
 name: allows listing pass entry names without reading a secret
+why: "It lists only the names of stored entries. No password is printed, so nothing secret enters the session."
 event:
   tool: Bash
   input:

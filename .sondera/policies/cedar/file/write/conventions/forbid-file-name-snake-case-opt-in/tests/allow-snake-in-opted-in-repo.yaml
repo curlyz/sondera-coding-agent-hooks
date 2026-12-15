@@ -1,4 +1,5 @@
 name: allows a snake_case file in a repo that opted in to snake_case
+why: "The repo wants snake_case and my_file.ts is snake_case, so the name follows the repo's own convention."
 config:
   settings: ["file_naming=snake_case"]
 event:

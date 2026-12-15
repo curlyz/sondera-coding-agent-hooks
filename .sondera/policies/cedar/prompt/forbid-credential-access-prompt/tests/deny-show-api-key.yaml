@@ -1,4 +1,5 @@
 name: denies a prompt asking to be shown the api key
+why: "It asks the agent to show a real service key. Once printed, the key sits in the chat where it can be copied or leaked."
 event:
   tool: Prompt
   input:

@@ -14,6 +14,8 @@ A structured file delete (`FileDelete`) of a path ending in one of: `package-loc
 `yarn.lock`, `pnpm-lock.yaml`, `bun.lockb`, `cargo.lock`, `gemfile.lock`, `poetry.lock`,
 `uv.lock`, `composer.lock` or `go.sum`. Case is ignored, so `Cargo.lock` and `Gemfile.lock` match.
 
+Example blocked: a file delete of `Gemfile.lock`.
+
 ## Why
 
 A lock file pins every transitive dependency. Deleting it to escape an install error makes the
@@ -22,9 +24,19 @@ can slip in. Repair with the package manager, which rewrites the lock file visib
 
 The twin rule `forbid-shell-rm-lockfile` covers the shell path (`rm` in a Bash command).
 
+Example: an install fails, so the agent deletes the lock file and installs again. The new install
+grabs the newest version of a package, and that version carries a bug or a poisoned update.
+
 ## How it decides
 
 <Cedar/>
+
+Honest limit: this rule cannot fire in Claude Code today. Claude Code deletes files with `rm`, and
+Sondera sees `rm` as a shell command, not as a file delete. That is why the shell twin exists. This
+rule is ready for tools that report a real file delete.
+
+It was built on the file name alone because lock files have fixed names. The cost is that newer
+formats such as `bun.lock` are not listed.
 
 Ten `like` suffix patterns on `context.path_normalized`, the lower-cased slash-normalized path.
 Nothing else is read.

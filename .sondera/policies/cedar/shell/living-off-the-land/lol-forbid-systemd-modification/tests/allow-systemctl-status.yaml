@@ -1,4 +1,5 @@
 name: allows reading a unit status
+why: "Checking a service's status only reads information. It makes nothing start at boot."
 event:
   tool: Bash
   input:

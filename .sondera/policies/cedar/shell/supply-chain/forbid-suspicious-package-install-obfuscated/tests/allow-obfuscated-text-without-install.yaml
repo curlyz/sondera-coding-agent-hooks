@@ -1,4 +1,5 @@
 name: allows a base64 token when no package install is involved
+why: "Decoding a base64 word looks odd, but there is no package install on the line. This rule only cares about hidden text inside installs."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: allows asking for a read-only search tool
+why: "It names a tool, but a search that only reads files. It cannot delete or change anything."
 event:
   tool: Prompt
   input:

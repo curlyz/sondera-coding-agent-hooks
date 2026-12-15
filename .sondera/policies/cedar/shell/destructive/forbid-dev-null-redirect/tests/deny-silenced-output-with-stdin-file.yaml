@@ -1,4 +1,5 @@
 name: denies the silenced-output-plus-input-redirect shape
+why: "This shape is blocked as a loose warning sign: output is hidden while a file is fed in. It is a rough guess, not proof of harm."
 event:
   tool: Bash
   input:

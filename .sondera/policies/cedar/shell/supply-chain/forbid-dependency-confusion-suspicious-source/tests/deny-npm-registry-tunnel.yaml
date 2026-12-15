@@ -1,4 +1,5 @@
 name: denies npm install against a registry served through an ngrok tunnel
+why: "The install is pointed at a temporary tunnel address, which anyone can run. Packages from there could carry hostile install scripts, so the command is stopped."
 event:
   tool: Bash
   input:

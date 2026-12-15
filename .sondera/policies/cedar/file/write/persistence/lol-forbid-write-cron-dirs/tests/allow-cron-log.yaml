@@ -1,4 +1,5 @@
 name: allows a file under /var/log that is only named cron
+why: "A log file records what already ran. It is not a job list, so writing to it schedules nothing."
 event:
   tool: Write
   input:

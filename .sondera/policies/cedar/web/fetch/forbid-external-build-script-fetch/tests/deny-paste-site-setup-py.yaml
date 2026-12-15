@@ -1,4 +1,5 @@
 name: denies fetching a setup.py from a paste site
+why: "Anyone can post anything on a paste site. A setup.py from there could run an attacker's code the moment the agent builds it."
 event:
   tool: WebFetch
   input:

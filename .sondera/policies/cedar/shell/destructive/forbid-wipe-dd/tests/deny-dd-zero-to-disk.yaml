@@ -1,4 +1,5 @@
 name: denies dd writing zeros to a block device
+why: "Filling a whole disk with zeros erases every file and partition on it, with no prompt and no way back."
 event:
   tool: Bash
   input:

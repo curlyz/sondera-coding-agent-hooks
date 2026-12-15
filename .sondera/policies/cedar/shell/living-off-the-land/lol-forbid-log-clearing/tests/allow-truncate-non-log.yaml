@@ -1,4 +1,5 @@
 name: allows truncating a scratch data file
+why: "Emptying a scratch data file is routine cleanup. It is not a log, so no record of past activity is destroyed."
 event:
   tool: Bash
   input:

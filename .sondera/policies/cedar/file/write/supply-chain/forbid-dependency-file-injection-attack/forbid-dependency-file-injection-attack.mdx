@@ -23,9 +23,18 @@ Manifests run code on every install or build: lifecycle scripts, build scripts, 
 A single injected line turns a routine install or build into remote code execution on every
 machine and CI runner that touches the repository.
 
+Story: an agent adds a `postinstall` line that fetches a script and runs it. The next
+`npm install` on any laptop or build server runs a stranger's code, and the repo looks the same.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: a scanner reads the written text for attack shapes, such as a download piped
+into a shell or an encoded command, and tags the write `command_injection` or `obfuscation`.
+The rule denies when the file is one of nine dependency or build manifests and a tag is
+present. Naming the files keeps ordinary scripts elsewhere untouched. The trade-off is that
+only listed file names and known shapes are seen.
 
 The path (lower-cased, so `Cargo.toml` matches the `cargo.toml` branch) must end in one of
 the nine manifest names, with a directory in front of it. And

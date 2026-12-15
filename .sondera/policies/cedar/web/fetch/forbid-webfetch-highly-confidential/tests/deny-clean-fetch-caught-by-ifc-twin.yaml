@@ -1,4 +1,5 @@
 name: a clean fetch on a highly confidential trajectory is blocked by the unconditional twin, not by this rule
+why: "Customer records were seen earlier, so the session is at the top secrecy level. This rule ignores a clean fetch, but its stricter twin blocks every fetch."
 state:
   label: HighlyConfidential
 steps:

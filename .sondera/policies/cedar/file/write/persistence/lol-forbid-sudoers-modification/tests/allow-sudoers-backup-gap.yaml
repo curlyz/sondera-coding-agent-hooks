@@ -1,4 +1,5 @@
 name: allows /etc/sudoers.bak (only the exact file and the .d directory are matched)
+why: "Known limit: the rule names the real file and its drop-in folder only. A backup copy next to it is not covered, though it is not used for real."
 # Documents a gap: neighbours such as backups of the file are not covered.
 event:
   tool: Write

@@ -20,9 +20,18 @@ An extra line in `authorized_keys` is a permanent, password-free back door onto 
 that survives reboots and password changes. It is one of the most common persistence tricks
 after an initial compromise.
 
+Story: an agent follows a hidden instruction in a web page and appends a stranger's public
+key. That stranger can now log in whenever they like, and changing the password does not
+lock them out.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads only the path of the file being written. If it is the key list
+inside a user's SSH folder, the write is denied, whatever the text says. Path alone is
+simple and cannot be talked around. The trade-off is that a legitimate key change by a
+person's agent is blocked too.
 
 Two `like` patterns on the lower-cased path: the path must end with the SSH directory followed
 by `authorized_keys` or `authorized_keys2`. There is no content test. The wider rule

@@ -10,15 +10,31 @@ draft: true
 
 ## What it blocks
 
-LotL: block reading SSH private keys and config
+The agent may not read the files in a person's hidden SSH folder: the private keys (names that
+start with `id_`), the client settings file, the list of known servers and the list of allowed
+keys.
+
+Example: a Read of the private key file `id_ed25519` in the person's SSH folder is blocked.
 
 ## Why
 
-Prevents lateral movement credential theft.
+A private SSH key works like a password for servers. Whoever holds it can log in as that person,
+with no other check. If the agent reads the key, the text lands in the chat log and could be pasted
+or sent out by a tricked agent.
+
+Example: a web page hides a line telling the agent to read the key and put it in its answer.
+Without this rule the agent would do it. The settings and known-server files hold no keys, but they
+list which servers the person uses, which is a map for an attacker.
 
 ## How it decides
 
 <Cedar/>
+
+The rule reads one thing: the file path, lower-cased. It blocks four endings inside an SSH folder:
+any file starting with `id_`, and the three fixed names for settings, known servers and allowed
+keys. It was built on the name only because that is simple and cannot be fooled by file content.
+The cost is that a project folder that happens to be called `.ssh` is also blocked, and keys stored
+under other names are not known.
 
 ## Scenarios
 
@@ -26,4 +42,6 @@ Prevents lateral movement credential theft.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Keys with other names or in other folders (a key copied to `/tmp/mykey`) are not covered.
+- The reading of these files through the shell (`cat`) belongs to the shell rules.
+- No scenarios exist yet for this rule.

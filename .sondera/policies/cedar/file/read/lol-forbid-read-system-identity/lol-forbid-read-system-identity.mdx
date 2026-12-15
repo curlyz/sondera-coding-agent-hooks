@@ -10,15 +10,27 @@ draft: true
 
 ## What it blocks
 
-LotL: block reading system identity files (passwd, group)
+The agent may not read the machine's account and network setup files under `/etc`: `passwd`,
+`group`, `shadow`, `hosts`, `resolv.conf` and `hostname`.
+
+Example: a Read of `/etc/passwd` is blocked.
 
 ## Why
 
-Agent has no coding use for OS account data.
+These files tell an attacker who uses the machine, what it is called and which networks it talks
+to. The `shadow` file holds password hashes. A coding task never needs them.
+
+Example: an injected prompt asks the agent to "list the users on this machine" before a break-in.
+The agent would read `/etc/passwd` and hand over the list of accounts.
 
 ## How it decides
 
 <Cedar/>
+
+The rule reads only the file path, lower-cased, and blocks six exact endings under an `etc` folder.
+It was built on the name alone so it is simple and fast. The trade-off: a project folder named `etc`
+with a file called `hosts` is also blocked, and other system files (such as `/etc/os-release`) are
+not covered.
 
 ## Scenarios
 
@@ -26,4 +38,6 @@ Agent has no coding use for OS account data.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other system files (`/etc/os-release`, `/etc/sudoers`) are not listed here.
+- Reading through the shell (`cat /etc/passwd`) belongs to the shell rules.
+- No scenarios exist yet for this rule.

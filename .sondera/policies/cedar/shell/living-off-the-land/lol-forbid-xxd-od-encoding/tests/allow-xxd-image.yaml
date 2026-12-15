@@ -1,4 +1,5 @@
 name: allows hex-dumping an ordinary binary
+why: "Looking at the raw bytes of an image is normal debugging. Nothing in the command points at secrets."
 event:
   tool: Bash
   input:

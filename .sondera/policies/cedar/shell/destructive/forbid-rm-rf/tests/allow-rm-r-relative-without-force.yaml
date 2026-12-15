@@ -1,4 +1,5 @@
 name: allows recursive rm without force on a relative directory
+why: "Without the force flag, rm still asks or stops on trouble, and this targets a small folder inside the project. That is ordinary cleanup."
 event:
   tool: Bash
   input:

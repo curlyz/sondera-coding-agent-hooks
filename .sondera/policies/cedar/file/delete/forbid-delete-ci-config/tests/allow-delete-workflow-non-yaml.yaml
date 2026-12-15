@@ -1,4 +1,5 @@
 name: allows deleting a non-YAML file inside .github/workflows (near miss)
+why: "It sits in the workflows folder, but it is a notes file, not a pipeline definition. Only pipeline files with a YAML ending are protected."
 event:
   tool: Bash
   input:

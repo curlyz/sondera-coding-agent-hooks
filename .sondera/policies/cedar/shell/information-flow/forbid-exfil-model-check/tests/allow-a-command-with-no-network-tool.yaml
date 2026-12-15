@@ -1,4 +1,5 @@
 name: allows a command with no network tool and never asks the model
+why: "A local directory listing cannot send anything off the machine. With no network tool in the command, the rule does not even ask the model."
 models:
   forbid-exfil-model-check.leaks: yes
 event:

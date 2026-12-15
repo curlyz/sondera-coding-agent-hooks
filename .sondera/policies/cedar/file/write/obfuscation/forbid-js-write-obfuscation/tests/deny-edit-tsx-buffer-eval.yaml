@@ -1,4 +1,5 @@
 name: denies an edit that adds an eval of base64 Buffer content to a .tsx file
+why: "The edit decodes a hidden base64 string and runs it as code. A reviewer cannot read what it will do, so it is blocked."
 event:
   tool: Edit
   input:

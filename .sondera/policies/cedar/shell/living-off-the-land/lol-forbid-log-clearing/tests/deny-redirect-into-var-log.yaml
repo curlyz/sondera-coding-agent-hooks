@@ -1,4 +1,5 @@
 name: denies a redirect that overwrites a file under /var/log
+why: "Writing an empty line over a file in the system log folder wipes what it held. That erases the record of past events."
 event:
   tool: Bash
   input:

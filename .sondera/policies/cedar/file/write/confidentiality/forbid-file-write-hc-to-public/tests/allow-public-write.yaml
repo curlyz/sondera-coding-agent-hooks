@@ -1,4 +1,5 @@
 name: allows a Public write to a file
+why: "Open documentation is meant to be public, so putting public text in a public file leaks nothing."
 state: { label: Public }
 event:
   tool: Write

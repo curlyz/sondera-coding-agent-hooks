@@ -1,4 +1,5 @@
 name: denies long flags behind a sudo wrapper
+why: "Spelling the flags out in full and running with admin rights is still a forced folder delete, and with admin rights it can reach protected files."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: allows a plain npm install with no registry override
+why: "No package source is changed, so the install uses the normal public registry. Nothing here points the download at a host the attacker controls."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: allows the Read call on a dependency manifest (the rule judges the result)
+why: "The rule checks what the package file contains after it is read, not the request to open it. Opening one is normal, so the request passes."
 event:
   tool: Read
   input:

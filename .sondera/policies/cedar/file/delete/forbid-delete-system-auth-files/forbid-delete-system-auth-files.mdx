@@ -15,15 +15,27 @@ the user and group databases, the privilege-escalation configuration and its dro
 PAM service folder, and a per-user remote-login settings file. The nine exact patterns are in the
 policy below.
 
+Example blocked: a file delete of the machine's password database in the system folder.
+
 ## Why
 
 These files decide who can log in and with what rights. Deleting the user database can lock
 everyone out of the machine, and removing the per-user remote-login file cuts off remote access.
 No coding task needs either, so a false block costs almost nothing.
 
+Example: a tricked agent removes the file that lists who may run admin commands. The next time
+someone needs admin rights, nobody on the machine can get them.
+
 ## How it decides
 
 <Cedar/>
+
+Honest limit: this rule cannot fire in Claude Code today. Claude Code deletes files with `rm`, and
+Sondera sees `rm` as a shell command, not as a file delete. This rule is ready for tools that
+report a real file delete.
+
+It was built on the file path alone because system files have fixed places. The cost is that
+other system files are not listed.
 
 Nine `like` patterns on `context.path_normalized`, the lower-cased slash-normalized path. The
 system paths need an `etc` folder segment and the per-user ones a hidden `ssh` folder segment. No

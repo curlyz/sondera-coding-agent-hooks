@@ -1,4 +1,5 @@
 name: denies any delete once the session carries Confidential data
+why: "After the agent has seen private data, a trick could make it delete files to hide what it did. Deletes are frozen until a person steps in."
 draft: true
 todo: Needs a FileDelete action. The Claude adapter maps Bash rm to a ShellCommand and the scenario runner has no delete tool, so the rule never sees this event. state.label sets the trajectory label the rule reads. Promote when the runner can emit a FileOperation with operation Delete.
 state:

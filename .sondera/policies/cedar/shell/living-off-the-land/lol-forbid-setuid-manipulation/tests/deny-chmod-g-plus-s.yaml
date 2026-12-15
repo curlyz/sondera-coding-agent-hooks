@@ -1,4 +1,5 @@
 name: denies adding the setgid bit
+why: "The group bit makes a program or folder act with its group's rights. That can quietly widen who can do what."
 event:
   tool: Bash
   input:

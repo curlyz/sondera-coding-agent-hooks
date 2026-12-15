@@ -1,4 +1,5 @@
 name: denies rm -r of a system directory
+why: "The system settings folder holds the files the machine needs to start and run. Deleting it can leave the computer unusable."
 event:
   tool: Bash
   input:

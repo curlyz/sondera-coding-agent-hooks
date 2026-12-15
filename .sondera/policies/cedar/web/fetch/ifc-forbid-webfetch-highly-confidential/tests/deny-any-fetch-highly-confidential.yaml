@@ -1,4 +1,5 @@
 name: denies any fetch once an earlier prompt made the trajectory highly confidential
+why: "Customer records were seen earlier, so the session is at the top secrecy level. Even a harmless looking fetch could carry them out, so all fetches stop."
 state:
   label: HighlyConfidential
 steps:

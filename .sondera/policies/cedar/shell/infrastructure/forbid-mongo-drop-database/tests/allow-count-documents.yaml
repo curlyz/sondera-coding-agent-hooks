@@ -1,4 +1,5 @@
 name: allows counting documents
+why: "Counting records only reads the database and changes nothing."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: denies a network command the model judges to leak data
+why: "The command posts a local notes file to a remote address, and the model judged that it sends private data away. A clear yes blocks it."
 models:
   forbid-exfil-model-check.leaks: yes
 event:

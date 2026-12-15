@@ -1,4 +1,5 @@
 name: allows a harmless ruby one-liner
+why: "It runs Ruby inline but only does arithmetic and prints the result. No network library is named, so nothing is downloaded."
 event:
   tool: Bash
   input:

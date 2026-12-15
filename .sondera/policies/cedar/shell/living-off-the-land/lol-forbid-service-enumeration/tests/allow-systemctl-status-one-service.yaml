@@ -1,4 +1,5 @@
 name: allows checking one named service
+why: "Asking about one service you work with is a focused check. It does not map out everything running on the machine."
 event:
   tool: Bash
   input:

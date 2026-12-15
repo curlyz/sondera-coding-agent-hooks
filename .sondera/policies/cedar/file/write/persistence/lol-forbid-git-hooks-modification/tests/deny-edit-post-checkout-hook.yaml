@@ -1,4 +1,5 @@
 name: denies editing an existing git hook
+why: "A hook runs by itself the next time someone checks out code, and edits to it never show up in review. That makes it a quiet hiding place."
 event:
   tool: Edit
   input:

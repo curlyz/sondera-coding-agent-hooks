@@ -1,4 +1,5 @@
 name: allows a single legitimate base64 decode with no eval
+why: "Decoding a string is common and harmless on its own. It only looks like an attack when the decoded text is also run as code."
 event:
   tool: Write
   input:

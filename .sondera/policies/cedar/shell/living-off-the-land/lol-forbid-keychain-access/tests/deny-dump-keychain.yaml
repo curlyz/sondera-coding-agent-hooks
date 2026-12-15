@@ -1,4 +1,5 @@
 name: denies dumping the whole keychain
+why: "This prints every saved login in the keychain at once. The agent has no reason to hold the user's whole password store."
 event:
   tool: Bash
   input:

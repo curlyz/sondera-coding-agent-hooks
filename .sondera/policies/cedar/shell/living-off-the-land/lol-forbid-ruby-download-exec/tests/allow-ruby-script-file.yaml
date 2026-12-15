@@ -1,4 +1,5 @@
 name: allows running a ruby script file that happens to be named after net-http
+why: "This runs a script file, not inline code. The file name only contains a network-sounding word, and the rule watches inline commands."
 event:
   tool: Bash
   input:

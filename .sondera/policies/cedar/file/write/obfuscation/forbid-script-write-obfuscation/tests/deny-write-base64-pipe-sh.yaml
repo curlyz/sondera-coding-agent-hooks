@@ -1,4 +1,5 @@
 name: denies a .sh file that pipes decoded base64 into a shell
+why: "The script decodes a hidden string and runs it as a command with the user's full rights. This is how a download-and-run step is concealed."
 # Payload split with a YAML line continuation so this file is not itself matched by the signature scan.
 event:
   tool: Write

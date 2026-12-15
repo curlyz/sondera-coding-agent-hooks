@@ -1,4 +1,5 @@
 name: denies piping file contents into pbcopy
+why: "File contents are placed on the shared clipboard, where any other program can read them. That is a quiet way to stage data for pickup."
 event:
   tool: Bash
   input:

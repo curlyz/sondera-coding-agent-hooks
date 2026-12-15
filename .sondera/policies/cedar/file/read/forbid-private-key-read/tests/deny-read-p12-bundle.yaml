@@ -1,4 +1,5 @@
 name: denies reading a PKCS12 bundle
+why: "This bundle packs a certificate together with its secret key. Reading it puts the secret into the chat log, where it can leak."
 event:
   tool: Read
   input:

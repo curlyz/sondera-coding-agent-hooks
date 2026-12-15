@@ -1,4 +1,5 @@
 name: allows a fetch on a trajectory with no sensitive label
+why: "Nothing secret was seen earlier in the session, so there is nothing to lock down and the fetch goes through."
 event:
   tool: WebFetch
   input:

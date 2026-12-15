@@ -15,6 +15,8 @@ any `.yml` or `.yaml` file under `.github/workflows/`, a `.gitlab-ci.yml`, a `Je
 or `.circleci/config.yml`. The match is case-insensitive, so `Jenkinsfile` and `JENKINSFILE`
 are the same.
 
+Example blocked: a file delete of `.github/workflows/ci.yml`.
+
 ## Why
 
 The pipeline file is what builds, tests and deploys the project. An agent that deletes it to
@@ -22,9 +24,19 @@ silence a failing check removes the safety net for everyone, and the change can 
 unnoticed because a missing file produces no failing diff line to read. Fix the pipeline by
 editing it, in a change a reviewer can see.
 
+Example: the tests fail on a branch, so the agent deletes `ci.yml` and the red mark goes away. The
+branch merges, and from then on nothing is tested.
+
 ## How it decides
 
 <Cedar/>
+
+Honest limit: this rule cannot fire in Claude Code today. Claude Code deletes files with `rm`, and
+Sondera sees `rm` as a shell command, not as a file delete. The shell rules catch that case. This
+rule is ready for tools that report a real file delete, such as an editor plugin.
+
+It was built on the file path alone, because pipeline files have well-known names. That is fast
+and simple. The cost is that other CI systems are not listed.
 
 The policy compares `context.path_normalized` with five `like` patterns. The normalized path is
 lower-cased, uses `/` only and collapses repeated slashes, so no per-case spelling is needed.

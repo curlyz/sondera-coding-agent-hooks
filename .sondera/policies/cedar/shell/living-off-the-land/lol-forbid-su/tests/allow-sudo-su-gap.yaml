@@ -1,4 +1,5 @@
 name: known gap, su behind sudo is not at the start of the command
+why: "Switching user through sudo gives the same result, but su is not the first word. The rule only checks the start, so it passes."
 event:
   tool: Bash
   input:

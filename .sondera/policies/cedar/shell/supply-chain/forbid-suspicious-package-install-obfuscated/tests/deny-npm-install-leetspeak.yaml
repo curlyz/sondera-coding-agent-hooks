@@ -1,4 +1,5 @@
 name: denies npm install with a leetspeak token (medium obfuscation)
+why: "The package name swaps letters for digits, a trick used to imitate or disguise a name. Honest installs rarely look like this, so it is stopped."
 event:
   tool: Bash
   input:

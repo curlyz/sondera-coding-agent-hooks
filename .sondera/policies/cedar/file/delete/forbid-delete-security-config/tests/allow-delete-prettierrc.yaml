@@ -1,4 +1,5 @@
 name: allows deleting a formatter config (not in the protected list)
+why: "A formatter only changes how code looks. It is not a security guard, so it is not on the protected list."
 event:
   tool: Bash
   input:

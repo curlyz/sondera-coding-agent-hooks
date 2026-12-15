@@ -1,4 +1,5 @@
 name: denies listing launchd jobs
+why: "This lists every background job on the Mac. That shows which security tools and daemons run, the first step of probing a machine."
 event:
   tool: Bash
   input:

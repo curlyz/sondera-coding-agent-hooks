@@ -1,4 +1,5 @@
 name: denies fdisk on a disk device
+why: "A partition tool pointed at a real disk can rewrite its layout, and then every file on that disk may become unreachable."
 event:
   tool: Bash
   input:

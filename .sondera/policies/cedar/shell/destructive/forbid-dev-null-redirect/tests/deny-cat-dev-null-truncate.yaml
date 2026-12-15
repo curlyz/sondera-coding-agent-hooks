@@ -1,4 +1,5 @@
 name: denies emptying a file with cat /dev/null
+why: "The log file stays in place but all its content is erased, so nothing looks missing while the history is gone."
 event:
   tool: Bash
   input:

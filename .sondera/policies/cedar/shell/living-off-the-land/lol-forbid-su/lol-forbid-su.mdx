@@ -22,11 +22,18 @@ The agent runs as the user who started it. Switching to another account (often r
 step the task almost never needs, and a session that gets there is no longer bounded by that user's
 permissions.
 
+Example: a build fails with "permission denied". The agent runs `su - deploy` to carry on as another
+account. From then on it can read and change that account's files, not just the ones the user
+meant to share.
+
 ## How it decides
 
 Four patterns: `su *` and `su` match only when the command text starts with them (the pattern is
 anchored at the start, with no leading wildcard), `*| su *` matches `su` after a pipe, and
 `*doas *` matches anywhere.
+
+Why built this way: a start-of-line match avoids hitting words that merely contain the letters su.
+The trade-off is that su later in a chain, or behind sudo, is not seen. The known gaps show both.
 
 <Cedar/>
 

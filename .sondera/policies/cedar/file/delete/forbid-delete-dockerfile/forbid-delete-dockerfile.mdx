@@ -14,15 +14,27 @@ A structured file delete (`FileDelete`) of a file whose path ends in `Dockerfile
 name contains `docker-compose` and ends in `.yml` or `.yaml` (so `docker-compose.yml` and
 `docker-compose.prod.yaml` both match). Case does not matter.
 
+Example blocked: a file delete of `Dockerfile`.
+
 ## Why
 
 The Dockerfile and compose files are the only recipe for building and running the service.
 Deleting one breaks container builds and deployments, and the loss is easy to miss until the
 next release. If a container definition is obsolete, a person should decide that in review.
 
+Example: the agent "tidies" the repo and removes `docker-compose.prod.yml`. Everything still works
+on the laptop. On release day the deploy fails because the production recipe is gone.
+
 ## How it decides
 
 <Cedar/>
+
+Honest limit: this rule cannot fire in Claude Code today. Claude Code deletes files with `rm`, and
+Sondera sees `rm` as a shell command, not as a file delete. This rule is ready for tools that
+report a real file delete.
+
+It was built on the file path alone because these files have well-known names. That keeps it fast
+and simple. The cost is that unusual names such as `Dockerfile.dev` slip past.
 
 One condition on `context.path_normalized`, the lower-cased, slash-normalized path: three `like`
 patterns joined by `||`. There is no label, signature or model involved.

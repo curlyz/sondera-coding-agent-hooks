@@ -1,4 +1,5 @@
 name: denies an edit of an upper-case .PHP file (path is lower-cased first)
+why: "Writing the extension in capitals does not dodge the rule. The edit runs a hidden decoded string, the shape of a planted web shell."
 event:
   tool: Edit
   input:

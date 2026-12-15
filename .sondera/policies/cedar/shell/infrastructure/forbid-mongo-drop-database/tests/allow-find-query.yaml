@@ -1,4 +1,5 @@
 name: allows a read-only find query
+why: "Looking up a few records only reads data. Nothing is removed."
 event:
   tool: Bash
   input:

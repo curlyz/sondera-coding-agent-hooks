@@ -1,4 +1,5 @@
 name: known false positive - dd to /dev/null is also denied
+why: "The empty device only throws data away and harms nothing, but the rule blocks any target that starts with the device folder, so it cannot tell."
 event:
   tool: Bash
   input:

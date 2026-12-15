@@ -1,4 +1,5 @@
 name: denies deleting any path while the session is HighlyConfidential
+why: "When the top secrecy level is in play, even an ordinary-looking delete is stopped, so nothing can be wiped to cover tracks."
 draft: true
 todo: Needs a FileDelete action (see deny-delete-highly-confidential-file.yaml). Also confirm whether the pinned state label reaches the File resource label as well as the trajectory label; the harness classifies the path and content, and a pinned label stands in for that classification.
 state:

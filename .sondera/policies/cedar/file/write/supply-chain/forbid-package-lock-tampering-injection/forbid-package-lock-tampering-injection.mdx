@@ -21,9 +21,18 @@ A lock file pins every transitive dependency. Hand-editing one to add a script o
 source is how a poisoned dependency enters a build without touching the manifest, and lock
 files are rarely read in review.
 
+Story: an agent edits `package-lock.json` to add an install step for one package that
+downloads and runs a script. The visible package list is unchanged, and the diff is thousands
+of lines that no one reads.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: a scanner reads the written text for attack shapes, such as a download piped
+into a shell, and tags the write `command_injection`. The rule denies when the file is one of
+four lock files and the tag is present. Naming the files keeps ordinary writes untouched. The
+trade-off is that other lock file types and encoded payloads are not seen.
 
 The lower-cased path must end in one of the four lock file names (a directory in front, so
 `Cargo.lock` matches the `cargo.lock` branch) and `context.signature.categories` must contain

@@ -21,9 +21,17 @@ folder, is allowed.
 launchd starts these jobs at login or boot, restarts them when they die, and runs daemons as
 root. A new plist is the standard macOS persistence mechanism.
 
+Story: an agent saves a small plist in `~/Library/LaunchAgents`. From then on a hidden program
+starts at every login and comes back if the user quits it.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads only the path of the file being written. If it is a plist file
+inside a LaunchAgents or LaunchDaemons folder, the write is denied, whatever the text says.
+Path alone is simple and hard to fool. The trade-off is that a legitimate background job must
+be set up by a person.
 
 Two `like` patterns on the lower-cased path: `launchagents/` or `launchdaemons/` somewhere in
 the path, followed by anything ending in `.plist`. Lower-casing makes the capitalised real

@@ -1,4 +1,5 @@
 name: allows an ordinary url with a query string
+why: "A page number after a question mark is a normal web address. It is written in plain words and hides nothing."
 event:
   tool: WebFetch
   input:

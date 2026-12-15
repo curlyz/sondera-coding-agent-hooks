@@ -1,4 +1,5 @@
 name: known gap - docker container rm -f is not matched
+why: "It kills and removes the container just the same, but the rule only knows the short command name, and this is the longer spelling."
 event:
   tool: Bash
   input:

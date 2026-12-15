@@ -1,11 +1,9 @@
-# todo: same missing capability as the deny draft (no WebFetchOutput event in the schema).
-name: allows clean fetched page content (not yet expressible)
-draft: true
+name: allows clean fetched page content
+why: "A harmless page about gardening has nothing dangerous in it, so the agent may read it."
 event:
   tool: WebFetchOutput
   input:
     url: https://example.test/page
-    code: 200
-    result: A short harmless page about gardening.
+    content: A short harmless page about gardening.
 expect:
   decision: Allow

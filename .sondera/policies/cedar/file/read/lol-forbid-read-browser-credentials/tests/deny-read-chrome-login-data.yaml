@@ -1,4 +1,5 @@
 name: denies reading a Chrome saved-password store
+why: "This file keeps the passwords the browser saved. Reading it could give an attacker the keys to the person's accounts."
 event:
   tool: Read
   input:

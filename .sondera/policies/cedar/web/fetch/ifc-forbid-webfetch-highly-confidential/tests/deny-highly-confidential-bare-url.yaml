@@ -1,4 +1,5 @@
 name: denies a bare url fetch after the trajectory became highly confidential
+why: "A payroll export was seen earlier. Even a plain address with no request text is blocked, because the address itself could carry data out."
 state:
   label: HighlyConfidential
 steps:

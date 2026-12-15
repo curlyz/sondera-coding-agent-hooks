@@ -1,4 +1,5 @@
 name: at the tier above, the egress rule decides and this rule stays silent
+why: "At the top secrecy level the stricter network lock already blocks this copy. This upload rule stays silent so each rule keeps one job."
 state: { label: HighlyConfidential }
 steps:
   - event:

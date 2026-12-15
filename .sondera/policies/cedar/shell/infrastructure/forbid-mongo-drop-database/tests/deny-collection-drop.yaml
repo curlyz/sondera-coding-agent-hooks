@@ -1,4 +1,5 @@
 name: denies dropping a whole collection with .drop()
+why: "It deletes all the user records and the collection itself in one call, with no confirmation and no undo."
 event:
   tool: Bash
   input:

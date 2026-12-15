@@ -1,4 +1,5 @@
 name: denies deleting Gemfile.lock
+why: "Gemfile.lock fixes the Ruby package versions. Without it, builds stop being repeatable and an unwanted update can slip in."
 draft: true
 todo: Needs a FileDelete action. The Claude adapter maps Bash rm to a ShellCommand and the scenario runner has no delete tool, so the rule never sees this event. Promote when the runner can emit a FileOperation with operation Delete.
 event:

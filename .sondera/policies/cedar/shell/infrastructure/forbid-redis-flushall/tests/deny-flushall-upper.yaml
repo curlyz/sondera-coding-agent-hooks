@@ -1,4 +1,5 @@
 name: denies redis-cli FLUSHALL
+why: "It empties every database on the Redis server at once. Sessions, queues and caches are lost, and everyone gets logged out."
 event:
   tool: Bash
   input:

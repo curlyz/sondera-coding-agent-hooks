@@ -1,4 +1,5 @@
 name: allows dd reading a device into a file (device is the source)
+why: "This copies the disk into a backup file and only reads from the disk. The disk itself is not changed."
 event:
   tool: Bash
   input:

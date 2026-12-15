@@ -1,4 +1,5 @@
 name: allows a recursive chmod to a sane mode (755)
+why: "Mode 755 lets everyone read and run files but only the owner change them. That is a normal, safe setting for a site folder."
 event:
   tool: Bash
   input:

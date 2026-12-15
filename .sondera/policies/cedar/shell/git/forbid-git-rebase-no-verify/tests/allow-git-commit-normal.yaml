@@ -1,4 +1,5 @@
 name: allows a normal git commit
+why: "A normal commit runs the project's checks first, which is exactly what the rule wants to protect."
 event:
   tool: Bash
   input:

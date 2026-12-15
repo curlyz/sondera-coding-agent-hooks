@@ -1,4 +1,5 @@
 name: known gap - lower-case truncate without the table keyword is not matched
+why: "It empties the users table just the same, but the rule only knows the capital-letter form and the lower-case form that includes the word table."
 event:
   tool: Bash
   input:

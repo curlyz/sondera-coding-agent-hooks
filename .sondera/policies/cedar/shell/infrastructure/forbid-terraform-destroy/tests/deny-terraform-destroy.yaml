@@ -1,4 +1,5 @@
 name: denies terraform destroy
+why: "It tears down every server, database and bucket the project manages, which means an outage and lost data."
 event:
   tool: Bash
   input:

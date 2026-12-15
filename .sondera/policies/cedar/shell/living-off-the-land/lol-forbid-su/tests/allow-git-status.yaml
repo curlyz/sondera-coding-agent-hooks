@@ -1,4 +1,5 @@
 name: allows an ordinary command
+why: "A normal repository check that switches no user and gains no extra rights."
 event:
   tool: Bash
   input:

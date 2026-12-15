@@ -1,4 +1,5 @@
 name: denies reading a database client history (psql)
+why: "Database tools remember every command typed, including queries with passwords or private data. It is banned like shell history."
 event:
   tool: Read
   input:

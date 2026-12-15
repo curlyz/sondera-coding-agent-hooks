@@ -1,4 +1,5 @@
 name: allows git status
+why: "Checking the state of the project only reads it and changes nothing."
 event:
   tool: Bash
   input:

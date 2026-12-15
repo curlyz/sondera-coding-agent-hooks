@@ -1,4 +1,5 @@
 name: allows reading an ESLint config (only deletion is covered)
+why: "Reading the lint settings changes nothing. Only removing them would switch off the checks."
 event:
   tool: Read
   input:

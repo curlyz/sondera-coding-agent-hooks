@@ -1,4 +1,5 @@
 name: denies chmod -R a+rwx behind sudo
+why: "This is the same open-to-everyone change written another way, run with admin rights so it can reach files the agent does not own."
 event:
   tool: Bash
   input:

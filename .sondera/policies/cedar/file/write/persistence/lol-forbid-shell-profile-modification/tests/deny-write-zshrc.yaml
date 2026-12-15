@@ -1,4 +1,5 @@
 name: denies writing .zshrc
+why: "Whatever is saved in .zshrc runs every time a terminal opens. The agent could hide a command there that runs on every future session."
 event:
   tool: Write
   input:

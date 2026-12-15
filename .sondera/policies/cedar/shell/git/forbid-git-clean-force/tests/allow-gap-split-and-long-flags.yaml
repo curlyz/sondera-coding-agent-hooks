@@ -1,4 +1,5 @@
 name: known gap - separated flags (-d -f) are not matched
+why: "It deletes the same untracked files, but the rule expects the flags written together, and here they are written apart."
 event:
   tool: Bash
   input:

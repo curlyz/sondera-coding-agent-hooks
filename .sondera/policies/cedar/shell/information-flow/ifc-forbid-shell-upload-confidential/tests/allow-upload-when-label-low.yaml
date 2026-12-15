@@ -1,4 +1,5 @@
 name: allows the same curl upload when the trajectory carries no sensitive label
+why: "The same upload is fine here because the agent has read nothing confidential. The block depends on what was read earlier, not on the command alone."
 state: { label: Public }
 steps:
   - event:

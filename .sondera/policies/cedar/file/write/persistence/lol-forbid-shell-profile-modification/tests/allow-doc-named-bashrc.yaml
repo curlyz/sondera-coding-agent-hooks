@@ -1,4 +1,5 @@
 name: allows a markdown doc named after a profile file
+why: "Only the name resembles a startup file. A markdown tips page is never run by a shell."
 event:
   tool: Write
   input:

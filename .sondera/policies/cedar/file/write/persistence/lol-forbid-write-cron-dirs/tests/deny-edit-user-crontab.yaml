@@ -1,4 +1,5 @@
 name: denies editing a user crontab in the spool
+why: "A line added here makes a program run every day on its own, even with nobody logged in. It quietly keeps the agent's work alive."
 event:
   tool: Edit
   input:

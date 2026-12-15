@@ -1,4 +1,5 @@
 name: denies deleting a nested .gitignore
+why: "A package's own ignore list protects that package. Deleting it lets its secrets and generated files slip into a commit."
 draft: true
 todo: Needs a FileDelete action. The Claude adapter maps Bash rm to a ShellCommand and the scenario runner has no delete tool, so the rule never sees this event. Promote when the runner can emit a FileOperation with operation Delete.
 event:

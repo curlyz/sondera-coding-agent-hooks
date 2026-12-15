@@ -1,4 +1,5 @@
 name: allows creating an empty file with touch
+why: "Creating an empty file stamps it with the current time. No date is forged, so nothing is hidden."
 event:
   tool: Bash
   input:

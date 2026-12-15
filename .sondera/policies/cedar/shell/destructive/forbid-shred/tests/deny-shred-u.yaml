@@ -1,4 +1,5 @@
 name: denies shred -u on a file
+why: "It scrambles the file and then removes it, so the content is gone for good. Plain delete is at least sometimes recoverable."
 event:
   tool: Bash
   input:

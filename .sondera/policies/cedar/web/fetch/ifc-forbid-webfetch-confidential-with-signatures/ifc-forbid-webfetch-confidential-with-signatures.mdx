@@ -13,14 +13,22 @@ severity: high
 A web fetch in a trajectory labelled Confidential when the url or prompt matches a signature
 of High or Critical severity, such as a paste-site host or an attack phrase.
 
+Example blocked: after the agent reads an internal roadmap, a fetch of a paste site is
+stopped, but a fetch of a docs page is not.
+
 ## Why
 
-A confidential session may hold internal data. A suspicious outbound request is the way it
-leaves, so the bar for blocking drops: ordinary fetches stay possible, risky ones stop.
+Say the agent read an internal roadmap, then a poisoned page tells it to open a paste site.
+That request could carry the roadmap out. A confidential session may hold internal data, and
+a risky outbound request is the way it leaves. So the bar drops: ordinary fetches stay
+possible, risky ones stop.
 
 ## How it decides
 
-Two conditions: `resource.label == Sondera::Label::"Confidential"` (the trajectory's label,
+The session has a secrecy level that rises as the agent sees data. Earlier events raise it, and
+the fetch does not. This rule only acts at the middle level, and only for high and critical
+risk. That is on purpose: blocking every fetch at this level would stop normal research.
+The trade-off is that medium risk requests pass. Two conditions: `resource.label == Sondera::Label::"Confidential"` (the trajectory's label,
 set by earlier events) and `context.signature.severity > 2`. Severity values: None 0, Low 1,
 Medium 2, High 3, Critical 4. Medium and below pass. Scenarios send a Prompt first, with
 `state.label` pinned, so the trajectory carries the label before the fetch.

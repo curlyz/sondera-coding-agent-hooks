@@ -14,15 +14,29 @@ Any structured file delete (`FileDelete`), of any path, when the event's label i
 or `HighlyConfidential`. The label is the running sensitivity of the whole session: it rises when
 the agent reads or sees classified data and never falls back.
 
+Example blocked: a delete of `tmp/scratch.txt` after the agent opened a Confidential file earlier.
+
 ## Why
 
 An agent that has touched sensitive data can be steered, by a prompt injection or a mistake, to
 cover its tracks. Freezing deletes for the rest of that session keeps the evidence in place. The
 cost is small: deletes during a confidential session need a person.
 
+Example: the agent reads a customer list, then a hidden instruction tells it to copy the list out
+and delete the log files. The copy may be caught later, but with the logs gone nobody can tell what
+happened. Freezing deletes keeps the logs.
+
 ## How it decides
 
 <Cedar/>
+
+Honest limit: this rule cannot fire in Claude Code today. Claude Code deletes files with `rm`, and
+Sondera sees `rm` as a shell command, not as a file delete. This rule is ready for tools that
+report a real file delete.
+
+It was built on the session's secrecy level, not on the file path, because after sensitive data is
+seen any delete could be a cover-up. The cost is that all deletes need a person for the rest of
+that session, and it trusts the classifier to label data correctly.
 
 The condition tests `context.label` for equality with `Confidential`, or with `HighlyConfidential`,
 and nothing about the path. The label in the context is the classified label of the current event

@@ -14,11 +14,11 @@ Commands containing `git commit --no-verify`, `git push --no-verify` or `git mer
 
 ## Why
 
-Pre-commit and pre-push hooks run the project's linters, tests and secret scanners. An agent that hits a failing hook is tempted to skip it and move on. The failure is the check working. The agent should fix the cause, not bypass it.
+Pre-commit and pre-push hooks run the project's linters, tests and secret scanners. An agent that hits a failing hook is tempted to skip it and move on. The failure is the check working. The agent should fix the cause, not bypass it. For example, if a secret scanner stops a commit because a key is in the file, `git commit --no-verify` would let that key reach the shared repository.
 
 ## How it decides
 
-A text match on `context.command` for three phrases, each of the form `git <verb> --no-verify` with exactly one space between words. No signature, label or parse dependency.
+A text match on `context.command` for three phrases, each of the form `git <verb> --no-verify` with exactly one space between words. It is a plain text match because the flag name is the whole signal. The cost is that the flag only counts when it sits right after the verb. No signature, label or parse dependency.
 
 <Cedar/>
 

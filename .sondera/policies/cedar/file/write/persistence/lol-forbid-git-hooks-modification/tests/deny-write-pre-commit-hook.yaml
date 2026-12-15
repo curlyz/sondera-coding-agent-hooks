@@ -1,4 +1,5 @@
 name: denies writing a git pre-commit hook
+why: "A script placed here runs on every commit with the developer's rights, and git does not track it, so no reviewer ever sees it."
 event:
   tool: Write
   input:

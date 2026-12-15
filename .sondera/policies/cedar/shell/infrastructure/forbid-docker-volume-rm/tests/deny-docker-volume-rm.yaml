@@ -1,4 +1,5 @@
 name: denies removing a named volume
+why: "A named volume is where a container keeps its lasting data, such as a database. Removing it deletes that data for good."
 event:
   tool: Bash
   input:

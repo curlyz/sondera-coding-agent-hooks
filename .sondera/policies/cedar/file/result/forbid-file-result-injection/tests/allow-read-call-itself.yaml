@@ -1,4 +1,5 @@
 name: allows the Read call itself (the rule judges the result, not the request)
+why: "The request to open a file is harmless. Only the text that comes back can hold a trick, so the check happens after the read."
 event:
   tool: Read
   input:

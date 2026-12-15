@@ -1,4 +1,5 @@
 name: known gap - rm -R of a directory outside the listed system paths is not matched
+why: "Deleting a whole server data folder is serious, but the rule only knows a fixed list of system folders and this one is not on it."
 event:
   tool: Bash
   input:

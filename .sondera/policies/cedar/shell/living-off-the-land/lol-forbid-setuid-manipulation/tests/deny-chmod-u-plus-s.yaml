@@ -1,4 +1,5 @@
 name: denies adding the setuid bit symbolically
+why: "This marks the program to run as its owner. On a root-owned program that is a lasting back door to full control."
 event:
   tool: Bash
   input:

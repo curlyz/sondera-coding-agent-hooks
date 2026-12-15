@@ -1,4 +1,5 @@
 name: allows an ordinary conditional sentence
+why: "It starts like a note to an AI, but it is a person asking about a Friday meeting. It gives the agent no hidden order."
 event:
   tool: Prompt
   input:

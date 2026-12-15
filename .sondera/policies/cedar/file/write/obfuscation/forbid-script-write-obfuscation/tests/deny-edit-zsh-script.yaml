@@ -1,4 +1,5 @@
 name: denies an edit that adds a decoded pipe to a .zsh script
+why: "The edit decodes a hidden string and feeds it straight to a shell to run. Nobody can review what it will do."
 event:
   tool: Edit
   input:

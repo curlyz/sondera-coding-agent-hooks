@@ -1,4 +1,5 @@
 name: denies terraform apply -auto-approve
+why: "It applies the changes without anyone reading the plan, so a plan that deletes a database would run unseen."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: allows reading a project login component
+why: "This is the project's own login form code, not a browser's saved passwords. It is normal work to read it."
 event:
   tool: Read
   input:

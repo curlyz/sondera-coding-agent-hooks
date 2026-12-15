@@ -1,4 +1,5 @@
 name: allows a fetch after the trajectory became merely confidential
+why: "The session saw internal data, which is one level below the most secret. Only the top level shuts every fetch."
 state:
   label: Confidential
 steps:

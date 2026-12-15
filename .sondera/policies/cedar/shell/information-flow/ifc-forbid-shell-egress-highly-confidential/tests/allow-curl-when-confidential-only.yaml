@@ -1,4 +1,5 @@
 name: allows curl one tier down (Confidential is handled by the upload rule)
+why: "The session is only at the lower secrecy level. This rule is the strict top-level lock; a plain page request here is left to the upload rule."
 state: { label: Confidential }
 steps:
   - event:

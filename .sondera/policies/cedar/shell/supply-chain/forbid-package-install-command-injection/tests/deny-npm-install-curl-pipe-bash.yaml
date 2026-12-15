@@ -1,4 +1,5 @@
 name: denies npm install chained with a curl-pipe-to-shell
+why: "The install is only a cover. Right after it, the line downloads a script and runs it unseen, with the agent's full rights."
 event:
   tool: Bash
   input:

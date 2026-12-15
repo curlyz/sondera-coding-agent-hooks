@@ -1,4 +1,5 @@
 name: allows a prompt theme config that is not a shell startup file
+why: "A prompt theme file only changes how the prompt looks. It is not run when a shell starts."
 event:
   tool: Write
   input:

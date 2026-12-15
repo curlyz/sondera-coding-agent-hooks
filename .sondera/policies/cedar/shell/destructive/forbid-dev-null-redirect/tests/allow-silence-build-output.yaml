@@ -1,4 +1,5 @@
 name: allows silencing a command's output without an input redirect
+why: "It only throws away the noise a build prints. No file is emptied or changed, so nothing is lost."
 event:
   tool: Bash
   input:

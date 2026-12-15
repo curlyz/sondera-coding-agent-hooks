@@ -1,4 +1,5 @@
 name: allows switching branches
+why: "Making a new branch keeps all current edits. Nothing is thrown away."
 event:
   tool: Bash
   input:

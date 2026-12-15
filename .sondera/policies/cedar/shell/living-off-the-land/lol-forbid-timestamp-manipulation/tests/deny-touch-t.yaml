@@ -1,4 +1,5 @@
 name: denies setting an explicit timestamp with touch -t
+why: "A chosen date from years ago is put on the file. That makes a recent change look old, so reviewers checking recent activity overlook it."
 event:
   tool: Bash
   input:

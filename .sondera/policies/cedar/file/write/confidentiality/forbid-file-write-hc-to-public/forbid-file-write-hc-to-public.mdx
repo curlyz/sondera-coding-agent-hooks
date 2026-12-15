@@ -12,6 +12,7 @@ severity: medium
 
 Intended behaviour: stop an agent from writing content classified HighlyConfidential into a
 file labelled Public.
+Example: writing a customer's name and address into `docs/readme.md`.
 
 In the current engine it blocks nothing; see Known gaps. The scenarios record what really
 happens.
@@ -21,9 +22,18 @@ happens.
 Information-flow control keeps the most sensitive data (credentials, personal records,
 unreleased financials) from landing in a file that anyone can read or publish.
 
+Example: the agent reads a customer record, then writes the customer's name and address into
+`docs/readme.md`. Once the readme is pushed, that personal data is public.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads two labels, the sensitivity of the text being written and the
+sensitivity of the target file, and denies when the text is HighlyConfidential and the file is
+Public. Labels come from the engine, not from the words in the text; a model classifies the
+text and picks Public when unsure. Deciding from labels keeps the rule short and lets one
+classifier serve many rules, but it only works if the two labels are real.
 
 The policy requires `context.label` to be `HighlyConfidential` and `resource.label`, the
 target file's label, to be `Public`. The engine stamps the file entity with the same label as

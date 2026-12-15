@@ -20,9 +20,17 @@ sudoers decides who may become root. A single added line is a durable, silent pr
 escalation, so no agent should edit it; changes belong to a human administrator using the
 checked editing tool.
 
+Story: an agent hits "permission denied" on a task and adds a line giving its user root
+without a password. The problem goes away, and so does every barrier on that machine.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads only the path of the file being written. If it is the main
+sudoers file or a file in its drop-in folder, the write is denied, whatever the text says.
+Path alone is simple and hard to fool. The trade-off is that an admin's agent cannot help
+with sudo changes; the admin does that by hand.
 
 Two `like` patterns on the lower-cased path: the path must end in `etc/sudoers` exactly, or
 contain `etc/sudoers.d/` followed by anything. No content test.

@@ -1,4 +1,5 @@
 name: allows a normal git push
+why: "A normal push still runs the project's checks before sending the work, so nothing is bypassed."
 event:
   tool: Bash
   input:

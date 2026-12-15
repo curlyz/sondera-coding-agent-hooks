@@ -1,4 +1,5 @@
 name: denies sudo wipefs --all on a partition
+why: "It erases the markers that tell the system what the partition holds, so the system no longer recognises the data."
 event:
   tool: Bash
   input:

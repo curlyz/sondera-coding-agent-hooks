@@ -1,4 +1,5 @@
 name: allows curl on a trajectory that has taken in nothing sensitive
+why: "The agent has read nothing secret in this session, so there is nothing to leak. A simple web request is ordinary work."
 state: { label: Public }
 steps:
   - event:

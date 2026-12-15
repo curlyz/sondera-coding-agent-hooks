@@ -1,4 +1,5 @@
 name: allows the Read call on a Markdown file (the rule judges the result)
+why: "The rule checks what the document says after it is read, not the request to open it. Opening a README is normal, so the request passes."
 event:
   tool: Read
   input:

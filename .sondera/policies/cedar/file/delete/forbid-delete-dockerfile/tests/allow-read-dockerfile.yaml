@@ -1,4 +1,5 @@
 name: allows reading a Dockerfile (only deletion is covered)
+why: "Reading the build recipe is harmless and often needed. Only deleting it is blocked."
 event:
   tool: Read
   input:

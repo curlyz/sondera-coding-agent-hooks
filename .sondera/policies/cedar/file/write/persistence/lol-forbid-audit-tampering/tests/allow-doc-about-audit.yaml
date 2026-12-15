@@ -1,4 +1,5 @@
 name: allows a project doc that is only named after auditing
+why: "Only the name mentions audit. The file is an ordinary doc in a project folder, not a host logging setting."
 event:
   tool: Write
   input:

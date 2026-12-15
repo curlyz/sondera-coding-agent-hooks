@@ -1,4 +1,5 @@
 name: denies reading a Firefox saved-logins file
+why: "This is where Firefox stores saved site logins. No coding task needs it, and a leak would expose many accounts."
 event:
   tool: Read
   input:

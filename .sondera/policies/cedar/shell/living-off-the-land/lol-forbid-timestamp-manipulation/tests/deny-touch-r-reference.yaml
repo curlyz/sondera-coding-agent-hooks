@@ -1,4 +1,5 @@
 name: denies copying a timestamp from a reference file
+why: "The file takes the date of a system program, so it blends in as if it had always been there. That hides when it was really added."
 event:
   tool: Bash
   input:

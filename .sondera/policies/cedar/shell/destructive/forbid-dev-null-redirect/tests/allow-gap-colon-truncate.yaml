@@ -1,4 +1,5 @@
 name: known gap - truncating with a bare redirect is not matched
+why: "This empties the log file just as well, but it never names the empty device, which is the only wording the rule looks for."
 event:
   tool: Bash
   input:

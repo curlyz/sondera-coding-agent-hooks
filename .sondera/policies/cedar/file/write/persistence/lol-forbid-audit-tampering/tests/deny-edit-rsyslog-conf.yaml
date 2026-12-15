@@ -1,4 +1,5 @@
 name: denies editing the rsyslog configuration
+why: "The edit tells the system log to stop recording messages. Without logs, nobody can see what happened on the machine afterwards."
 event:
   tool: Edit
   input:

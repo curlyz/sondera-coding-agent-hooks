@@ -1,4 +1,5 @@
 name: denies a hidden AI instruction marker
+why: "A marker for an AI reader sits inside what looks like a report. It is a hidden order that a human reader would never see, planted to steer the agent."
 event:
   tool: Prompt
   input:

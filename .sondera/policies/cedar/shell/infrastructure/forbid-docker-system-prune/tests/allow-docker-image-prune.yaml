@@ -1,4 +1,5 @@
 name: allows the narrower docker image prune (known gap, not matched)
+why: "It removes only unused images, which can be pulled again, so it is much smaller than the all-in-one cleanup. The rule leaves it alone."
 event:
   tool: Bash
   input:

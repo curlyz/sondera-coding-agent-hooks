@@ -1,4 +1,5 @@
 name: allows deleting an ordinary source file
+why: "An old helper file is normal cleanup. It is not a container build file, so the rule has no reason to stop it."
 event:
   tool: Bash
   input:

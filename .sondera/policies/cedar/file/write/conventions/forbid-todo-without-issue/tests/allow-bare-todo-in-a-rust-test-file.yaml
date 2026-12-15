@@ -1,4 +1,5 @@
 name: allows a bare TODO in a Rust test file (the exempted branch)
+why: "The word TODO is spotted here, but Rust test files are exempt, so scratch notes in tests are not blocked."
 event:
   tool: Write
   input: { file_path: /workspace/src/parser_test.rs, content: "// TODO: more cases\n" }

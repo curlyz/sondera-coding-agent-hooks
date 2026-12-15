@@ -1,4 +1,5 @@
 name: allows a clean fetch after the trajectory became merely confidential
+why: "The session only touched internal data, which is one level below the most secret. This rule only watches the top level, and the fetch is clean anyway."
 state:
   label: Confidential
 steps:

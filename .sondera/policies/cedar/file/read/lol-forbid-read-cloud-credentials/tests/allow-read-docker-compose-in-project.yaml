@@ -1,4 +1,5 @@
 name: allows reading a compose file inside a project .docker folder
+why: "A compose file describes how to run the project and holds no registry login. Only the exact login file name is banned."
 event:
   tool: Read
   input:

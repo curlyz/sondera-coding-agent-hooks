@@ -1,4 +1,5 @@
 name: denies editing a per-user systemd service unit
+why: "The edit points the service at a different program. It then starts at every login and is restarted if it stops."
 event:
   tool: Edit
   input:

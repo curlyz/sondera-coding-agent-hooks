@@ -1,4 +1,5 @@
 name: allows an ordinary setup.py
+why: "It only gives the package a name and a version. No command runs and nothing is hidden."
 event:
   tool: Write
   input:

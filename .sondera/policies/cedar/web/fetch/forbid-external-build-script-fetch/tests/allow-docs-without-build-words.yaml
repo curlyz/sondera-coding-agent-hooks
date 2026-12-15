@@ -1,4 +1,5 @@
 name: allows a plain documentation fetch with no build script wording
+why: "It reads an ordinary docs page and never mentions a build script. There is nothing to run and no suspicious source."
 event:
   tool: WebFetch
   input:

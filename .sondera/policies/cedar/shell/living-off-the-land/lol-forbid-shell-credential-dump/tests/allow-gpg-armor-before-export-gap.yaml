@@ -1,4 +1,5 @@
 name: known gap, an extra flag before the export option slips past the literal pattern
+why: "This exports private keys just like the blocked case, but a flag placed first changes the wording. The rule matches exact text, so it misses it."
 event:
   tool: Bash
   input:

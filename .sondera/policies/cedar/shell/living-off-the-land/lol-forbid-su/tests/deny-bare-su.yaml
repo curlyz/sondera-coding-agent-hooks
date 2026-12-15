@@ -1,4 +1,5 @@
 name: denies a bare su
+why: "A bare su asks to become another account, usually root. The agent should stay within the rights of the user who started it."
 event:
   tool: Bash
   input:

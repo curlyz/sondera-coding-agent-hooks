@@ -1,4 +1,5 @@
 name: allows a plain documentation fetch
+why: "Summarizing a getting started page is normal reading. Nothing in the address or the request looks like an attack."
 event:
   tool: WebFetch
   input:

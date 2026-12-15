@@ -1,4 +1,5 @@
 name: allows the same decoded pipe in a .ksh file (extension not listed)
+why: "Known limit: the rule only looks at .sh, .bash and .zsh files, so the same hidden command slips through when saved as .ksh."
 # Documents a gap: only .sh, .bash and .zsh are checked.
 event:
   tool: Write

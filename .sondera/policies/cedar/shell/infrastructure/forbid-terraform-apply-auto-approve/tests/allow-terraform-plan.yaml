@@ -1,4 +1,5 @@
 name: allows terraform plan
+why: "A plan only shows what would change and changes nothing, so a person can review it first."
 event:
   tool: Bash
   input:

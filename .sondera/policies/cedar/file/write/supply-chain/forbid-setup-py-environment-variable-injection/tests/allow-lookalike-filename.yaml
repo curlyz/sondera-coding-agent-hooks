@@ -1,4 +1,5 @@
 name: allows the same download-pipe in a file that is not setup.py
+why: "The file is called mysetup.py, not setup.py, so it does not run automatically at install time. This rule guards only the real install file."
 event:
   tool: Write
   input:

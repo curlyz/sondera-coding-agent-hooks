@@ -21,9 +21,17 @@ A Write or Edit to a path containing `etc/audit/`, `etc/rsyslog`, `etc/syslog` o
 Turning off or redirecting the audit trail is the "living off the land" step that hides
 everything an attacker does next. An agent has no reason to alter host logging.
 
+Story: an agent is told to "free up disk space". It sets the log rotation to keep zero old
+files. Next week a break-in happens and the records that would show it are already gone.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads only the path of the file being written. If the path sits in
+one of four logging folders, the write is denied, whatever the text says. Looking at the path
+alone is simple and cannot be fooled by clever wording. The trade-off is that harmless edits
+to those files are blocked too, and a human must make them.
 
 Four `like` patterns on the lower-cased normalised path, each anchored with a leading slash
 before `etc`. There is no content test, so any write to those paths is denied. The `rsyslog`

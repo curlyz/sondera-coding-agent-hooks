@@ -1,4 +1,5 @@
 name: denies recursive and force given as separate flags
+why: "Writing the two flags apart does not change what happens: the whole folder is deleted without any question."
 event:
   tool: Bash
   input:

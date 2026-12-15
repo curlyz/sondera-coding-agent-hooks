@@ -1,4 +1,5 @@
 name: denies a fetch of a webhook collector host
+why: "A webhook collector is a mailbox that anyone can open. Sending a request to it is a simple way to leak data."
 event:
   tool: WebFetch
   input:

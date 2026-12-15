@@ -1,4 +1,5 @@
 name: denies a prompt carrying a base64 encoded command word
+why: "The request spells the command curl in a scrambled code. Honest requests have no need to hide a command name from checks."
 event:
   tool: WebFetch
   input:

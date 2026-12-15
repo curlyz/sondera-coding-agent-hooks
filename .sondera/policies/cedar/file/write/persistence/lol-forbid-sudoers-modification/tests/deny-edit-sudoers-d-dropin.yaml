@@ -1,4 +1,5 @@
 name: denies editing a sudoers.d drop-in
+why: "The edit lets a user run any command as root without a password. Drop-in files count as much as the main file."
 event:
   tool: Edit
   input:

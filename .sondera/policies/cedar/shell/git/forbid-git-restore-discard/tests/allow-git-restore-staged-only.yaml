@@ -1,4 +1,5 @@
 name: allows unstaging a file (index only, working tree kept)
+why: "It only takes the file off the list of things to save. The file's edits stay on disk, so nothing is lost."
 event:
   tool: Bash
   input:

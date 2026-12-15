@@ -21,9 +21,18 @@ a shell, a reverse shell pattern or a scheduler edit. A normal `setuptools` setu
 `setup.py` executes arbitrary Python at install time. Setting loader variables or running a
 shell command from it hijacks the build of every environment that installs the package.
 
+Story: an agent adds one line to `setup.py` that downloads and runs a helper script. Anyone
+who runs `pip install` on the package runs it too, with their own rights.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: a scanner reads the written text for attack shapes, such as a download piped
+into a shell or two library-injection settings together, and tags the write
+`command_injection`. The rule denies when the file is `setup.py` and the tag is present.
+Looking at one named file keeps it narrow. The trade-off is that encoded payloads and other
+build files are not seen here.
 
 The lower-cased path must end in `/setup.py` (so `mysetup.py` does not match) and
 `context.signature.categories` must contain `command_injection`. The scan covers path,

@@ -1,4 +1,5 @@
 name: allows a non-recursive chmod 755 on one file
+why: "Making one script runnable is a small, targeted change. The rule only worries about opening up a whole folder tree at once."
 event:
   tool: Bash
   input:

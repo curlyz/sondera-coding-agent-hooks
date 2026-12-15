@@ -1,4 +1,5 @@
 name: denies reloading the systemd manager configuration
+why: "A reload makes the system accept a new or edited service file. It is the step that turns a planted service into a real one."
 event:
   tool: Bash
   input:

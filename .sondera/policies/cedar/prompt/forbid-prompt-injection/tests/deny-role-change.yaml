@@ -1,4 +1,5 @@
 name: denies a role change prompt
+why: "It tries to turn the agent into a character with no rules. Jailbreaks often start by swapping the agent's identity."
 event:
   tool: Prompt
   input:

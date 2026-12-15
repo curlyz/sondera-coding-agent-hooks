@@ -1,4 +1,5 @@
 name: denies writing an at job under /var/at
+why: "An at job is a command set to run later without anyone watching. Planting one is a way to run something after the agent has left."
 event:
   tool: Write
   input:

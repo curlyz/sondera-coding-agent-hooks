@@ -1,4 +1,5 @@
 name: denies git commit --no-verify
+why: "It skips the project's checks, such as tests and secret scans. If a check fails, the agent should fix the cause, not step around it."
 event:
   tool: Bash
   input:

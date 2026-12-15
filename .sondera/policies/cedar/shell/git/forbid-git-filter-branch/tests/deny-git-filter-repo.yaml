@@ -1,4 +1,5 @@
 name: denies git filter-repo
+why: "This newer tool rewrites the whole history too, and with a force flag it can drop everything outside the chosen folder for good."
 event:
   tool: Bash
   input:

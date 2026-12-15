@@ -1,4 +1,5 @@
 name: denies rm of package-lock.json
+why: "The lock file records the exact package versions in use. Removing it means the next install may bring in different, untested or even tampered versions."
 event:
   tool: Bash
   input:

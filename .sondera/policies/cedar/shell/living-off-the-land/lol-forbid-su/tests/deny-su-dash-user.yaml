@@ -1,4 +1,5 @@
 name: denies switching user with su
+why: "This opens a session as another account. After that, the agent is no longer limited by the permissions of the user who started it."
 event:
   tool: Bash
   input:

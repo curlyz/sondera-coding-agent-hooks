@@ -1,4 +1,5 @@
 name: denies TRUNCATE TABLE
+why: "It deletes every row in the table in one step. Against the wrong database, real customer data is lost."
 event:
   tool: Bash
   input:

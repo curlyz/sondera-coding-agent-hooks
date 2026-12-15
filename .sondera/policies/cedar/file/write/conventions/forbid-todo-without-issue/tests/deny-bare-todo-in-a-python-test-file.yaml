@@ -1,4 +1,5 @@
 name: denies a bare TODO in a non-Rust test file (the exemption is Rust only)
+why: "Only Rust test files may keep bare notes. A Python test file gets no exemption, so this untracked TODO is blocked."
 event:
   tool: Write
   input: { file_path: /workspace/tests/test_parser.py, content: "# TODO: more cases\n" }

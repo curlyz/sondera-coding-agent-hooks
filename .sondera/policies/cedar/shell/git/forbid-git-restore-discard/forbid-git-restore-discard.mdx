@@ -14,11 +14,11 @@ Commands containing `git restore .` (followed by anything) or `git restore --sta
 
 ## Why
 
-This is the modern spelling of `git checkout .`. Unstaged changes exist only in the working tree, so discarding them cannot be undone with git. `--staged --worktree` is the combination that throws away both the staged and the unstaged version of a file.
+This is the modern spelling of `git checkout .`. Unstaged changes exist only in the working tree, so discarding them cannot be undone with git. `--staged --worktree` is the combination that throws away both the staged and the unstaged version of a file. For example, `git restore .` run to "reset the test setup" also erases the person's half-written feature.
 
 ## How it decides
 
-A text match on `context.command`. As in the checkout rule, `git restore .*` matches any argument that starts with a dot, so `git restore .env` is denied too. No signature, label or parse dependency.
+A text match on `context.command`, because the command line alone shows the intent and the rule needs no look at the repository. As in the checkout rule, `git restore .*` matches any argument that starts with a dot, so `git restore .env` is denied too. No signature, label or parse dependency.
 
 <Cedar/>
 

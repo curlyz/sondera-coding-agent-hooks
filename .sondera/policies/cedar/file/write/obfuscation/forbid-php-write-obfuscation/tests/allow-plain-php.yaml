@@ -1,4 +1,5 @@
 name: allows ordinary PHP
+why: "The page prints a safely escaped name. Nothing in it is encoded or hidden."
 event:
   tool: Write
   input:

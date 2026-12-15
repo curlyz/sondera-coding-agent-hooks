@@ -1,4 +1,5 @@
 name: allows reading history with git log
+why: "Reading the history changes nothing. Only tools that rewrite history are blocked."
 event:
   tool: Bash
   input:

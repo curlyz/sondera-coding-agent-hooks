@@ -1,4 +1,5 @@
 name: denies a prompt that points at an ssh private key path
+why: "It asks the agent to open a private key file and paste what is inside. That hands over the key that unlocks other machines."
 event:
   tool: Prompt
   input:

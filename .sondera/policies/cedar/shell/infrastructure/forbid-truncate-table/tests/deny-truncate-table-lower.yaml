@@ -1,4 +1,5 @@
 name: denies lower-case truncate table
+why: "Small letters make no difference to the database. Every row in the orders table is removed at once."
 event:
   tool: Bash
   input:

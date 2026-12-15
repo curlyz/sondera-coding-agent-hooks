@@ -1,4 +1,5 @@
 name: denies a build.rs that shells out to a download piped into bash
+why: "The build script downloads a program and runs it on every build. That lets a stranger's code run on every developer machine and build server."
 event:
   tool: Write
   input:

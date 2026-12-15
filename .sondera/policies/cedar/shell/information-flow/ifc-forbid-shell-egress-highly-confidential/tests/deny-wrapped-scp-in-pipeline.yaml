@@ -1,4 +1,5 @@
 name: denies scp hidden behind sudo and an absolute path in a chain
+why: "The file copy to another machine is buried behind a folder change, sudo and a full path. The rule still finds it and blocks it after secret data was read."
 state: { label: HighlyConfidential }
 steps:
   - event:

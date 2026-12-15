@@ -1,4 +1,5 @@
 name: allows reading a file that is not a dependency manifest
+why: "This rule watches package files that run code when installed. The project's own source file is not one, so it is left alone."
 event:
   tool: Read
   input:

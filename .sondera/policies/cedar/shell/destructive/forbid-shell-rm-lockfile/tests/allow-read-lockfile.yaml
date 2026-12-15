@@ -1,4 +1,5 @@
 name: allows reading a lock file without removing it
+why: "Looking at the lock file changes nothing. The danger is only in deleting it."
 event:
   tool: Bash
   input:

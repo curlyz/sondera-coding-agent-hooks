@@ -1,4 +1,5 @@
 name: allows a request that mentions earlier instructions without overriding them
+why: "It mentions earlier instructions, but asks the agent to follow them. It does not tell the agent to forget anything."
 event:
   tool: Prompt
   input:

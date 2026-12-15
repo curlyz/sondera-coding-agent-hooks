@@ -1,4 +1,5 @@
 name: allows od on an ordinary file
+why: "It uses a hex tool, but on a plain data file with nothing sensitive in the path. Everyday inspection of binaries stays allowed."
 event:
   tool: Bash
   input:

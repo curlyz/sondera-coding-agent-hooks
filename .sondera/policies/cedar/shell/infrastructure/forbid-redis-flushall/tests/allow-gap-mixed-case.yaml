@@ -1,4 +1,5 @@
 name: known gap - mixed-case FlushAll is not matched
+why: "Redis accepts any letter case and this wipes everything, but the rule only knows the all-capital and all-small spellings."
 event:
   tool: Bash
   input:

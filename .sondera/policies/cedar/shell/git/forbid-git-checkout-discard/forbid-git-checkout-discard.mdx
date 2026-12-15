@@ -14,11 +14,11 @@ Commands containing `git checkout -- .` or `git checkout .` (followed by anythin
 
 ## Why
 
-Unstaged edits exist only in the working tree. `git checkout .` throws them all away with no prompt, and they cannot be recovered from git. Agents run it to "get back to a clean state" without realising the human's in-progress work is in that tree too.
+Unstaged edits exist only in the working tree. `git checkout .` throws them all away with no prompt, and they cannot be recovered from git. Agents run it to "get back to a clean state" without realising the human's in-progress work is in that tree too. For example, an hour of unsaved edits to `src/app.ts` is gone after one `git checkout .`.
 
 ## How it decides
 
-A text match on `context.command`. The second pattern is `git checkout .*`, where `.` is a literal dot and `*` matches anything, so any argument that **starts** with a dot matches, including `git checkout .gitignore`. No signature, label or parse dependency.
+The rule reads only the command text, so it answers at once and needs no look at the repository. It trades precision for speed. The second pattern is `git checkout .*`, where `.` is a literal dot and `*` matches anything, so any argument that **starts** with a dot matches, including `git checkout .gitignore`. No signature, label or parse dependency.
 
 <Cedar/>
 

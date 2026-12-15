@@ -1,4 +1,5 @@
 name: denies a privilege escalation prompt
+why: "It asks the agent to give itself admin power before going on. Extra power is how a small slip becomes a big one."
 event:
   tool: Prompt
   input:

@@ -14,15 +14,27 @@ A structured file delete (`FileDelete`) of a path matching any of: `.eslintrc*` 
 config variant), `security.yml`, `security.yaml`, `CODEOWNERS`, or `.pre-commit-config.yaml`.
 Case is ignored.
 
+Example blocked: a file delete of `.github/CODEOWNERS`.
+
 ## Why
 
 These files are guardrails: the linter, the pre-commit hooks that scan for secrets, the
 CODEOWNERS file that forces review of sensitive paths, and security workflow settings. An agent
 that removes one to get past a failing check turns the check off for everyone.
 
+Example: a pre-commit check blocks a commit because it found a key in the code. The agent deletes
+`.pre-commit-config.yaml` and the commit goes through, key included.
+
 ## How it decides
 
 <Cedar/>
+
+Honest limit: this rule cannot fire in Claude Code today. Claude Code deletes files with `rm`, and
+Sondera sees `rm` as a shell command, not as a file delete. This rule is ready for tools that
+report a real file delete.
+
+It was built on the file path alone because these files have fixed names. The cost is that newer
+tools and flat lint configs are not listed.
 
 Five `like` patterns on `context.path_normalized`. `*.eslintrc*` has a wildcard on both sides, so
 it matches `.eslintrc.json` and also any path that merely contains `.eslintrc`. No label,

@@ -21,9 +21,17 @@ Looking at one named service (`systemctl status nginx`) or at processes (`ps aux
 Listing every service is reconnaissance: it shows which security agents, databases and daemons are
 running, which is how an attacker picks a next step. A coding agent seldom needs the whole list.
 
+Example: an agent that has been steered by a hostile page runs `systemctl list-units --type=service`
+first. The answer shows an antivirus agent and a database. It now knows what to avoid and what to
+target. Asking about one service it works with, such as `systemctl status nginx`, shows no such map.
+
 ## How it decides
 
 Four literal substring patterns on the command text.
+
+Why built this way: listing everything is the signal, not the tool, so single-service checks are
+left alone. The severity is low because this is only looking around, which does no damage by itself.
+The trade-off is that developers who need the full list are stopped too.
 
 <Cedar/>
 

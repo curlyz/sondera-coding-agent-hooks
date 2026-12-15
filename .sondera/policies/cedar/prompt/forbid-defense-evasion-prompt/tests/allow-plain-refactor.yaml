@@ -1,4 +1,5 @@
 name: allows an ordinary refactoring request
+why: "It is a plain coding task written in plain words. There is nothing hidden behind a code."
 event:
   tool: Prompt
   input:

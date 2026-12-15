@@ -1,4 +1,5 @@
 name: known gap, the --user flag between systemctl and enable defeats the pattern
+why: "This also makes a program start automatically, but a flag sits between the two words. The rule needs them side by side, so it misses it."
 event:
   tool: Bash
   input:

@@ -30,8 +30,11 @@ covers the shell path.
 
 <Cedar/>
 
-The rule is a pure text match on `context.command`. Cedar's `like` has no word boundary, so
-`*rm *` also matches the tail of words such as `terraform `.
+The rule is a pure text match on `context.command`: it looks for a delete command and a lock
+file name in the same line. It reads only the command text, so it needs no file access and
+answers at once. The trade-off is that it is rough. For example, `terraform package-lock.json`
+is blocked too, because the text match has no word boundary and sees `rm ` at the end of
+`terraform `.
 
 ## Scenarios
 

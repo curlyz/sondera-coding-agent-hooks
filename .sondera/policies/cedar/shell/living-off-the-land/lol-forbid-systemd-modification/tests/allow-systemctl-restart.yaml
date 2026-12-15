@@ -1,4 +1,5 @@
 name: known gap, restarting a unit is not matched by this rule
+why: "Restarting a service does not make it start at every boot, so this rule leaves it alone. It is allowed by design, not an oversight."
 event:
   tool: Bash
   input:

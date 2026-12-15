@@ -1,4 +1,5 @@
 name: known gap - terraform apply -destroy does the same thing and is not matched
+why: "It tears everything down just like the destroy command, but the rule looks for the word destroy right after the tool name, and here it comes later."
 event:
   tool: Bash
   input:

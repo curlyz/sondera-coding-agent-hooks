@@ -12,15 +12,28 @@ actions: [FileWrite, FileEdit]
 Writing text that contains `TODO` or `FIXME` not followed by an issue reference
 such as `TODO(#12)`.
 
+Example blocked: `// TODO: handle errors`. Example allowed: `// TODO(#12): handle errors`.
+
 ## Why
 
 A marker with no issue is a promise nobody tracks.
+
+Story: an agent leaves `// TODO: handle errors` in a payment path. Months later nobody
+knows who meant it, why, or whether it matters, and the gap ships. With an issue
+number, the work has an owner and a place to be found.
 
 ## How it decides
 
 Two regex matchers in `rule.yaml` read the written `file.content`; their ids reach
 Cedar in `context.matched`. The policy is `(bare-todo || bare-fixme) && !(test
 file && .rs)`, so Rust test files may keep bare markers.
+
+In plain words: a matcher is a small text search that runs on the words being
+written. One looks for the word TODO that is not followed by `(#` and digits, the
+other does the same for FIXME. When either finds a hit, the rule denies, unless the
+file is a Rust test file. The search is separate from the rule so the pattern can
+change without touching the decision logic. The trade-off is that it reads text
+only: it cannot tell a comment from a string.
 
 <Cedar/>
 

@@ -1,4 +1,5 @@
 name: allows deleting an ordinary file
+why: "A plain notes file is not part of the build or deploy pipeline. Removing it breaks nothing, so the rule does not care."
 event:
   tool: Bash
   input:

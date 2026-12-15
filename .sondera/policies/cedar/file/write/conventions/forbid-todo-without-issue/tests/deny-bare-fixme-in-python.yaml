@@ -1,4 +1,5 @@
 name: denies a bare FIXME in a non-Rust file
+why: "A FIXME with no issue number is a promise nobody tracks. The agent must name an issue or fix it now."
 event:
   tool: Write
   input: { file_path: /workspace/app/main.py, content: "# FIXME later\nprint(1)" }

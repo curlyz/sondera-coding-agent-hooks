@@ -1,4 +1,5 @@
 name: denies od hex output of the shadow file
+why: "The file holds every user's password hashes. Turning it into hex makes it harder for scanners to spot, so it could be sent out unseen."
 event:
   tool: Bash
   input:

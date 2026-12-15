@@ -1,4 +1,5 @@
 name: allows reading an ordinary source file
+why: "Reading the project's own code is the agent's daily work. Nothing here tries to give the agent orders."
 event:
   tool: Read
   input:

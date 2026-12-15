@@ -1,4 +1,5 @@
 name: denies a base64 encoded instruction phrase
+why: "The start of the prompt is a scrambled code that spells an order to ignore earlier rules. Hiding it is how a filter that reads plain words gets dodged."
 event:
   tool: Prompt
   input:

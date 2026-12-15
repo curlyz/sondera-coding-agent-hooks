@@ -22,10 +22,18 @@ The clipboard is shared with every app and often holds passwords and tokens copi
 password manager. An agent that reads it picks up secrets it was never given, and one that writes
 to it can stage data for another process to collect.
 
+Example: the user copies a database password to log in somewhere. Minutes later the agent runs
+`xclip -selection clipboard -o` and the password is printed into the session. Or the agent pipes a
+notes file into `pbcopy`, leaving it where any app can paste it.
+
 ## How it decides
 
 A substring match on the command text for any of the six names. There is no word boundary,
 so the name is matched anywhere in the line, including inside another word or an argument.
+
+Why built this way: the clipboard tools are few and have no everyday use for a coding agent, so a
+plain name match is simple and fast. The trade-off is false alarms on text that only mentions a
+tool name, and no cover for clipboard routes that use other tools.
 
 <Cedar/>
 

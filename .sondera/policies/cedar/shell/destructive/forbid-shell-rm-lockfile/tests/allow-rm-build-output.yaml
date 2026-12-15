@@ -1,4 +1,5 @@
 name: allows rm of an unrelated build artifact
+why: "A built file can be rebuilt at any time, so deleting it loses nothing. It is not a lock file."
 event:
   tool: Bash
   input:

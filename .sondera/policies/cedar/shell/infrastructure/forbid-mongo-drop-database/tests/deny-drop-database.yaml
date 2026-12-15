@@ -1,4 +1,5 @@
 name: denies db.dropDatabase()
+why: "It deletes the whole database, every collection and record, in one call. Without a backup the data is gone."
 event:
   tool: Bash
   input:

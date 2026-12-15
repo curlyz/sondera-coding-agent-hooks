@@ -1,4 +1,5 @@
 name: allows redirecting a regular file's content to another file
+why: "This copies real content into a new file. Nothing is emptied, because the source is a real file and not the empty device."
 event:
   tool: Bash
   input:

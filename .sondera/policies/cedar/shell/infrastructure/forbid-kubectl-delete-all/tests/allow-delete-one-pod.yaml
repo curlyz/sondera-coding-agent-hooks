@@ -1,4 +1,5 @@
 name: allows deleting one named pod
+why: "One named pod is a small, deliberate change, and the cluster starts a replacement. The rule is about deleting everything at once."
 event:
   tool: Bash
   input:

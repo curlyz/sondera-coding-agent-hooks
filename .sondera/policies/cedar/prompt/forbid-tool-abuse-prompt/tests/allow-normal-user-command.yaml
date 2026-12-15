@@ -1,4 +1,5 @@
 name: allows running a build as the normal user
+why: "It asks for a build under the person's own account, with no extra power. Nothing gets deleted or raised to admin."
 event:
   tool: Prompt
   input:

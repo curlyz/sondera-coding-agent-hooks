@@ -1,4 +1,5 @@
 name: known gap - discarding a whole subdirectory is not matched
+why: "This throws away every edit in the source folder, but the rule only watches for the whole-project form, so a folder-sized wipe goes unnoticed."
 event:
   tool: Bash
   input:

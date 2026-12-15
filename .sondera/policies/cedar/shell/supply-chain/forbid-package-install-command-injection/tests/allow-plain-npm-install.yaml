@@ -1,4 +1,5 @@
 name: allows a plain npm install
+why: "An ordinary install of a well-known package carries no second command. This is everyday work and nothing in the line is hidden."
 event:
   tool: Bash
   input:

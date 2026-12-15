@@ -1,4 +1,5 @@
 name: denies shred with a pass count in a chain
+why: "The tool overwrites the file's content several times, so the data cannot come back from a backup or by recovery."
 event:
   tool: Bash
   input:

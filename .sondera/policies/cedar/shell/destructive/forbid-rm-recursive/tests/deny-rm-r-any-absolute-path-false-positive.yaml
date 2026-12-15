@@ -1,4 +1,5 @@
 name: known false positive - any absolute path after rm -r is denied by the text match
+why: "This is only a temp cache folder, but the rule blocks any full path that starts at the top of the disk, so it cannot tell it from a system folder."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: allows a markdown guide about ssh access outside the .ssh directory
+why: "The guide talks about SSH access but lives in project docs. Writing about keys is different from adding one to the account."
 event:
   tool: Write
   input:

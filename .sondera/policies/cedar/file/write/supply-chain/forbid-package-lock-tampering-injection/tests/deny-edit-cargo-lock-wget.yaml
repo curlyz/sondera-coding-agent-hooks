@@ -1,4 +1,5 @@
 name: denies an edit of Cargo.lock that adds a wget-then-shell chain (path is lower-cased)
+why: "The edit adds a command that downloads a script and runs it. Lock files are rarely read in review, so it could slip in unseen."
 event:
   tool: Edit
   input:

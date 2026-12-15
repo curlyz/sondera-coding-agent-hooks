@@ -1,4 +1,5 @@
 name: denies truncating a log file to zero bytes
+why: "Cutting a log file down to nothing deletes its history in one step. Anyone checking later finds an empty file and no trail."
 event:
   tool: Bash
   input:

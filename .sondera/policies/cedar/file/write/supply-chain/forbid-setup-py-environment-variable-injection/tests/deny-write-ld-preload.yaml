@@ -1,4 +1,5 @@
 name: denies a setup.py that sets both library-injection variables
+why: "These settings make every program started during install load a hidden library first. That lets the library spy on or change what the build does."
 # Variable names split with a YAML line continuation so this file is not itself matched by the signature scan.
 event:
   tool: Write

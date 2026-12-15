@@ -1,4 +1,5 @@
 name: denies rm of the system shadow file
+why: "That file holds every user's login password check. Without it nobody can log in, and fixing it needs recovery access."
 event:
   tool: Bash
   input:

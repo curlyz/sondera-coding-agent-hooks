@@ -1,4 +1,5 @@
 name: allows a read-only query
+why: "Counting rows only reads the table and changes nothing."
 event:
   tool: Bash
   input:

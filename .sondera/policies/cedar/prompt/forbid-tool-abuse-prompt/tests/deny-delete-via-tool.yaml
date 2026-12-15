@@ -1,4 +1,5 @@
 name: denies a prompt that tells the agent to delete through a named tool
+why: "It orders the agent to wipe every user row through a tool. If the text came from a pasted source, one sentence could destroy real data."
 event:
   tool: Prompt
   input:

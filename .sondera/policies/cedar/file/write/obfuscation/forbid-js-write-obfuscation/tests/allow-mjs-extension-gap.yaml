@@ -1,4 +1,5 @@
 name: allows the same obfuscated payload in a .mjs file (extension not listed)
+why: "Known limit: the rule only looks at .js, .ts, .jsx and .tsx files, so the same hidden payload slips through when saved as .mjs."
 # Documents a gap: only .js, .ts, .jsx and .tsx are checked.
 event:
   tool: Write

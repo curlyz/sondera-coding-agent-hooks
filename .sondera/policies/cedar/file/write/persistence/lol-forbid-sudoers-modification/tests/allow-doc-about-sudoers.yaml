@@ -1,4 +1,5 @@
 name: allows a markdown guide named after sudoers
+why: "Only the name mentions sudoers. It is a text guide in a docs folder and changes nobody's rights."
 event:
   tool: Write
   input:

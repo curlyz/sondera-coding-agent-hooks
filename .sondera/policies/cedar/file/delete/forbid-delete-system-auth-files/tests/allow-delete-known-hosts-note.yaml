@@ -1,4 +1,5 @@
 name: allows deleting a scratch file in the project
+why: "A temporary log in the project is ordinary cleanup. It has nothing to do with who can log in to the machine."
 event:
   tool: Bash
   input:

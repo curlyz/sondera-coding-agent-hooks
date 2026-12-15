@@ -1,4 +1,5 @@
 name: allows a recursive chown to an ordinary user
+why: "Giving a folder to a normal user does not lock anyone out. The harm only comes from handing files to the root account."
 event:
   tool: Bash
   input:

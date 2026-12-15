@@ -1,4 +1,5 @@
 name: allows reading a file whose name merely starts with fdisk
+why: "It only reads a text file that happens to have the tool's name in it. No partition tool is run."
 event:
   tool: Bash
   input:

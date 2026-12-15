@@ -1,4 +1,5 @@
 name: denies cargo publish chained with a curl form upload
+why: "After the publish, the line quietly uploads a project file to another site. A release step is being used to send private data out."
 event:
   tool: Bash
   input:

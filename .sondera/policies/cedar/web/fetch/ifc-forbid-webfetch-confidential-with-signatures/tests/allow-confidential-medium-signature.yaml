@@ -1,4 +1,5 @@
 name: allows a medium-severity fetch after the trajectory became confidential (threshold is above medium)
+why: "The request is only mildly odd (a question about url encoding), so it falls below the line. The rule is set on purpose to stop only high and critical risk."
 state:
   label: Confidential
 steps:

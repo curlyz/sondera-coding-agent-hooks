@@ -1,4 +1,5 @@
 name: denies turning the ufw firewall off
+why: "Switching the firewall off exposes the machine's open ports to the network. A coding task almost never needs that."
 event:
   tool: Bash
   input:

@@ -10,19 +10,20 @@ severity: high
 
 ## What it blocks
 
-A web fetch whose prompt mentions `setup.py`, "build script", `Makefile` or `configure`, when
-the fetch (url plus prompt) also matches an exfiltration signature, for example a paste site
-or a webhook collector as the host.
+The agent may not fetch a build script from a place that looks like a data-stealing drop.
+Example: a request "download this setup.py and show it" aimed at a paste site is blocked.
+The same words aimed at a normal docs site are fine.
 
 ## Why
 
-Pulling a build script from a paste site or a collector, then running it, is a classic way to
-run attacker code during a build. The build words alone are normal; the exfiltration-shaped
-source is what turns them into a threat.
+Say the agent pulls a setup.py from a paste site, then runs the build. That file can contain
+anything, such as code that sends your keys to a stranger. The build words alone are normal.
+The suspicious source is what turns them into a threat, so the rule needs both.
 
 ## How it decides
 
-Two conditions must both hold. First, `context.prompt` contains one of the four build words
+The rule is built from two checks so that it blocks little and misses little. A single check
+would either block every mention of setup.py or let every paste site through. Both must hold. First, `context.prompt` contains one of the four build words
 (`like`, case sensitive, no word boundary). Second, `context.signature.categories` contains
 `exfiltration`, which the scan of `url + "\n" + prompt` produces for paste hosts, webhook
 hosts, curl upload forms and similar text. The scenario input takes an optional `prompt`

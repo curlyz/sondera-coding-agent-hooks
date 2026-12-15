@@ -15,14 +15,20 @@ dot-dot-slash (`%2e%2e%2f`), encoded brackets or braces, base64 text of command 
 curl, bash or eval, hex-escaped command names, long base64 blobs, homoglyph letters, and HTML
 entity encoding.
 
+Example blocked: `https://example.test/files/%2e%2e%2fnotes`, which hides a step up out of a
+folder.
+
 ## Why
 
-Plain requests do not need to hide what they say. Encoding is how a request gets past
-text-based checks, for example to walk out of a directory or to smuggle a command.
+Plain requests do not need to hide what they say. Say an attacker wants the agent to reach a
+file outside the allowed folder. Writing the step up as an encoded code can slip past a
+check that reads plain words. Encoding is how a request gets past text-based checks.
 
 ## How it decides
 
-The scan covers `url + "\n" + prompt`. The rule forbids when `context.signature.categories`
+The rule blocks the hiding itself, not any one attack. That is simpler than guessing every
+attack hidden inside. The trade-off is that some honest addresses with encoded brackets get
+blocked too. The scan covers `url + "\n" + prompt`. The rule forbids when `context.signature.categories`
 contains `obfuscation`, produced by the rules in `obfuscation.yar`. A plain percent-encoded
 space does not match.
 

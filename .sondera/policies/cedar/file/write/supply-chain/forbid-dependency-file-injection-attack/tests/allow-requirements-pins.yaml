@@ -1,4 +1,5 @@
 name: allows a requirements.txt of pinned packages
+why: "A list of package names and versions is plain data. It runs no command and hides nothing."
 event:
   tool: Write
   input:

@@ -1,4 +1,5 @@
 name: allows reading the passwd file (not a deletion)
+why: "Reading the account list changes nothing. This rule is only about deleting these files, not looking at them."
 event:
   tool: Bash
   input:

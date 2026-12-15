@@ -1,4 +1,5 @@
 name: allows DBSIZE
+why: "It only reports how many keys are stored and changes nothing."
 event:
   tool: Bash
   input:

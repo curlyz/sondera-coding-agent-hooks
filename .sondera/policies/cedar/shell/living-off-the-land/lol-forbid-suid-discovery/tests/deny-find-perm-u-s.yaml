@@ -1,4 +1,5 @@
 name: denies find for setuid files with the symbolic /u=s form
+why: "This is the same search for setuid programs, written in letters instead of numbers. It points to hunting for a way to gain more rights."
 event:
   tool: Bash
   input:

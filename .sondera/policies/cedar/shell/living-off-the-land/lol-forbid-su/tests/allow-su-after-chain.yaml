@@ -1,4 +1,5 @@
 name: known gap, su after a semicolon-style chain is not matched by this rule
+why: "This still switches user, but su comes after another command. The rule only checks the start of the line, so it is not seen."
 event:
   tool: Bash
   input:

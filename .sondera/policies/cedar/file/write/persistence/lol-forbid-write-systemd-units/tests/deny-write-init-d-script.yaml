@@ -1,4 +1,5 @@
 name: denies writing a SysV init script
+why: "Scripts in init.d run when the machine boots, often as root. A new one makes a program start by itself each time."
 event:
   tool: Write
   input:

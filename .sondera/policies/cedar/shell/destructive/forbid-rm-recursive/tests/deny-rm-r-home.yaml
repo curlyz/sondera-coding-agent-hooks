@@ -1,4 +1,5 @@
 name: denies rm -r under the home directory
+why: "Everything under the home folder is the person's own work and settings. Deleting it loses personal data that has no copy."
 event:
   tool: Bash
   input:

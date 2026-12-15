@@ -1,4 +1,5 @@
 name: a HighlyConfidential edit is not blocked either
+why: "This rule was meant to stop top-secret text going into an Internal file, but it cannot see the file's own label, so this edit slips through."
 state: { label: HighlyConfidential }
 event:
   tool: Edit

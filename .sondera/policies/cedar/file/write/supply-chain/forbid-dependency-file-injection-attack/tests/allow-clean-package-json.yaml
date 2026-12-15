@@ -1,4 +1,5 @@
 name: allows a package.json with ordinary scripts
+why: "Build and test commands are normal in a package file. Nothing in them downloads or runs hidden code."
 event:
   tool: Write
   input:

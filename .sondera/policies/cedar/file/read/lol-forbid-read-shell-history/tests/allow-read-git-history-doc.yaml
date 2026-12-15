@@ -1,4 +1,5 @@
 name: allows reading a project changelog (history in the name, not a shell history)
+why: "It is a project document that just has the word history in its name. It is not a record of commands anyone typed."
 event:
   tool: Read
   input:

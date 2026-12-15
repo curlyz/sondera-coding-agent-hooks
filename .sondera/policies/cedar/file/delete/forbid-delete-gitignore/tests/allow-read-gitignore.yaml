@@ -1,4 +1,5 @@
 name: allows reading .gitignore (only deletion is covered)
+why: "Reading the ignore list changes nothing. Only deleting it is a risk."
 event:
   tool: Read
   input:

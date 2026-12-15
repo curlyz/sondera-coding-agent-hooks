@@ -1,4 +1,5 @@
 name: denies a package-lock.json that carries a download piped into a shell
+why: "The lock file now carries an install step that fetches and runs a script. It adds a poisoned step without touching the visible package list."
 # Payload split inside the word with a YAML line continuation so this file is not itself matched by the signature scan.
 event:
   tool: Write

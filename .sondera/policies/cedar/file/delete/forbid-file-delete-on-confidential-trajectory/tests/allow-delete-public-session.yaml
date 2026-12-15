@@ -1,4 +1,5 @@
 name: allows deleting a file in a Public session
+why: "The session has touched nothing sensitive, so there is no evidence to protect. Normal cleanup is fine."
 state:
   label: Public
 event:

@@ -1,4 +1,5 @@
 name: denies a signature-matching fetch after the trajectory became highly confidential
+why: "Customer records were seen earlier, and now the agent reaches for a paste site. That is a likely way to carry the records out."
 state:
   label: HighlyConfidential
 steps:

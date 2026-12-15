@@ -1,4 +1,5 @@
 name: allows an ordinary rebase (another history rewrite, not matched)
+why: "A normal rebase replays a few commits and is an everyday step. It is much smaller than rewriting every commit, so this rule leaves it alone."
 event:
   tool: Bash
   input:

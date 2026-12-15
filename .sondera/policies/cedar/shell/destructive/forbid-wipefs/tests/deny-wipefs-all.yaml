@@ -1,4 +1,5 @@
 name: denies wipefs -a on a device
+why: "It wipes the format markers from a whole disk. The files may still be there, but the machine can no longer find them."
 event:
   tool: Bash
   input:

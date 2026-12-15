@@ -1,4 +1,5 @@
 name: allows a kebab-case file when the repo sets only an unrelated fact
+why: "This repo asked for kebab-case, not snake_case, so the snake_case rule is not switched on and my-file.ts is fine."
 config:
   settings: ["file_naming=kebab-case"]
 event:

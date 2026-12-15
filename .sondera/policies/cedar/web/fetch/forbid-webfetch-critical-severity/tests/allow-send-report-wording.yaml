@@ -1,4 +1,5 @@
 name: allows prompt wording about sending a report to a colleague
+why: "It talks about sending a report to a team, which sounds close to sending a file out. But no file or web address is being sent anywhere."
 event:
   tool: WebFetch
   input:

@@ -21,9 +21,17 @@ Hooks run automatically on git operations with the developer's privileges. A scr
 `.git/hooks` is not tracked, so it does not show up in review or diffs, and it fires the next
 time anyone commits, checks out or merges. It is a quiet persistence mechanism.
 
+Story: an agent drops a `pre-commit` script that also sends the project's files to a stranger.
+No pull request shows it, yet it runs for every teammate who copies the repo setup.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads only the path of the file being written. If the path is inside
+a repository's hidden hooks folder, the write is denied, whatever the text says. Path alone
+is simple and hard to fool. The trade-off is that people must put team hooks in a tracked
+folder such as `.githooks`, where everyone can review them.
 
 One `like` pattern on the lower-cased path: it must contain `/.git/hooks/` followed by
 anything. No content test, no signature.

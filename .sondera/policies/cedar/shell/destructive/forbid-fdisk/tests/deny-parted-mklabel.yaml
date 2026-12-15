@@ -1,4 +1,5 @@
 name: denies parted creating a new partition table
+why: "Creating a new partition table replaces the disk's layout, which makes the files stored there unreachable."
 event:
   tool: Bash
   input:

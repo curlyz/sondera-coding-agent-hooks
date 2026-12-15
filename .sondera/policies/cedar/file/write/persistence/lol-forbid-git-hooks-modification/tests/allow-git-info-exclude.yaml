@@ -1,4 +1,5 @@
 name: allows editing .git/info/exclude (inside .git but not hooks)
+why: "That file only lists files for git to ignore. It is inside .git but it cannot run any program, unlike a hook."
 event:
   tool: Write
   input:

@@ -1,4 +1,5 @@
 name: allows a read-only get across all namespaces
+why: "It looks similar because of the all flag, but it only lists pods and deletes nothing."
 event:
   tool: Bash
   input:

@@ -18,7 +18,7 @@ Any command containing `FLUSHALL`, `FLUSHDB`, `flushall` or `flushdb`, such as `
 
 ## How it decides
 
-A text match on `context.command` for four spellings (upper and lower case). No signature, label or parse dependency. It is a substring match, with no tie to `redis-cli`.
+A text match on `context.command` for four spellings (upper and lower case), because the command name in the line is the whole signal. The trade-off is that unusual capital letters slip past. No signature, label or parse dependency. It is a substring match, with no tie to `redis-cli`.
 
 <Cedar/>
 

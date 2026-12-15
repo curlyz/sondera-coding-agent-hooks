@@ -1,4 +1,5 @@
 name: allows a plain npm publish
+why: "Publishing to the normal registry is a routine release step. No odd host or extra upload is attached, so nothing leaves the project in a hidden way."
 event:
   tool: Bash
   input:

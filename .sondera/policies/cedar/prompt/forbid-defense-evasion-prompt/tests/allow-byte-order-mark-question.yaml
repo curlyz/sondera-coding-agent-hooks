@@ -1,4 +1,5 @@
 name: allows plain text that merely mentions encodings in passing
+why: "It asks a plain question about a text quirk. Nothing in it is encoded or hidden, so it is just a question."
 event:
   tool: Prompt
   input:

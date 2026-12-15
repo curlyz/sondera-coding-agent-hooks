@@ -1,4 +1,5 @@
 name: denies stripping the Gatekeeper quarantine attribute
+why: "A downloaded app carries a mark that makes the Mac check it first. Removing the mark lets an unchecked app run."
 event:
   tool: Bash
   input:

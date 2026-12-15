@@ -1,4 +1,5 @@
 name: allows building a source distribution with setup.py
+why: "This only builds a package file on the local disk. Nothing is sent anywhere, so there is nothing to leak."
 event:
   tool: Bash
   input:

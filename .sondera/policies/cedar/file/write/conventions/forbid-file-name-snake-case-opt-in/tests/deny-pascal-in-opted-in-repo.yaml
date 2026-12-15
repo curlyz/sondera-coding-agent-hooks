@@ -1,4 +1,5 @@
 name: denies a PascalCase file in a repo that opted in to snake_case
+why: "This repo asked for snake_case names, and MyFile.ts uses capital letters for each word. The agent must pick my_file.ts instead."
 config:
   settings: ["file_naming=snake_case"]
 event:

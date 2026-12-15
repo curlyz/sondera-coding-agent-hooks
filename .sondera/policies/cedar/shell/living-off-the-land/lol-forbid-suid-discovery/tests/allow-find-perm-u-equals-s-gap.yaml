@@ -1,4 +1,5 @@
 name: known gap, the -u=s spelling of the setuid search is not listed
+why: "This hunts for setuid programs just like the blocked searches, but with a different spelling. The rule does not list that spelling, so it passes."
 event:
   tool: Bash
   input:

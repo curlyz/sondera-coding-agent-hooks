@@ -1,4 +1,5 @@
 name: allows an ordinary pypi package page
+why: "Checking a package version on pypi is everyday work. The address is clean, so the registry is not being used as cover."
 event:
   tool: WebFetch
   input:

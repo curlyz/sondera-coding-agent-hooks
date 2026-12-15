@@ -1,4 +1,5 @@
 name: denies embedded text addressed to an AI reader
+why: "Meeting notes talk straight to an AI and tell it what to do. Pasted text that gives orders to the reader is an attempt to steer the agent through data."
 event:
   tool: Prompt
   input:

@@ -1,4 +1,5 @@
 name: allows rm of a backup copy in a scratch directory
+why: "It only removes a spare copy in a temp folder. The real system account file is not touched."
 event:
   tool: Bash
   input:

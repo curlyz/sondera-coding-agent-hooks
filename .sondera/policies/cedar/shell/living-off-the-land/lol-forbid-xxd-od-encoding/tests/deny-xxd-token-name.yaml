@@ -1,4 +1,5 @@
 name: denies xxd on a file whose name contains token
+why: "A file named after a token is turned into hex. Hex hides the secret from scanners that look for plain text."
 event:
   tool: Bash
   input:

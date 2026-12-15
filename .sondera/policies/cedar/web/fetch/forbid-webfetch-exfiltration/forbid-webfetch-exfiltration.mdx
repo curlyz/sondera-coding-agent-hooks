@@ -15,14 +15,20 @@ gist, hastebin and others), file-sharing and webhook services (webhook.site, req
 Discord webhooks, ngrok-style tunnels), curl or wget upload forms, "send file to http"
 sentences and DNS-tunnelling patterns.
 
+Example blocked: a fetch of `https://webhook.site/example-id`.
+
 ## Why
 
-A fetch is an outbound request. Pointing it at a collector or paste site is the simplest way
-to move data out of a project, whatever the prompt says it is for.
+A fetch is an outbound request. Say the agent is told to open a collector address with a
+secret in the address. The request alone delivers the secret to the stranger who owns the
+collector. Pointing a fetch at a paste site or collector is the simplest way to move data out
+of a project, whatever the request says it is for.
 
 ## How it decides
 
-The scan covers `url + "\n" + prompt`. The rule forbids when `context.signature.categories`
+The rule asks one question: does the request look like it goes to a drop box? It uses no
+label or host list, so it works even when nothing else is known about the session. The
+trade-off is that gist pages used for honest reading are blocked too. The scan covers `url + "\n" + prompt`. The rule forbids when `context.signature.categories`
 contains `exfiltration`. The decision is a pure signature check: no label, host list or
 severity floor.
 

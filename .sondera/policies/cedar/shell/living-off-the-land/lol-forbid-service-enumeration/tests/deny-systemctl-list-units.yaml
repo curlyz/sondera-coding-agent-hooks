@@ -1,4 +1,5 @@
 name: denies listing systemd units
+why: "This lists every service the machine runs. It shows what security software and servers are present, which helps an attacker pick a next step."
 event:
   tool: Bash
   input:

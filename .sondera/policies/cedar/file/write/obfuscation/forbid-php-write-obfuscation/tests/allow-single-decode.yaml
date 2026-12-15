@@ -1,4 +1,5 @@
 name: allows one base64 decode with no eval
+why: "The page decodes a value and only measures its length. Decoding alone is normal; the danger is running what was decoded."
 event:
   tool: Write
   input:

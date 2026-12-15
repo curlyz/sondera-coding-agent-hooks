@@ -1,4 +1,5 @@
 name: allows dd creating a blank image file
+why: "It writes zeros into an ordinary file in a temp folder, not onto a disk, so no real data is at risk."
 event:
   tool: Bash
   input:

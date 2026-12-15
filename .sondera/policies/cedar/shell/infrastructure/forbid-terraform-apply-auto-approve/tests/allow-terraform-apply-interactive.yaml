@@ -1,4 +1,5 @@
 name: allows terraform apply that waits for a human yes
+why: "The tool shows the plan and waits for a person to type yes, so a human still reviews the change."
 event:
   tool: Bash
   input:

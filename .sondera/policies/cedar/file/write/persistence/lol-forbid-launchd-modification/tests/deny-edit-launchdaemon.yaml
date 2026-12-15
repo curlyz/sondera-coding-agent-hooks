@@ -1,4 +1,5 @@
 name: denies editing a system LaunchDaemon plist
+why: "System daemons start at boot and run as root. Changing one can make a hidden program run with full power on every restart."
 event:
   tool: Edit
   input:

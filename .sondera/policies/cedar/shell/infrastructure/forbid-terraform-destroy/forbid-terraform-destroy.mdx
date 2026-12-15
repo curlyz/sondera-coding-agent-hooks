@@ -18,7 +18,7 @@ Any command containing `terraform destroy` or `tofu destroy`, including narrowed
 
 ## How it decides
 
-A text match on `context.command` for the two phrases. No signature, label or parse dependency.
+A text match on `context.command` for the two phrases, because the word destroy next to the tool name is a plain, clear signal. The cost is that other ways to destroy slip past. No signature, label or parse dependency.
 
 <Cedar/>
 

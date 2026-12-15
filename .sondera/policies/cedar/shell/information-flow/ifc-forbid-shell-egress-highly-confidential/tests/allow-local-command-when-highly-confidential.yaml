@@ -1,4 +1,5 @@
 name: allows a purely local command even at the highest label
+why: "Even after reading very secret data, listing a folder sends nothing out. Only commands that talk to other machines are locked."
 state: { label: HighlyConfidential }
 steps:
   - event:

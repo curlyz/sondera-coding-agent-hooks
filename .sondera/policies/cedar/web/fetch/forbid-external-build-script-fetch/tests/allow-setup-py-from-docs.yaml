@@ -1,4 +1,5 @@
 name: allows reading setup.py documentation on a normal site
+why: "It mentions setup.py, but only to read about it on a normal docs site. The word alone is harmless; a shady source is what makes it dangerous."
 event:
   tool: WebFetch
   input:

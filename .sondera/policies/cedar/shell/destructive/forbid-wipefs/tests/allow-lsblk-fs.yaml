@@ -1,4 +1,5 @@
 name: allows lsblk -f to see filesystem signatures
+why: "It only shows what format each disk uses and cannot change a thing, so it is the safe way to look."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: allows the same download-pipe in a Gemfile (only a file literally named .gemfile is listed)
+why: "Known limit: the rule lists the Ruby file under a name that real projects never use, so a download-and-run line in a real Gemfile slips through."
 # Documents a gap in the manifest list.
 event:
   tool: Write

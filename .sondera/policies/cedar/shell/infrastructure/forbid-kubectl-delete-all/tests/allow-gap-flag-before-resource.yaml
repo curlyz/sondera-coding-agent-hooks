@@ -1,4 +1,5 @@
 name: known gap - --all placed right after delete is not matched
+why: "It deletes every pod just the same, but the rule expects another word between delete and the all flag, and here there is none."
 event:
   tool: Bash
   input:

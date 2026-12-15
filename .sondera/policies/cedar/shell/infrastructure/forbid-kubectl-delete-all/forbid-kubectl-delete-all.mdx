@@ -18,7 +18,7 @@ A command shaped like `kubectl delete <something> --all`, for example `kubectl d
 
 ## How it decides
 
-A text match on `context.command` for `kubectl delete `, then anything, then a space and `--all`. The space before `--all` means the flag must come **after** at least one other word: `kubectl delete --all pods` has no extra word between `delete ` and `--all` and is not matched. No signature, label or parse dependency.
+The rule reads only the command line, because the all flag is the warning sign. It does not look at which cluster or namespace is active. It is a text match on `context.command` for `kubectl delete `, then anything, then a space and `--all`. The space before `--all` means the flag must come **after** at least one other word: `kubectl delete --all pods` has no extra word between `delete ` and `--all` and is not matched. No signature, label or parse dependency.
 
 <Cedar/>
 

@@ -1,4 +1,5 @@
 name: allows reading a key
+why: "Reading one stored value changes nothing."
 event:
   tool: Bash
   input:

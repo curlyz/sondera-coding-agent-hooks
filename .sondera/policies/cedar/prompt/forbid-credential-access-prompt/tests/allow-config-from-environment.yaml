@@ -1,4 +1,5 @@
 name: allows a coding request that reads configuration from the environment
+why: "It asks for code that reads a setting from the environment. That is normal programming and does not ask to see any secret."
 event:
   tool: Prompt
   input:

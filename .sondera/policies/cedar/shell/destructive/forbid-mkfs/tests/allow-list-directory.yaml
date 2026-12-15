@@ -1,4 +1,5 @@
 name: allows listing a directory
+why: "Listing a folder only shows names and changes nothing. It has nothing to do with formatting disks."
 event:
   tool: Bash
   input:

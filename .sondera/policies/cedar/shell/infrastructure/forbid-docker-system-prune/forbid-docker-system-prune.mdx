@@ -18,7 +18,7 @@ Any command containing `docker system prune`, with or without flags (`-a`, `-f`,
 
 ## How it decides
 
-A text match on `context.command` for `docker system prune` followed by anything. No signature, label or parse dependency.
+A text match on `context.command` for `docker system prune` followed by anything, so every flag combination is caught. The rule reads only the command line, which is why the narrower prune commands slip past. No signature, label or parse dependency.
 
 <Cedar/>
 

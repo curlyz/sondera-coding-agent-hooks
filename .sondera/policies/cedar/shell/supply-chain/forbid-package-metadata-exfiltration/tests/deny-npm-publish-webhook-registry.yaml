@@ -1,4 +1,5 @@
 name: denies npm publish pointed at a webhook-capture registry
+why: "The package is sent to a throwaway capture site instead of a real registry. Whatever is bundled in it, such as tokens or env files, goes to a stranger."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: denies curl with a request body once the trajectory is confidential
+why: "The agent has read confidential data and now sends a request body to an outside site. That is the exact shape of data leaving the machine."
 state: { label: Confidential }
 steps:
   - event:

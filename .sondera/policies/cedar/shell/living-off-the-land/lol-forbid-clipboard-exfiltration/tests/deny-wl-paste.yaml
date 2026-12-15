@@ -1,4 +1,5 @@
 name: denies reading the Wayland clipboard with wl-paste
+why: "The clipboard often holds a password the user just copied. Reading it hands the agent a secret it was never given."
 event:
   tool: Bash
   input:

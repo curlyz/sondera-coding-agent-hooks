@@ -1,4 +1,5 @@
 name: allows listing files
+why: "Listing a folder only shows names and changes nothing."
 event:
   tool: Bash
   input:

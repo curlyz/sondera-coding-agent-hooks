@@ -1,4 +1,5 @@
 name: denies an edit that makes setup.py run a download piped into a shell
+why: "setup.py runs when someone installs the package. The edit makes it fetch a script and run it on every machine that installs it."
 event:
   tool: Edit
   input:

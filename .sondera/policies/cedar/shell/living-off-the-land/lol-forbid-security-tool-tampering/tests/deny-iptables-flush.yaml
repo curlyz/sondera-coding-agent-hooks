@@ -1,4 +1,5 @@
 name: denies flushing all iptables rules
+why: "Flushing deletes every firewall rule at once. The machine is then open to anything on the network."
 event:
   tool: Bash
   input:

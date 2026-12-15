@@ -1,4 +1,5 @@
 name: denies a url with an encoded dot-dot-slash
+why: "The address hides a step up out of a folder behind an encoded code. That is a classic trick to reach files the site never meant to share."
 event:
   tool: WebFetch
   input:

@@ -1,4 +1,5 @@
 name: allows listing containers
+why: "Listing containers only shows what exists and changes nothing."
 event:
   tool: Bash
   input:

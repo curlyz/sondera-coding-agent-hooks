@@ -1,4 +1,5 @@
 name: denies the octal mode 4755 (setuid)
+why: "The leading 4 makes the program run with its owner's rights. If the owner is root, anyone who runs it gets root power."
 event:
   tool: Bash
   input:

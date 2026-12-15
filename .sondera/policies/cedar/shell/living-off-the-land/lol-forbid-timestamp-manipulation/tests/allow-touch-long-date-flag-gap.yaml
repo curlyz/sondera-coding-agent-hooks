@@ -1,4 +1,5 @@
 name: known gap, the long --date option is not listed
+why: "This also sets a fake old date on a file, but with the long option name. The rule lists only the short forms, so it slips by."
 event:
   tool: Bash
   input:

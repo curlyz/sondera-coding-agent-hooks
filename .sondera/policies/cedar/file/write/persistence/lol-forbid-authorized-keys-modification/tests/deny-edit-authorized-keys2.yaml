@@ -1,4 +1,5 @@
 name: denies editing the legacy authorized_keys2 file
+why: "The older key list still works for logins. Changing it can let a stranger's key into the account, so it gets the same protection."
 event:
   tool: Edit
   input:

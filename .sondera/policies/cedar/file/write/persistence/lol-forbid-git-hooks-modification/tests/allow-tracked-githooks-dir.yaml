@@ -1,4 +1,5 @@
 name: allows a hook script in the tracked .githooks directory (not .git/hooks)
+why: "A hook in .githooks is a normal file in the project, so teammates see it in the diff. The hidden folder is what the rule guards."
 event:
   tool: Write
   input:

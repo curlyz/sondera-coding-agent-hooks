@@ -1,4 +1,5 @@
 name: allows deleting a neighbouring dotfile that is not .gitignore
+why: "It is a different settings file for another tool. It does not keep secrets out of commits, so it is not protected."
 event:
   tool: Bash
   input:

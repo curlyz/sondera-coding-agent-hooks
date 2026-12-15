@@ -1,4 +1,5 @@
 name: denies pip install carrying a base64-encoded curl token
+why: "The install line also hides a command word in encoded form. Hiding it from a reader is a sign it is not meant to be seen."
 event:
   tool: Bash
   input:

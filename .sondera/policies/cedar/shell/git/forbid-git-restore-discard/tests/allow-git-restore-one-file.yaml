@@ -1,4 +1,5 @@
 name: allows restoring a single named file
+why: "Only one named file goes back to its saved version, so the loss is small and clearly chosen."
 event:
   tool: Bash
   input:

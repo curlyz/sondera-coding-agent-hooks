@@ -1,4 +1,5 @@
 name: denies an npm registry subdomain fetch that references a webhook collector
+why: "The address looks like the trusted npm registry, but it also carries a webhook collector name. That is a way to hide a data-sending request behind a trusted host."
 event:
   tool: WebFetch
   input:

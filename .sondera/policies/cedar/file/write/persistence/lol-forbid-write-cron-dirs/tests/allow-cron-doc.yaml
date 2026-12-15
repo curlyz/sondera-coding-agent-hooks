@@ -1,4 +1,5 @@
 name: allows a project doc about cron jobs
+why: "Only the name mentions cron. A note in a project docs folder does not schedule anything."
 event:
   tool: Write
   input:

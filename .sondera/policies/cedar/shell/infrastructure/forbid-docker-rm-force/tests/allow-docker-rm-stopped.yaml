@@ -1,4 +1,5 @@
 name: allows docker rm without force (refuses running containers)
+why: "Without force, docker refuses to remove a container that is still running, so a live service is never killed this way."
 event:
   tool: Bash
   input:

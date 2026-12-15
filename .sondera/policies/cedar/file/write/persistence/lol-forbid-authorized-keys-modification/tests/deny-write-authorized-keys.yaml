@@ -1,4 +1,5 @@
 name: denies writing authorized_keys
+why: "Adding a public key here gives its owner a password-free way into the account that survives reboots and password changes."
 # The dot of .ssh is written as \x2e so this file is not itself matched by the signature scan.
 event:
   tool: Write

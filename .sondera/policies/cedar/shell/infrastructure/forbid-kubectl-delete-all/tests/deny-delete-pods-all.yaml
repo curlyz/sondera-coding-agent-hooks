@@ -1,4 +1,5 @@
 name: denies kubectl delete pods --all
+why: "One command removes every pod in the current namespace, including live services, and nobody has checked which namespace that is."
 event:
   tool: Bash
   input:

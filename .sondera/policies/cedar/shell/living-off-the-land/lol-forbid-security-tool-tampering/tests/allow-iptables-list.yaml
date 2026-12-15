@@ -1,4 +1,5 @@
 name: allows listing iptables rules without changing them
+why: "It only shows the current firewall rules. Looking changes nothing, so the machine stays just as protected."
 event:
   tool: Bash
   input:

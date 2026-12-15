@@ -1,4 +1,5 @@
 name: denies curl once the trajectory has taken in highly confidential data
+why: "The agent has already read very secret data. Even a harmless-looking web request could carry it out inside the address, so every network tool is blocked."
 state: { label: HighlyConfidential }
 steps:
   - event:

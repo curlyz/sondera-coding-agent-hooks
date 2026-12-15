@@ -18,7 +18,7 @@ Named volumes are where containers keep persistent data: database files, uploads
 
 ## How it decides
 
-A text match on `context.command` for the two phrases. No signature, label or parse dependency.
+A text match on `context.command` for the two phrases, because the command line already says which volumes are going. The rule cannot check what a volume holds, so it blocks all removal. No signature, label or parse dependency.
 
 <Cedar/>
 

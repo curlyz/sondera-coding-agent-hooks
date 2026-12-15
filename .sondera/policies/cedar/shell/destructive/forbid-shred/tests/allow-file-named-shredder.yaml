@@ -1,4 +1,5 @@
 name: allows reading a file whose name only starts with shred
+why: "It only prints a text file whose name looks similar. The secure-delete tool is never run."
 event:
   tool: Bash
   input:

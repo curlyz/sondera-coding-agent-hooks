@@ -1,4 +1,5 @@
 name: a HighlyConfidential write is not blocked, because the file gets the same label as the event
+why: "The engine gives the target file the same label as the text being written, so the file never looks Public and this write slips through."
 # Documents the real behaviour: the target file is stamped with the event's own label, so
 # "HighlyConfidential event into a Public file" cannot be built. See Known gaps in the .mdx.
 state: { label: HighlyConfidential }

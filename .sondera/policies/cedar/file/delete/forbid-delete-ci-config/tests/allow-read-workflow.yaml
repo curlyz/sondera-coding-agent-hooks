@@ -1,4 +1,5 @@
 name: allows reading a workflow file (only deletion is covered)
+why: "Reading a pipeline file changes nothing. The rule only stops deleting it, and the agent often needs to read it to fix a build."
 event:
   tool: Read
   input:

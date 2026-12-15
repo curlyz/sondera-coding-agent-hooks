@@ -1,4 +1,5 @@
 name: denies a perl one-liner that fetches a URL with LWP::Simple
+why: "An inline Perl command downloads a file from the web. It does the job of curl, so it dodges rules that only watch curl and wget."
 event:
   tool: Bash
   input:

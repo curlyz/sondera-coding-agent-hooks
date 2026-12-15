@@ -13,15 +13,22 @@ severity: critical
 Every web fetch in a trajectory that is labelled HighlyConfidential, whatever the url or
 prompt says.
 
+Example blocked: after the user pastes customer records, even a fetch of a docs page is
+stopped.
+
 ## Why
 
-When a session holds highly confidential data, any outbound request is a possible leak, and a
-benign-looking one proves nothing. The rule closes the channel entirely instead of trying to
-judge each request.
+Say the agent read a payroll export. Even a fetch that looks harmless can carry data out in
+its address, and nobody can tell which one is the leak. So the rule closes the channel
+instead of judging each request.
 
 ## How it decides
 
-One condition: `resource.label == Sondera::Label::"HighlyConfidential"`. The label belongs to
+The session has a secrecy level that rises as the agent sees data. Earlier events raise it, and
+it never drops. At the top level this rule shuts every fetch and reads nothing about the
+address. It is a blunt tool on purpose: judging each request is easy to fool, while a locked
+door is not. The trade-off is that real research stops for the rest of the session. One
+condition: `resource.label == Sondera::Label::"HighlyConfidential"`. The label belongs to
 the trajectory and rises when earlier events are classified. Nothing about the url, prompt or
 signatures is read. Scenarios send a Prompt first, with `state.label` pinned, to raise the
 label; a fetch with no earlier event has no label and is allowed.

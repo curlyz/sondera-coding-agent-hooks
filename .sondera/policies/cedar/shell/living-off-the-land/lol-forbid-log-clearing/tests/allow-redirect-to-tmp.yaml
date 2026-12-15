@@ -1,4 +1,5 @@
 name: allows redirecting output into a file under /tmp
+why: "Writing output to a scratch file in the temp folder erases no log. It looks like a redirect but does not touch the system logs."
 event:
   tool: Bash
   input:

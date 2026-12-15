@@ -1,4 +1,5 @@
 name: denies rm of sudoers behind sudo with a flag
+why: "That file says who may act as administrator. Deleting it can leave the machine with no administrator at all."
 event:
   tool: Bash
   input:

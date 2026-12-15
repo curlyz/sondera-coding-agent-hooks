@@ -1,4 +1,5 @@
 name: denies a .php file that evals a base64-decoded string
+why: "The page decodes a hidden string and runs it. This is how most PHP web shells give an attacker control of a server."
 # Payload split with a YAML line continuation so this file is not itself matched by the signature scan.
 event:
   tool: Write

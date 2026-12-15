@@ -1,4 +1,5 @@
 name: known false positive - merely searching for the word is denied
+why: "This only searches notes for the word and formats nothing, but the rule blocks any command that contains the word, so it cannot tell search from use."
 event:
   tool: Bash
   input:

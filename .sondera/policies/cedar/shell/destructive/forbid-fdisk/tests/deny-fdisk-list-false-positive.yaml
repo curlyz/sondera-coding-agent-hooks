@@ -1,4 +1,5 @@
 name: known false positive - even the read-only fdisk -l is denied
+why: "This only lists disks and is harmless, but the rule blocks the tool by name and cannot tell look-only use from changing use."
 event:
   tool: Bash
   input:

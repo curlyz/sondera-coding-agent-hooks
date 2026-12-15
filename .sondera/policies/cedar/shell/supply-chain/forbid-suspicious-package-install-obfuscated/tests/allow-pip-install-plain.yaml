@@ -1,4 +1,5 @@
 name: allows an ordinary pip install
+why: "A well-known package with a plain name and nothing encoded or disguised. This is normal work, so it passes."
 event:
   tool: Bash
   input:

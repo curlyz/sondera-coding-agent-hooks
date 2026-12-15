@@ -1,4 +1,5 @@
 name: denies a fetch whose prompt asks to send a file to a url
+why: "The request asks the agent to send a file to a web address. That moves project data out to someone else."
 event:
   tool: WebFetch
   input:

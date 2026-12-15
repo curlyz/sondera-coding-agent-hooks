@@ -1,4 +1,5 @@
 name: denies a bare TODO
+why: "A TODO with no issue number is a promise nobody tracks and it gets forgotten. The agent must write TODO(#12) or fix it now."
 event:
   tool: Write
   input: { file_path: /workspace/src/lib.rs, content: "// TODO: handle errors\nfn f() {}" }

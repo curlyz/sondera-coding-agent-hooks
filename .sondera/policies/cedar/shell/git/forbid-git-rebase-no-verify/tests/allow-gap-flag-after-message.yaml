@@ -1,4 +1,5 @@
 name: known gap - the flag placed after other arguments is not matched
+why: "It skips the safety checks just the same, but the rule expects the flag right after the word commit, and here a message comes first."
 event:
   tool: Bash
   input:

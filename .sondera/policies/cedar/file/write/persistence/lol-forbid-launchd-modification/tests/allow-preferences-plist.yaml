@@ -1,4 +1,5 @@
 name: allows a plist outside the launchd directories
+why: "An app settings plist in Preferences only stores options. It does not start any program, so it is not a startup job."
 event:
   tool: Write
   input:

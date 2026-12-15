@@ -1,4 +1,5 @@
 name: denies enabling a unit at boot
+why: "Enabling a service makes it start at every boot. That keeps a program on the machine permanently, which a project task should not do."
 event:
   tool: Bash
   input:

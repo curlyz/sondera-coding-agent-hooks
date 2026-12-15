@@ -18,7 +18,7 @@ Dropping a database or a collection deletes all its documents and indexes in one
 
 ## How it decides
 
-A text match on `context.command` for the two substrings. No signature, label or parse dependency. The patterns are not tied to a Mongo client name, so they match any command that contains them.
+A text match on `context.command` for the two substrings, because the drop call is written in the command itself. The rule cannot see which database it will hit, so it blocks the call everywhere. No signature, label or parse dependency. The patterns are not tied to a Mongo client name, so they match any command that contains them.
 
 <Cedar/>
 

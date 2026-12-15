@@ -21,9 +21,16 @@ A scheduled job runs without anyone logged in and returns after reboots, which m
 classic persistence and delayed-execution mechanism. Agents should not install schedules on
 the host.
 
+Story: an agent adds a daily job that re-downloads and starts its helper program. Even after
+the user deletes the helper, it comes back the next morning.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads only the path of the file being written. If the path is in a
+cron or at job folder, the write is denied, whatever the text says. Path alone is simple
+and hard to fool. The trade-off is that real scheduled jobs must be added by a person.
 
 Three `like` patterns on the lower-cased path. The first (`etc/cron` followed by anything) is a
 prefix match, so it also catches `/etc/crontab` and other names that merely start with `cron`.

@@ -10,20 +10,24 @@ severity: high
 
 ## What it blocks
 
-A fetch whose host is a package registry (pypi.org, npmjs.org, npmjs.com, crates.io,
-rubygems.org, or any subdomain of them) when the url or prompt also matches an exfiltration
-signature of high severity or above, such as a paste site or webhook collector named in the
-query string.
+A fetch to a package registry (pypi, npm, crates.io, rubygems) is blocked when the same
+request also names a paste site or a webhook collector. Example:
+`https://pypi.org/simple/requests/?via=pastebin.com` is blocked. A plain
+`https://pypi.org/project/requests/` is fine.
 
 ## Why
 
-Registries are trusted by default, so an attacker hides a data-sending request behind one,
-for instance a registry url that carries a collector address as a parameter. Plain registry
+Registries are trusted, so an attacker can hide a data-sending request behind one. Say a
+poisoned page tells the agent to fetch a registry address that carries a collector address in
+its options. The registry name looks safe, but the data goes to the stranger. Plain registry
 reads stay allowed because installing and researching packages is normal work.
 
 ## How it decides
 
-All of these must hold: `context.signature.categories` contains `exfiltration`;
+The rule reads the real host of the address, not just the text, so a registry name used as a
+decoy in the path does not fool it. It blocks only when the host is a listed registry and the
+request also shows a high-risk data-sending sign. The trade-off is a short fixed list of five
+registries. `context.signature.categories` contains `exfiltration`;
 `context.url_parse` exists and parsed (`ok`); the parsed host equals or is a subdomain of one
 of the listed registry hosts; and `context.signature.severity >= 3` (high or critical). The
 host comes from the url parser, not from text matching.

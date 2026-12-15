@@ -1,4 +1,5 @@
 name: denies a .js file that evals a decoded base64 string
+why: "The file decodes a hidden string and runs it the moment it loads. This is a common way to smuggle a payload past review."
 # The payload is split with a YAML line continuation so this file is not itself matched by the signature scan.
 event:
   tool: Write

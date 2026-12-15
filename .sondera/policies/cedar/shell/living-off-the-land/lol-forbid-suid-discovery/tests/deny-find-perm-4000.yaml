@@ -1,4 +1,5 @@
 name: denies find for setuid files with -perm -4000
+why: "This lists every program on the disk that runs with its owner's rights. It is the usual first step when hunting for a way to become root."
 event:
   tool: Bash
   input:

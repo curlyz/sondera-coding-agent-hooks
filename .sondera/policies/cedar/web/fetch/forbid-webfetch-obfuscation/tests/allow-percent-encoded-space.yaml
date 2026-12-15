@@ -1,4 +1,5 @@
 name: allows a url with a percent-encoded space
+why: "A space written as %20 is how every web address spells a space. It hides nothing."
 event:
   tool: WebFetch
   input:

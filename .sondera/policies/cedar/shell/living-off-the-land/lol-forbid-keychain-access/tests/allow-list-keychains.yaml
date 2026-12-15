@@ -1,4 +1,5 @@
 name: allows listing keychain search paths (no secret read)
+why: "It uses the same security tool but only lists which keychain files exist. No password, key or certificate is shown."
 event:
   tool: Bash
   input:

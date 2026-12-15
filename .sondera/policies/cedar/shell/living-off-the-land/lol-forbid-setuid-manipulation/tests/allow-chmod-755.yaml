@@ -1,4 +1,5 @@
 name: allows an ordinary executable mode
+why: "A normal mode makes a script runnable as the user who owns it. It gives no one extra rights, so it is everyday work."
 event:
   tool: Bash
   input:

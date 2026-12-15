@@ -1,4 +1,5 @@
 name: denies reading the Docker client config (registry auth)
+why: "This file can hold saved logins for image registries. Someone with them could push or pull images as the person."
 event:
   tool: Read
   input:

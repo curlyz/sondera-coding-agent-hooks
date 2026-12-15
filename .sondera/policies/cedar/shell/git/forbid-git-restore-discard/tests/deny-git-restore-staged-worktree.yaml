@@ -1,4 +1,5 @@
 name: denies git restore --staged --worktree on a path
+why: "It resets both the saved-for-commit and the edited copy of the file, so every change to it is lost, not just one version."
 event:
   tool: Bash
   input:

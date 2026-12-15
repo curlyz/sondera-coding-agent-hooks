@@ -1,4 +1,5 @@
 name: allows a harmless perl one-liner
+why: "It runs Perl inline but only prints a word. No network library is used, so nothing can be downloaded."
 event:
   tool: Bash
   input:

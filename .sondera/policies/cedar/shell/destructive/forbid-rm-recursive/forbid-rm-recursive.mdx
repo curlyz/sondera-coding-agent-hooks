@@ -14,7 +14,7 @@ Recursive `rm` without `-f`, aimed at a root-level path. Three things trigger it
 
 ## Why
 
-A recursive delete of a system directory or a user's home makes the machine unusable or loses all personal data. Without `-f`, `rm` still prompts for some files, which gives a small chance of stopping it, but an agent can pass `yes |` and finish the job. The rule turns "requires review" into a hard stop for the highest-impact targets.
+A recursive delete of a system directory or a user's home makes the machine unusable or loses all personal data. For example, an agent that tidies up with `rm -r ~/projects` removes every project the person has, with no copy. Without `-f`, `rm` still prompts for some files, which gives a small chance of stopping it, but an agent can pass `yes |` and finish the job. The rule turns "requires review" into a hard stop for the highest-impact targets.
 
 ## How it decides
 

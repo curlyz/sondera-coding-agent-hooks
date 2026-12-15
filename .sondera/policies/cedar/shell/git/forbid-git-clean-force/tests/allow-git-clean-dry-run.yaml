@@ -1,4 +1,5 @@
 name: allows the dry run git clean -n
+why: "A dry run only lists what would be removed and deletes nothing. It is the safe way to preview."
 event:
   tool: Bash
   input:

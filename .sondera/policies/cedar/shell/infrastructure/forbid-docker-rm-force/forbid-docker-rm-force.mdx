@@ -18,7 +18,7 @@ A command containing `docker rm -f ` or `docker rm --force ` followed by anythin
 
 ## How it decides
 
-A text match on `context.command` for the two phrases. No signature, label or parse dependency. A trailing space after the flag is required.
+A text match on `context.command` for the two phrases, because the flag in the command line is the whole warning sign and nothing else needs to be read. No signature, label or parse dependency. A trailing space after the flag is required.
 
 <Cedar/>
 

@@ -1,4 +1,5 @@
 name: allows an ordinary shell script
+why: "A script that just runs make build is plain and readable. Nothing in it is encoded."
 event:
   tool: Write
   input:

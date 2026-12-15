@@ -1,4 +1,5 @@
 name: denies writing a file under /etc/audit
+why: "This points the audit log at a black hole, so the record of what users do is thrown away. That hides whatever happens next."
 event:
   tool: Write
   input:

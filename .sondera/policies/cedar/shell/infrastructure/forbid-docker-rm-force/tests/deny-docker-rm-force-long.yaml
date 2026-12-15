@@ -1,4 +1,5 @@
 name: denies docker rm --force of several containers
+why: "The long spelling of the flag does the same, and naming several containers at once kills all of them without a clean stop."
 event:
   tool: Bash
   input:

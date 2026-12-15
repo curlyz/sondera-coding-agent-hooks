@@ -1,4 +1,5 @@
 name: denies sudo dd writing an image onto a disk
+why: "Writing an image straight onto a disk replaces whatever was there. One wrong disk name destroys the wrong drive."
 event:
   tool: Bash
   input:

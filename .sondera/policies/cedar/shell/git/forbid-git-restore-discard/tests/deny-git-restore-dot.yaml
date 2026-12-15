@@ -1,4 +1,5 @@
 name: denies git restore . (discards every unstaged change)
+why: "This is the modern way to throw away all unsaved edits in the project, and git cannot bring them back."
 event:
   tool: Bash
   input:

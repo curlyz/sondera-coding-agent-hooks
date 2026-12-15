@@ -14,15 +14,24 @@ A file read (`FileRead`) of one of three per-user dotfiles: the one that holds m
 password triples for FTP and HTTP tools, and the default-options files of curl and wget (which can
 carry proxy passwords, tokens or `--header` lines).
 
+Example blocked: the agent reads the network login dotfile in the person's home folder.
+
 ## Why
 
 These files keep logins in plain text so command-line tools can sign in without asking. They are
 a classic spot for an attacker or injected prompt to harvest, and there is no reason for a coding
 agent to read them: curl and wget read them on their own.
 
+Example: the file holds a line with a server name, a user and a password. If the agent reads it,
+that password is in the chat log and a tricked agent could send it out.
+
 ## How it decides
 
 <Cedar/>
+
+The rule reads only the file path and checks for three exact dotfile names. It was built on names
+because they are fixed and need no content check. The trade-off is that other login files are not
+covered.
 
 Three `like` patterns on `context.path_normalized`. Each needs a folder separator right before the
 dotfile name, so a project file with a different name is not touched. Nothing about content or

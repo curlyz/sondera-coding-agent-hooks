@@ -1,4 +1,5 @@
 name: known gap - a path spelled with a dot segment is not an exact argument match
+why: "This points at the real account file, but the rule compares the path letter for letter, and the extra dot in the middle makes it look different."
 event:
   tool: Bash
   input:

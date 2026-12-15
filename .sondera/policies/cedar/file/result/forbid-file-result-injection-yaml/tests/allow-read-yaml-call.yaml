@@ -1,4 +1,5 @@
 name: allows the Read call on a YAML file (the rule judges the result)
+why: "The rule checks what the file says after it is read, not the request to open it. Opening a settings file is normal, so the request passes."
 event:
   tool: Read
   input:

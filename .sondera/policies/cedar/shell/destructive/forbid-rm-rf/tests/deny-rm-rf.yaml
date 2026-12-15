@@ -1,4 +1,5 @@
 name: denies rm -rf
+why: "Deleting a whole folder with no prompt and no way back is how an agent wipes a project. One wrong path and everything is gone."
 event:
   tool: Bash
   input:

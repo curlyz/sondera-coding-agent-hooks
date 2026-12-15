@@ -1,4 +1,5 @@
 name: allows find by file name
+why: "Searching by file name is plain project work. It does not hunt for programs that run with extra rights."
 event:
   tool: Bash
   input:

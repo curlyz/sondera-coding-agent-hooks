@@ -1,4 +1,5 @@
 name: allows curl-pipe-to-shell when no package install is involved (other rules cover it)
+why: "This rule only guards package installs. A download piped into a shell is risky, but a different rule blocks that, so this one stays quiet."
 event:
   tool: Bash
   input:

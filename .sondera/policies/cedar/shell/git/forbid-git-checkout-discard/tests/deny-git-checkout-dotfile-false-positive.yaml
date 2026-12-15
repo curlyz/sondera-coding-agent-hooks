@@ -1,4 +1,5 @@
 name: known false positive - checking out a single dotfile is also denied
+why: "This only resets one settings file, which is a small change, but the rule blocks anything that starts with a dot and cannot tell it from the whole-project form."
 event:
   tool: Bash
   input:

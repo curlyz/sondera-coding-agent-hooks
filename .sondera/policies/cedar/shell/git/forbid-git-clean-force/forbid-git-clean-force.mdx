@@ -14,11 +14,11 @@ Commands containing `git clean -f`, `git clean -df`, `git clean -xf` or `git cle
 
 ## Why
 
-Untracked files are not in git, so deleting them is permanent. That includes new source files not yet added, local config, `.env` files and data. With `-x` it also removes ignored files such as `node_modules` and build caches.
+Untracked files are not in git, so deleting them is permanent. That includes new source files not yet added, local config, `.env` files and data. For example, an agent runs `git clean -fd` to tidy up and deletes the new file the person created that morning and had not yet added to git. With `-x` it also removes ignored files such as `node_modules` and build caches.
 
 ## How it decides
 
-A text match on `context.command` for four prefixes. No signature, label or parse dependency. The flags must be written contiguously, starting `-f`, `-df`, `-xf` or `-xdf`.
+A text match on `context.command` for four prefixes, because the command line is all the rule needs to see. No signature, label or parse dependency. The cost is that unusual spellings can slip past. The flags must be written contiguously, starting `-f`, `-df`, `-xf` or `-xdf`.
 
 <Cedar/>
 

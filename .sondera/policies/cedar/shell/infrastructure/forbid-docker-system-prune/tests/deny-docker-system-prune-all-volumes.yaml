@@ -1,4 +1,5 @@
 name: denies docker system prune with all-images and volumes flags
+why: "This also removes unused images and volumes, which may hold database files. It can wipe more than the agent ever created."
 event:
   tool: Bash
   input:

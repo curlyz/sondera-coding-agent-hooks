@@ -18,7 +18,7 @@ A command containing `TRUNCATE TABLE`, `TRUNCATE ` (upper case, any following te
 
 ## How it decides
 
-A text match on `context.command` for three phrases. The matching is case sensitive: only the upper-case `TRUNCATE ` and the exact lower-case `truncate table` are listed. No signature, label or parse dependency.
+A text match on `context.command` for three phrases, because the SQL is written inside the command. The rule cannot see which database it hits, so it blocks the statement everywhere. The matching is case sensitive: only the upper-case `TRUNCATE ` and the exact lower-case `truncate table` are listed. No signature, label or parse dependency.
 
 <Cedar/>
 

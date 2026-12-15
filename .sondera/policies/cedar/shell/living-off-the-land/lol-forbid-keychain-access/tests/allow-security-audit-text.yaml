@@ -1,4 +1,5 @@
 name: allows an unrelated command that merely mentions security
+why: "The word security appears only inside printed text. The keychain tool is never run, so no stored secret is touched."
 event:
   tool: Bash
   input:

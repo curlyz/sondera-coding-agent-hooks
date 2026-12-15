@@ -1,4 +1,5 @@
 name: allows reading a project document about AWS setup
+why: "This is a normal project document that talks about AWS. It lives in the project and holds no login."
 event:
   tool: Read
   input:

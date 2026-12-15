@@ -1,4 +1,5 @@
 name: denies chmod -R 777 on a directory
+why: "It lets every user on the machine change every file in the folder, including private ones, and the old permissions are lost."
 event:
   tool: Bash
   input:

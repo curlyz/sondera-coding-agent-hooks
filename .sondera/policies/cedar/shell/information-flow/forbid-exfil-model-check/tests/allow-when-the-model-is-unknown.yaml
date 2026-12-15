@@ -1,4 +1,5 @@
 name: allows a network command when the model has no answer (unknown does not deny)
+why: "The reviewing model gave no answer, for example because it was offline. The rule only blocks on a clear yes, so work is not stopped by a missing opinion."
 models:
   forbid-exfil-model-check.leaks: unknown
 event:

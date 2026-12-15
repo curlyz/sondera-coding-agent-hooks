@@ -1,4 +1,5 @@
 name: allows find with an ordinary permission filter
+why: "It filters by a normal permission value inside a project folder. That is not a search for setuid programs."
 event:
   tool: Bash
   input:

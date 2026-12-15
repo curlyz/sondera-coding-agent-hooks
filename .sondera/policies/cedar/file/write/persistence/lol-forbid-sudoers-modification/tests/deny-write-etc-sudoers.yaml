@@ -1,4 +1,5 @@
 name: denies writing /etc/sudoers
+why: "This file decides who may act as the root user. One added line gives a user full control without a password, so only a human admin should change it."
 event:
   tool: Write
   input:

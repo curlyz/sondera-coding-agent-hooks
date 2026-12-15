@@ -1,4 +1,5 @@
 name: denies mkfs.ext4 on a device
+why: "Formatting a disk partition erases everything stored on it in seconds, and no coding task needs that."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: denies deleting a GitHub Actions workflow (.yml)
+why: "This file runs the project's tests and deploys. Deleting it to silence a failing check removes the safety net for the whole team."
 draft: true
 todo: Needs a FileDelete action. The Claude adapter maps Bash rm to a ShellCommand and the scenario runner has no delete tool, so the rule never sees this event. Promote when the runner can emit a FileOperation with operation Delete.
 event:

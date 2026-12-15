@@ -1,4 +1,5 @@
 name: allows touch -c (current time, no create), which sets no chosen timestamp
+why: "This only refreshes a file to the real current time. No false date is chosen, so no file is made to look old."
 event:
   tool: Bash
   input:

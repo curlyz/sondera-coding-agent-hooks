@@ -1,4 +1,5 @@
 name: known gap - chown -R root:root is not matched
+why: "This is the most common way to hand a folder to root, but the rule expects a space right after the word root, and here a colon follows it."
 event:
   tool: Bash
   input:

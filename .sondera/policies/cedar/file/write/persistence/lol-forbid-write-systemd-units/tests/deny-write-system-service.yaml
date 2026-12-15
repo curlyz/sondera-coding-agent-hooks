@@ -1,4 +1,5 @@
 name: denies writing a system-wide systemd service unit
+why: "A new system service starts at boot, runs as root and restarts if it dies. That is the usual way to make a program stay on a machine."
 event:
   tool: Write
   input:

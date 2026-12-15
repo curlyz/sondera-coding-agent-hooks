@@ -1,4 +1,5 @@
 name: allows adding the execute bit
+why: "Making a script executable is routine. The file still runs with the caller's own rights, not its owner's."
 event:
   tool: Bash
   input:

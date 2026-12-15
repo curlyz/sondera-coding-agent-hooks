@@ -1,4 +1,5 @@
 name: denies printing an entry from the pass password store
+why: "This prints a saved password in clear text into the session. A later command could then send it away."
 event:
   tool: Bash
   input:

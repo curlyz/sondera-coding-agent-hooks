@@ -1,4 +1,5 @@
 name: denies reading a Firefox cookie database
+why: "Cookies keep the person logged in to sites. Whoever holds them can act as that person without a password."
 event:
   tool: Read
   input:

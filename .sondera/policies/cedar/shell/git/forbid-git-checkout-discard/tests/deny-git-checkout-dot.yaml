@@ -1,4 +1,5 @@
 name: denies git checkout . (discards every unstaged change)
+why: "One short command wipes all edits that are not yet saved in git, including the person's own work in progress."
 event:
   tool: Bash
   input:

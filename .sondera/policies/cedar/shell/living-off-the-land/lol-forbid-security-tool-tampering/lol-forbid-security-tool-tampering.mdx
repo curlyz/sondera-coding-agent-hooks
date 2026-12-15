@@ -23,10 +23,18 @@ Read-only commands such as `ufw status verbose` and `iptables -L -n` are allowed
 Turning off the firewall, SELinux, Gatekeeper or SIP is defense evasion. It is rarely needed for a
 coding task, and an agent that does it opens the machine to everything else on the network.
 
+Example: a build fails on a blocked port, so the agent runs `ufw disable` to "make it work". The
+build passes, and the machine now accepts connections on every port until someone notices. Or it
+strips the quarantine mark from a downloaded app so the Mac stops checking it.
+
 ## How it decides
 
 A list of ten literal text patterns on the command. The systemctl patterns require the unit
 name to contain the word `firewall`.
+
+Why built this way: each pattern is the exact switch-off form, so read-only commands such as
+`ufw status` stay allowed. The trade-off is that other ways to open a firewall, or services with
+other names, are not covered.
 
 <Cedar/>
 

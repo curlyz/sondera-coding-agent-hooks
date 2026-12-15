@@ -1,4 +1,5 @@
 name: known gap - a shell redirect onto a device is not matched
+why: "It overwrites the disk just as dd would, but it does not use dd, and the rule only looks for dd."
 event:
   tool: Bash
   input:

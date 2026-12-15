@@ -1,4 +1,5 @@
 name: allows reading the tail of a log
+why: "Looking at the end of a log is how people debug. Reading changes nothing, so no evidence is lost."
 event:
   tool: Bash
   input:

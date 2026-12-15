@@ -1,4 +1,5 @@
 name: denies vacuuming the systemd journal
+why: "Asking for almost all journal entries to be deleted erases the system's record of what happened. That destroys evidence."
 event:
   tool: Bash
   input:

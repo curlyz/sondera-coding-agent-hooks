@@ -1,4 +1,5 @@
 name: denies a ruby one-liner opening a TCPSocket
+why: "An inline Ruby command opens a direct connection to an outside server. That is a way to send or fetch data without a normal network tool."
 event:
   tool: Bash
   input:

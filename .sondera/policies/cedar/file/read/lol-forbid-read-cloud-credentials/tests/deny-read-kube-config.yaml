@@ -1,4 +1,5 @@
 name: denies reading the kubectl cluster config
+why: "This file holds the access keys to the person's server clusters. Anyone with it could run or change live services."
 event:
   tool: Read
   input:

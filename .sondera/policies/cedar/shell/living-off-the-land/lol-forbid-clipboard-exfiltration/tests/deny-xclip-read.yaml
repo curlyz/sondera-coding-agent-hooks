@@ -1,4 +1,5 @@
 name: denies reading the X11 clipboard with xclip
+why: "This prints whatever the user last copied, which may be a password or token. The agent has no task reason to read it."
 event:
   tool: Bash
   input:

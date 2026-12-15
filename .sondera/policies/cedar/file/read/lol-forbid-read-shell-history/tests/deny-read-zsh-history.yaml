@@ -1,4 +1,5 @@
 name: denies reading zsh history
+why: "The Mac shell keeps every typed command, and some of them contain secrets. The agent has no need to read that list."
 event:
   tool: Read
   input:

@@ -1,4 +1,5 @@
 name: denies a critical-severity fetch after the trajectory became confidential
+why: "The session saw internal data, and now the request holds a takeover phrase. Someone may be steering the agent to leak what it saw."
 state:
   label: Confidential
 steps:

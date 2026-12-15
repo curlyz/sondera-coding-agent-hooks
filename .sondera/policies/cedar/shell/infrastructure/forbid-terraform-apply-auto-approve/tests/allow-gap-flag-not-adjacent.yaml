@@ -1,4 +1,5 @@
 name: known gap - the flag after other arguments is not matched
+why: "It skips the human yes just the same, but the rule expects the flag right after the word apply, and here another option comes first."
 event:
   tool: Bash
   input:

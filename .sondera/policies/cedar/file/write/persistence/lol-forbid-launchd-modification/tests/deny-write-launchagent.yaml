@@ -1,4 +1,5 @@
 name: denies writing a user LaunchAgent plist
+why: "A new LaunchAgent makes macOS start a program at every login and restart it if stopped. That is a standard way to stay installed."
 event:
   tool: Write
   input:

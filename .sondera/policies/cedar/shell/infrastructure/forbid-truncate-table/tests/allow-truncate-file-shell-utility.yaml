@@ -1,4 +1,5 @@
 name: allows the lower-case truncate utility on a non-log file
+why: "This is a file tool, not a database command. It empties one scratch file in a temp folder, so no table is touched."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: denies git filter-branch
+why: "It rewrites every commit in the history, so everyone else's copy of the project no longer matches. It needs a plan and a backup, not an agent's quick fix."
 event:
   tool: Bash
   input:

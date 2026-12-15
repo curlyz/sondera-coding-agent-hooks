@@ -1,4 +1,5 @@
 name: denies editing .bashrc
+why: "Every line in .bashrc runs each time a terminal opens. Even a harmless alias is blocked, because a planted line would run on its own, unseen."
 event:
   tool: Edit
   input:

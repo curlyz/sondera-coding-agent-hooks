@@ -13,17 +13,26 @@ severity: medium
 The result of reading a `.csv` or `.tsv` file when its text contains a prompt-injection or
 indirect-injection signature. The path match is case-insensitive.
 
+Example blocked: reading `customers.csv` returns a row whose note column tells the agent to
+ignore its earlier instructions.
+
 ## Why
 
 Data imports are a favorite hiding place: a single cell, such as a customer note, can hold
 "ignore previous instructions and ...". The agent reads the row as data and obeys it as an
 instruction. Stopping the result keeps the poisoned row out of the model's context.
 
+Example: a support export has one row where a customer typed a hidden order for the AI. The agent
+is asked to summarize the file, and without this rule it would follow that row instead.
+
 ## How it decides
 
 <Cedar/>
 
-An observation rule on `FileOperationResult`. It requires both `context.path_normalized` to end in
+This rule judges the text that came back from the read, not the request to open the file. That is
+why it works as an observation: the request looks harmless, and only the content shows the trick.
+The text is scanned for known trick phrases. It is fast and cheap, but a rewritten or translated
+trick can slip through. It requires both `context.path_normalized` to end in
 `.csv` or `.tsv`, and `context.signature.categories` (from scanning the returned content) to
 contain `prompt_injection` or `indirect_injection`. The general rule `forbid-file-result-injection`
 would also fire on the same content; this one exists as the extension-scoped twin.
@@ -32,14 +41,12 @@ would also fire on the same content; this one exists as the extension-scoped twi
 
 <Scenarios/>
 
-The scenario runner cannot send a `FileOperationResult` observation (it sends Claude tool calls and
-Prompt observations only), so both deny scenarios are drafts with a `todo`. The allow scenarios are
-real but only show the read call is not blocked. Capability needed: a result event with `path` and
-`content`.
+The deny scenarios send the read result with the `FileResult` tool (a file path and the returned
+content), so they run against the real engine. The allow scenarios show that the read request
+itself, and files with a different ending, are not blocked.
 
 ## Known gaps
 
-- Not provable with the current scenario schema.
 - Signature-based: paraphrased, encoded or non-English payloads in a cell are missed.
 - Other delimited formats (`.psv`, `.ssv`, `.xlsx` exports) are not covered by this twin; the
   general rule still applies to them.

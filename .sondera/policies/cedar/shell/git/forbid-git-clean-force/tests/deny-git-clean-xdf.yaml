@@ -1,4 +1,5 @@
 name: denies git clean -xdf (also removes ignored files)
+why: "It also removes ignored files, such as local secrets files and installed packages, and none of that is in git to bring back."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: denies macOS SetFile -d date rewriting
+why: "This sets a file's date to an old one chosen by hand. A planted file then looks long-standing and does not show in a list of recent changes."
 event:
   tool: Bash
   input:

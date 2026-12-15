@@ -1,4 +1,5 @@
 name: denies rsync, a bulk-transfer client, at the confidential tier
+why: "Rsync exists to copy whole folders to another machine, and has no read-only mode. After confidential reads, it could ship a lot of private files out."
 state: { label: Confidential }
 steps:
   - event:

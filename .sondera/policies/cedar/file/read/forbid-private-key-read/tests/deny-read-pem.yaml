@@ -1,4 +1,5 @@
 name: denies reading a PEM-encoded key file
+why: "A key file is a secret. Once the agent reads it, the text sits in the chat log and could be pasted or sent out."
 event:
   tool: Read
   input:

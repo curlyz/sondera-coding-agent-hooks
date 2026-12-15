@@ -1,4 +1,5 @@
 name: allows searching code for the word clipboard
+why: "This only searches source code for a word. It never reads or writes the real clipboard, so it is ordinary code browsing."
 event:
   tool: Bash
   input:

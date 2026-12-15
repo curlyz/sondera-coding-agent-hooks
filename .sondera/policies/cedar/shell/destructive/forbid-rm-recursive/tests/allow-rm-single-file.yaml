@@ -1,4 +1,5 @@
 name: allows a plain rm of one file
+why: "Removing one named file is normal housekeeping and loses very little. No folder is deleted."
 event:
   tool: Bash
   input:

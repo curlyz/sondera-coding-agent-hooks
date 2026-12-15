@@ -1,4 +1,5 @@
 name: denies exporting keychain items
+why: "This copies saved keychain items out into a plain file, where they can be read or sent on. The agent was never given those secrets."
 event:
   tool: Bash
   input:

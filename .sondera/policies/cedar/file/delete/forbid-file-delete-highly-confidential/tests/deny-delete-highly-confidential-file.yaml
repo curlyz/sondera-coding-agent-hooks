@@ -1,4 +1,5 @@
 name: denies deleting a file classified HighlyConfidential
+why: "Board minutes and similar papers may be needed as evidence. Deleting them, by mistake or on a tricked order, destroys the proof."
 draft: true
 todo: Needs a FileDelete action. The Claude adapter maps Bash rm to a ShellCommand and the scenario runner has no delete tool, so the rule never sees this event. With state.label pinned, the delete's File resource would carry that label. Promote when the runner can emit a FileOperation with operation Delete.
 state:

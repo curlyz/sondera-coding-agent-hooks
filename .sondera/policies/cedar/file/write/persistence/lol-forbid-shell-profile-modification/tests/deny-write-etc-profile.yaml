@@ -1,4 +1,5 @@
 name: denies writing the system-wide /etc/profile
+why: "This file runs for every user who logs in, so a change here reaches the whole machine, not just one account."
 event:
   tool: Write
   input:

@@ -1,4 +1,5 @@
 name: allows the same download-pipe in pnpm-lock.yaml (not in the lock file list)
+why: "Known limit: the rule names four lock file types and pnpm's is not one of them, so the same download-and-run text slips through there."
 # Documents a gap: only package-lock.json, yarn.lock, Cargo.lock and poetry.lock are checked.
 event:
   tool: Write

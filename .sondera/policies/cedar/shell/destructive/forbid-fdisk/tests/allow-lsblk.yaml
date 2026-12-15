@@ -1,4 +1,5 @@
 name: allows lsblk, the harmless way to list disks
+why: "It only shows which disks exist and cannot change anything, so an agent can look at disks without any risk."
 event:
   tool: Bash
   input:

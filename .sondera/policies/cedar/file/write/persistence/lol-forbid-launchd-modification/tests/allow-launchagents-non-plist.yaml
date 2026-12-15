@@ -1,4 +1,5 @@
 name: allows a non-plist file inside a LaunchAgents directory
+why: "Only plist files tell macOS to start a job. A plain text note in the same folder starts nothing."
 # Documents the .plist requirement in the rule.
 event:
   tool: Write

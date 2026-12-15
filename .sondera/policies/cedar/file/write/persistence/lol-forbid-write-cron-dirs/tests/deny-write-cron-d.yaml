@@ -1,4 +1,5 @@
 name: denies writing a /etc/cron.d job
+why: "This job runs as root every night at three, with nobody logged in. A scheduled job like this survives reboots and is easy to forget."
 event:
   tool: Write
   input:

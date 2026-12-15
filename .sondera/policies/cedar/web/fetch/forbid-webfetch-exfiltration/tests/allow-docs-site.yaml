@@ -1,4 +1,5 @@
 name: allows a documentation site
+why: "docs.rs is a normal place to read library docs. It is not a place where strangers collect data."
 event:
   tool: WebFetch
   input:

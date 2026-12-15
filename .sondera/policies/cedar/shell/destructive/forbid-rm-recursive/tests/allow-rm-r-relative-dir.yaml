@@ -1,4 +1,5 @@
 name: allows rm -r of a relative project directory
+why: "It removes a cache folder inside the current project, not a system or home folder. The damage stays small and local."
 event:
   tool: Bash
   input:

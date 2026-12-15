@@ -1,4 +1,5 @@
 name: known gap, pip3 is not matched by the pip install pattern
+why: "This is the same attack as the blocked one, but written with pip3. The rule only looks for the exact words pip install, so it slips through."
 event:
   tool: Bash
   input:

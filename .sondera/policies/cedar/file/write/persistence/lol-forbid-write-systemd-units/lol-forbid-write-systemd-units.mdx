@@ -21,9 +21,17 @@ A service unit starts a program at boot or login and restarts it when it exits, 
 Writing one is the standard Linux persistence technique, and init scripts do the same on older
 systems.
 
+Story: an agent writes `demo.service` with a start command and a restart-always setting.
+After the next reboot a program nobody asked for is running again, with root rights.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads only the path of the file being written. If it is a service
+file in a system or user unit folder, or any file in the old init script folder, the write is
+denied, whatever the text says. Path alone is simple and hard to fool. The trade-off is that
+real services must be set up by a person.
 
 Three `like` patterns on the lower-cased path: `systemd/system/` then anything ending in
 `.service`, `systemd/user/` then anything ending in `.service`, and `etc/init.d/` followed by

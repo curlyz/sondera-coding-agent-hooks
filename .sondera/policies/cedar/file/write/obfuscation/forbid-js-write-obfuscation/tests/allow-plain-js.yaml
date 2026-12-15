@@ -1,4 +1,5 @@
 name: allows ordinary JavaScript
+why: "A small add function hides nothing. The rule only reacts to text that is encoded or disguised."
 event:
   tool: Write
   input:

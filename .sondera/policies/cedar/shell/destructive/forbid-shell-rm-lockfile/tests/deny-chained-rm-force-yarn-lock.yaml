@@ -1,4 +1,5 @@
 name: denies a forced rm of yarn.lock chained after cd
+why: "Deleting the lock file and then installing again picks fresh versions of every package. The build is no longer the one the team tested."
 event:
   tool: Bash
   input:

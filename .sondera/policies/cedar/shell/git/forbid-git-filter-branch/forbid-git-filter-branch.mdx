@@ -10,7 +10,7 @@ severity: high
 
 ## What it blocks
 
-Commands containing `git filter-branch` or `git filter-repo`. Reading history (`git log`) and ordinary rebases are allowed.
+Commands containing `git filter-branch` or `git filter-repo`, for example `git filter-repo --path src --force`. Reading history (`git log`) and ordinary rebases are allowed.
 
 ## Why
 
@@ -18,7 +18,7 @@ These tools rewrite every commit that matches a filter, which changes all later 
 
 ## How it decides
 
-A text match on `context.command` for the two phrases. No signature, label or parse dependency.
+A text match on `context.command` for the two tool names, because both are rare and nobody uses them by accident. A match is a strong enough sign to stop, with no need to read the repository. No signature, label or parse dependency.
 
 <Cedar/>
 

@@ -1,4 +1,5 @@
 name: denies git push --no-verify
+why: "It sends work to the shared repository without the checks that guard it, so a broken or leaky change can reach everyone."
 event:
   tool: Bash
   input:

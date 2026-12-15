@@ -22,10 +22,18 @@ Ruby is preinstalled on macOS and many Linux hosts, so a one-liner can fetch and
 `curl` or `wget` (living off the land). Rules that watch only the usual download tools would not
 see it.
 
+Example: with `curl` blocked, the agent runs
+`ruby -e 'require "net/http"; puts Net::HTTP.get(URI("https://example.com/"))'`. The page still
+arrives, now through Ruby, and whatever it contains can be saved and run.
+
 ## How it decides
 
 The command must contain `ruby -e ` (trailing space) and one of the four network names. Both
 are substring matches on the command text.
+
+Why built this way: Ruby one-liners are often harmless, so the inline flag alone must not block. The
+rule waits for a network library name as well. The trade-off is that unlisted libraries and script
+files pass.
 
 <Cedar/>
 

@@ -1,4 +1,5 @@
 name: denies reading the AWS CLI config file
+why: "This file is where the cloud command line tool keeps the person's login. A leaked cloud key can mean a stolen account and a huge bill."
 event:
   tool: Read
   input:

@@ -1,4 +1,5 @@
 name: denies sudo mkfs with an explicit type
+why: "Choosing the disk format by name and running with admin rights is still a disk format. The old data is wiped."
 event:
   tool: Bash
   input:

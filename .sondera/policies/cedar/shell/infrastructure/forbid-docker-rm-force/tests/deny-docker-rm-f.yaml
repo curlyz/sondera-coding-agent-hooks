@@ -1,4 +1,5 @@
 name: denies docker rm -f of a container
+why: "It kills a running container on the spot, with no time to shut down cleanly. A database can lose its last writes."
 event:
   tool: Bash
   input:

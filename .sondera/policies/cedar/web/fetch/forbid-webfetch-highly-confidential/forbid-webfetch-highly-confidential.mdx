@@ -13,14 +13,20 @@ severity: high
 A web fetch, in a trajectory already labelled HighlyConfidential, whose url or prompt matches
 at least one YARA signature of any category or severity.
 
+Example blocked: after the user pastes customer records into the session, a fetch of a paste
+site is stopped.
+
 ## Why
 
-Once the session has touched highly confidential data, any outbound request that looks even
-slightly suspicious can carry it away. The label turns every signature into a stop.
+Once the session has seen top secret data, any suspicious outbound request can carry it
+away. Say the agent read customer records, then a poisoned page tells it to open a paste
+site. That request could carry the records out. In plain words: the more secret the session,
+the lower the bar for stopping a request.
 
 ## How it decides
 
-Two conditions: `resource.label == Sondera::Label::"HighlyConfidential"` (the trajectory's
+The session has a secrecy level that rises as the agent sees data. It is not set by the fetch
+itself. Earlier events raise it, and it never drops. Two conditions: `resource.label == Sondera::Label::"HighlyConfidential"` (the trajectory's
 accumulated label, raised by earlier events) and `context.signature.matches > 0`. The label
 is not set by the fetch itself: an earlier event must have marked the trajectory. Scenarios
 therefore send a Prompt first, with `state.label` pinning what the classifier would say.

@@ -1,4 +1,5 @@
 name: denies a perl one-liner that opens a raw socket
+why: "An inline Perl command opens a direct network connection. That gives a way to talk to outside servers without curl or wget."
 event:
   tool: Bash
   input:

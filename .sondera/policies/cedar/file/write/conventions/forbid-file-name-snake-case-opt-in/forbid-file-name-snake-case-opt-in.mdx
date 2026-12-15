@@ -13,16 +13,32 @@ Writing a file whose name is kebab-case, camelCase or PascalCase, in a repo that
 opted in with `file_naming = "snake_case"` under `[settings]` in its
 `.sondera/repo.toml`.
 
+Example blocked: in an opted-in repo, writing `src/my-file.ts` or `src/MyFile.ts`.
+Writing `src/my_file.ts` is fine.
+
 ## Why
 
 A repo can declare its naming convention once and have every agent follow it.
 The rule is inert everywhere else: with no such setting it never fires.
+
+Without it, an agent follows its own habit. In a snake_case repo it drops in
+`user-profile.ts` next to `user_settings.ts`, and a person must rename it in
+review. Declaring the convention once removes that chore for every agent.
 
 ## How it decides
 
 The rule reads `context.repo.settings` (the repo's declarative facts, resolved
 from the file's directory) and `context.file.name_style` (derived from the path).
 A repo setting can only switch this stricter rule on; it cannot loosen anything.
+
+In plain words: a repo opts in by putting `file_naming = "snake_case"` under
+`[settings]` in its `.sondera/repo.toml`. Sondera then derives the name style from
+the path of each written file (kebab, camel, pascal or snake). If the repo opted
+in and the style is not snake, the write is denied. It is built as an opt-in
+because repos disagree on naming: a global rule would break the repos that want
+dashes. A repo file may only add a stricter rule, never loosen a locked one, so an
+untrusted repo cannot use it to switch protections off. The trade-off is that
+nothing is checked until the repo opts in.
 
 <Cedar/>
 

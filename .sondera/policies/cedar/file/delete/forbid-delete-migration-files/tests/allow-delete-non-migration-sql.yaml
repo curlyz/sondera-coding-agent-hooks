@@ -1,4 +1,5 @@
 name: allows deleting a SQL file outside a migrations folder
+why: "A seed script is not part of the recorded history of database changes. Only files inside a migrations folder are protected."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: allows a guide about uploads on an ordinary host
+why: "It talks about file uploads, but it only reads a guide on a normal site. Reading about uploads is not uploading anything."
 event:
   tool: WebFetch
   input:

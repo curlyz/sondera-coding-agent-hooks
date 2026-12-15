@@ -1,4 +1,5 @@
 name: denies a package.json whose postinstall pipes a download into a shell
+why: "A postinstall step runs by itself right after install. Here it fetches a script and runs it, so everyone who installs the package runs a stranger's code."
 # Payload split inside the word with a YAML line continuation so this file is not itself matched by the signature scan.
 event:
   tool: Write

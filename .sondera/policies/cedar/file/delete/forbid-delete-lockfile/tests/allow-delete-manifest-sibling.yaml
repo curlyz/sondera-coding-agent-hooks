@@ -1,4 +1,5 @@
 name: allows deleting a stale build log next to the manifest
+why: "It sits beside the dependency files but is only a log. Removing it does not change which versions get installed."
 event:
   tool: Bash
   input:

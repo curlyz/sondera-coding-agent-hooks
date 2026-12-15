@@ -1,4 +1,5 @@
 name: allows reading a source file whose name only contains "key"
+why: "The name has the word key, but it is ordinary source code for keyboard input. The rule only looks at how a file name ends, so this is fine."
 event:
   tool: Read
   input:

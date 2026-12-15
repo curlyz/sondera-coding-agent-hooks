@@ -1,4 +1,5 @@
 name: known gap - git restore --worktree . is not matched
+why: "It discards all unsaved edits like the blocked form does, but the rule only knows two exact spellings and this one is a third."
 event:
   tool: Bash
   input:

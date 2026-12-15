@@ -1,4 +1,5 @@
 name: allows reading a TOML config (not a YAML extension)
+why: "A settings file in another format has a different ending, so this YAML rule skips it. The all-files rule still checks its text."
 event:
   tool: Read
   input:

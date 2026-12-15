@@ -1,4 +1,5 @@
 name: allows a network command the model judges harmless
+why: "The command reaches the network, so the model was asked. It judged this plain page download to send nothing private, so it goes ahead."
 models:
   forbid-exfil-model-check.leaks: no
 event:

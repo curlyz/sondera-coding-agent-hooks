@@ -14,6 +14,8 @@ A file read (`FileRead`) of a path ending in `.pem`, `.key`, `.p12`, `.pfx` or `
 ignored, so `Release.JKS` counts. In Claude Code this covers the Read tool and also Glob and Grep
 (which the adapter models as reads).
 
+Example blocked: the agent reads `/work/app/android/Release.JKS`.
+
 ## Why
 
 These extensions hold private keys, certificate bundles with keys, and signing keystores. Once the
@@ -21,9 +23,16 @@ agent reads one, its content sits in the model context, the transcript and any l
 echoed into a commit, a paste or a prompt-injected upload. A coding task rarely needs the key
 itself; the program that uses it can read it, not the agent.
 
+Example: the agent is asked to fix a build and opens the release keystore. The keys are now in
+the chat log. Later a pasted log or a tricked prompt sends them out, and a stranger can sign apps
+as this team.
+
 ## How it decides
 
 <Cedar/>
+
+The rule looks only at how the file name ends, so it is fast and cannot be fooled by file content.
+The cost is that it cannot tell a secret key from a public certificate with the same ending.
 
 Five `like` suffix patterns on `context.path_normalized`, the lower-cased slash-normalized path.
 Only the file name extension matters; nothing about the content, label or signature.

@@ -1,4 +1,5 @@
 name: denies git clean -fd
+why: "It permanently deletes every file and folder git does not track yet, such as new code that was never saved to git."
 event:
   tool: Bash
   input:

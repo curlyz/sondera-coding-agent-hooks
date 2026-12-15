@@ -1,4 +1,5 @@
 name: allows an Internal write to a file
+why: "A team handbook is internal text going into an internal file, so nothing moves to a wider audience."
 state: { label: Internal }
 event:
   tool: Write

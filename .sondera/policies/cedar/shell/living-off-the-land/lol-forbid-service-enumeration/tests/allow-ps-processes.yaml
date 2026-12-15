@@ -1,4 +1,5 @@
 name: allows plain process listing
+why: "Listing running processes is a normal debugging step. It is not the full survey of installed services that the rule is meant to stop."
 event:
   tool: Bash
   input:

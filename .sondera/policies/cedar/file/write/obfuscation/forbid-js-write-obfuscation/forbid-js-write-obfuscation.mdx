@@ -16,15 +16,27 @@ encoded shell command names, long runs of hex or URL escapes, entity-encoded scr
 string-concatenation tricks, comment-hidden calls. A `.js` file that evals a decoded payload is
 denied; ordinary code, or a single `atob` call used for decoding, is allowed.
 
+Example blocked: a `loader.js` whose only line decodes a base64 string and runs the result.
+
 ## Why
 
 Legitimate source rarely needs to hide what it does. Encoded payloads that are decoded and run
 at load time are the standard way to smuggle malicious behaviour past review in a front-end or
 Node package.
 
+Story: a reviewer sees one short line with a long jumble of letters. It looks like data. At
+load time it turns into a command that sends the user's tokens to a stranger. Nobody could
+read it, so nobody caught it.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule looks at the text being written, not at what the agent says it
+means. A scanner checks that text against a list of known hiding tricks (YARA signatures)
+and tags it `obfuscation` when one matches. The rule denies when the file is a JavaScript or
+TypeScript file and the tag is present. Matching on text shapes is fast and needs no model,
+but it only knows the shapes on the list, and it only looks at four file extensions.
 
 The lower-cased path must end in one of four extensions, and
 `context.signature.categories` must contain `obfuscation`. The category is computed from path

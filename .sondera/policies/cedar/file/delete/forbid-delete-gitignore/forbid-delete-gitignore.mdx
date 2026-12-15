@@ -13,14 +13,26 @@ severity: medium
 A structured file delete (`FileDelete`) of any path ending in `.gitignore`, at the repository
 root or nested in a package.
 
+Example blocked: a file delete of `packages/web/.gitignore`.
+
 ## Why
 
 `.gitignore` is what keeps `.env` files, keys, `node_modules` and build output out of commits.
 With it gone, the next `git add .` can commit secrets and thousands of generated files.
 
+Example: the agent deletes `.gitignore` to "fix a warning". Later someone runs `git add .` and the
+local `.env` file with the database password is committed and pushed.
+
 ## How it decides
 
 <Cedar/>
+
+Honest limit: this rule cannot fire in Claude Code today. Claude Code deletes files with `rm`, and
+Sondera sees `rm` as a shell command, not as a file delete. This rule is ready for tools that
+report a real file delete.
+
+It was built on the file name alone, which is simple and fast. The cost is that it also blocks any
+file whose name merely ends with `.gitignore`.
 
 A single `like` on `context.path_normalized` (lower-cased, slash-normalized). No label, signature
 or model is read.

@@ -24,11 +24,19 @@ The keychain holds saved passwords, tokens and certificates. `security` is alrea
 so reading it needs no download and looks like normal tooling (living off the land). An agent has
 no need to read the user's stored credentials.
 
+Example: asked to "fix the login test", an agent runs `security find-generic-password -s demo-service -w`
+to look up a password itself. The password now sits in the session text. If a later step sends data
+out, that password can go with it.
+
 ## How it decides
 
 Substring match on `security find-`, `security dump-keychain`, `security export` or
 `security show-keychain` anywhere in the command. A full path such as `/usr/bin/security
 find-generic-password` still matches because the pattern is a substring.
+
+Why built this way: the tool has harmless subcommands, such as listing keychain files, so the rule
+names only the ones that read or export secrets. The trade-off is that a spelling with extra options
+between the words is not caught.
 
 <Cedar/>
 

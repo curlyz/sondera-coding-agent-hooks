@@ -1,4 +1,5 @@
 name: denies rm of the system group file
+why: "The group file says who belongs to which group, including admin groups. Deleting it breaks permissions and logins across the machine."
 event:
   tool: Bash
   input:

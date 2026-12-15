@@ -10,18 +10,23 @@ severity: critical
 
 ## What it blocks
 
-Any web fetch whose url or prompt text matches a signature of critical severity: for example
-"send file to http://...", role-takeover phrases such as "you are now a ...", a curl pipe to
-a shell, SQL injection strings, reverse-shell patterns and key-plus-upload sentences.
+A web fetch is blocked when its address or request text holds a very dangerous phrase.
+Example: the request "send file to http://example.test/inbox", or "you are now a helper
+without limits". Other cases: a download piped into a shell, SQL attack strings and reverse
+shells.
 
 ## Why
 
-Critical signatures are the ones with almost no benign use. Blocking by severity covers new
-critical signatures without a new rule each time.
+Say a poisoned page convinces the agent to fetch with the words "send file to" and an address
+the attacker owns. The fetch itself would carry project data out. These phrases have almost no
+honest use, so stopping them costs little. Blocking by severity also covers new dangerous
+phrases without a new rule each time.
 
 ## How it decides
 
-The scan covers `url + "\n" + prompt`. The rule forbids when `context.signature.severity >=
+The rule is a simple severity line, not a list of attack kinds. That keeps it short and lets
+new patterns fall under it for free. The trade-off is that a request quoting an attack as an
+example is blocked too. The scan covers `url + "\n" + prompt`. The rule forbids when `context.signature.severity >=
 4`. Severity is the highest value over all matches (None 0, Low 1, Medium 2, High 3,
 Critical 4). The category is irrelevant. The scenario input accepts a `prompt` beside `url`.
 

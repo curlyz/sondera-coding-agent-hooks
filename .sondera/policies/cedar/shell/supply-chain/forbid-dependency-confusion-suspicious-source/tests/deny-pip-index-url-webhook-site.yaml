@@ -1,4 +1,5 @@
 name: denies pip install from an index hosted on a webhook-capture service
+why: "The package source is a throwaway capture site, not a real package index. Whoever runs it chooses what code gets installed and sees the request."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: allows a plain curl GET at the confidential tier
+why: "Reading a web page brings data in rather than sending it out. At this level only uploads are blocked, so ordinary lookups keep working."
 state: { label: Confidential }
 steps:
   - event:

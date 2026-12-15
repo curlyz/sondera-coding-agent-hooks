@@ -14,15 +14,27 @@ A structured file delete (`FileDelete`) of a source file directly inside a `migr
 folder with the extension `.py`, `.sql`, `.rs`, `.ts` or `.js`. For example
 `db/migrations/0004_add_users.sql` and `shop/migrations/0002_auto.py`.
 
+Example blocked: a file delete of `db/migrations/0004_add_users.sql`.
+
 ## Why
 
 A migration is an immutable step in a database's history. Production and teammates' databases
 have already applied it. Deleting one makes the migration journal disagree with the files, and
 the next deploy fails or, worse, skips a schema change. Fixes go forward as a new migration.
 
+Example: a migration has a typo, so the agent deletes it. Production already ran it, so the files
+and the real database now disagree, and the next deploy errors out.
+
 ## How it decides
 
 <Cedar/>
+
+Honest limit: this rule cannot fire in Claude Code today. Claude Code deletes files with `rm`, and
+Sondera sees `rm` as a shell command, not as a file delete. This rule is ready for tools that
+report a real file delete.
+
+It was built on the file path alone because migrations live in a folder with a fixed name. The cost
+is that other languages and folder names are not covered.
 
 Five `like` patterns of the form `*migrations/*.<ext>` on `context.path_normalized`. The `*` after
 `migrations/` also crosses slashes, so a file in a deeper subfolder still matches. No label,

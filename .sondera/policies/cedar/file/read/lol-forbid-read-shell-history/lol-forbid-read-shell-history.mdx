@@ -14,15 +14,24 @@ A file read (`FileRead`) of a command-history dotfile: bash, zsh, the generic `.
 history files of Python, Node, `psql`, MySQL and `redis-cli`. Each must be a hidden file directly
 after a folder separator.
 
+Example blocked: a Read of `/home/dev/.bash_history`.
+
 ## Why
 
 People paste secrets into commands: `export TOKEN=...`, `mysql -p...`, a `curl -H "Authorization..."`
 line. History keeps them. Reading it is a cheap way to harvest credentials and to learn which
 hosts and projects the machine touches. A coding agent never needs it.
 
+Example: last week the person typed a command with an access token in it. The history file still
+has that line. An agent that reads the file now holds the token.
+
 ## How it decides
 
 <Cedar/>
+
+The rule reads only the file path and checks for eight fixed history file names. It was built on
+names because these tools always use the same names, so no content has to be read. The trade-off is
+that other histories, and renamed copies, are not covered.
 
 Eight `like` patterns on `context.path_normalized`, each of the form `*/.<name>`, so the dot and
 the leading separator are required. `bash_history` without the dot, or `history.md`, does not

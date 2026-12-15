@@ -1,4 +1,5 @@
 name: denies doas privilege delegation
+why: "Doas runs a command with another user's rights, here to look in the root folder. That steps beyond what the agent was given."
 event:
   tool: Bash
   input:

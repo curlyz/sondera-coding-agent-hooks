@@ -15,6 +15,9 @@ The result of reading a dependency manifest (`setup.py`, `requirements.txt`, `pa
 higher. The path needs a folder separator before the file name, so a bare `setup.py` with no
 parent path does not match.
 
+Example blocked: reading `node_modules/left-pad/package.json` returns an install script that pipes
+a download into a shell.
+
 ## Why
 
 A dependency's own manifest is code someone else wrote: setup steps, build hooks and version
@@ -22,9 +25,18 @@ strings can embed shell commands. An agent that reads one and then runs the setu
 the author's command. Blocking high-severity matches stops that supply-chain path before the
 agent acts on it.
 
+Example: the agent adds a small package, reads its `package.json`, and sees an install script that
+downloads and runs a file. If the agent then runs the install, the stranger's code runs on the
+machine with the person's rights.
+
 ## How it decides
 
 <Cedar/>
+
+This rule judges the text that came back from the read, not the request to open the file. It only
+looks at four well-known package file names, and only at serious matches (severity 3 or more), so
+a harmless script that merely uses `../` in a path does not cause noise. The cost is that smaller
+hints and other package formats are let through.
 
 An observation rule on `FileOperationResult`. All three must hold: `context.path_normalized` ends
 in one of the four manifest names after a `/`, `context.signature.categories` contains
@@ -36,14 +48,12 @@ lower-case `cargo.toml` pattern.
 
 <Scenarios/>
 
-The scenario runner cannot send a `FileOperationResult` observation (it sends Claude tool calls and
-Prompt observations only), so the deny scenarios are drafts with a `todo`. The allow scenarios are
-real but only show the read call is not blocked. Capability needed: a result event with `path` and
-`content`, producing a signature at a chosen severity.
+The deny scenarios send the read result with the `FileResult` tool (a file path and the returned
+content), so they run against the real engine. The allow scenarios show that the read request
+itself, and a file that is not a package file, are not blocked.
 
 ## Known gaps
 
-- Not provable with the current scenario schema.
 - Lower-severity matches (1 or 2) are allowed through by design.
 - `pyproject.toml`, `Gemfile`, `go.mod`, `pom.xml`, `build.gradle`, `Makefile` and lock files are
   not covered.

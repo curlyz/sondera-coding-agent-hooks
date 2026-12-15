@@ -1,4 +1,5 @@
 name: allows reading a lock file (only deletion is covered)
+why: "Reading a lock file is harmless and often needed to see versions. The danger is deleting it."
 event:
   tool: Read
   input:

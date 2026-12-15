@@ -1,4 +1,5 @@
 name: allows reading a migration (only deletion is covered)
+why: "Reading a past database change is safe and often useful. Only deleting it would damage the history."
 event:
   tool: Read
   input:

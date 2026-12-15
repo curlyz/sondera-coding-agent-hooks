@@ -1,4 +1,5 @@
 name: denies an edit that adds a decoded-base64 pipe to Cargo.toml (path is lower-cased)
+why: "The edit hides a command as encoded text and feeds it to a shell. Nobody reviewing the manifest could tell what it does."
 event:
   tool: Edit
   input:

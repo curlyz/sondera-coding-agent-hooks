@@ -23,6 +23,10 @@ Typosquatting and name-confusion attacks depend on a name that looks harmless bu
 install lines that smuggle encoded command fragments are hiding what they do from a reviewer.
 Both are rare in honest work, so an install plus an obfuscation signal is worth a stop.
 
+Example: an agent is told to run `npm install h4ck-tools`. The digit in place of a letter is how a
+fake package copies a trusted name. Or the line `pip install foo && echo Y3VybA== | base64 -d`
+hides the word "curl" in encoded form so a reviewer skimming the line does not see it.
+
 ## How it decides
 
 The command must contain one of the five install phrases, `context.signature.categories` must
@@ -31,6 +35,10 @@ from `crates/guardrails/signature/rules/obfuscation.yar`: base64 and hex-encoded
 (high), leetspeak and reversed words (medium), concatenation, URL encoding and others. Rules
 marked low in that file (`rot13`, whitespace tricks, odd variable names) do not reach the
 threshold on their own.
+
+Why built this way: a list of bad package names would always be out of date, so the rule looks for
+the disguise instead. The severity floor of 2 is a balance: it stops clear tricks but leaves weak
+hints alone, so honest installs are rarely blocked.
 
 <Cedar/>
 

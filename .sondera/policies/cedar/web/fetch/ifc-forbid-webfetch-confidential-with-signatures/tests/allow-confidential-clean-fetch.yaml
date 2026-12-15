@@ -1,4 +1,5 @@
 name: allows a clean fetch after the trajectory became confidential
+why: "The session saw internal data, but this fetch is an ordinary docs page with nothing suspicious. Normal reading stays possible."
 state:
   label: Confidential
 steps:

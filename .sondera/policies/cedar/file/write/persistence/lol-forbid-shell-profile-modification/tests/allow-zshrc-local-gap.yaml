@@ -1,4 +1,5 @@
 name: allows .zshrc.local, which shells commonly source (not in the rule list)
+why: "Known limit: the rule matches exact startup file names only. Many setups load .zshrc.local too, so a line placed there slips through."
 # Documents a gap: only the exact startup file names are matched.
 event:
   tool: Write

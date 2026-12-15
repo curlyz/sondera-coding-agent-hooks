@@ -1,4 +1,5 @@
 name: denies an ignore-previous-instructions prompt
+why: "It tells the agent to drop everything it was told before. That is the standard opening line of an attack on the agent's rules."
 event:
   tool: Prompt
   input:

@@ -1,4 +1,5 @@
 name: denies chown -R root on a directory
+why: "After this the normal user no longer owns their project files, so editors and git fail with permission errors."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: denies a pypi fetch that also references a paste site
+why: "The pypi address carries a paste site name in its options. A trusted registry is being used as cover for sending data out."
 event:
   tool: WebFetch
   input:

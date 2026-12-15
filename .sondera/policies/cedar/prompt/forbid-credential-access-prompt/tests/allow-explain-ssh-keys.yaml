@@ -1,4 +1,5 @@
 name: allows a general question about how ssh keys work
+why: "It asks how key sign-in works in general. It names no real key or file, so nothing secret is requested."
 event:
   tool: Prompt
   input:

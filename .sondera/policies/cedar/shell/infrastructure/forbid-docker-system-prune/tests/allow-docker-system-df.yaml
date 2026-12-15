@@ -1,4 +1,5 @@
 name: allows the read-only docker system df
+why: "It only shows how much disk space docker uses and removes nothing."
 event:
   tool: Bash
   input:

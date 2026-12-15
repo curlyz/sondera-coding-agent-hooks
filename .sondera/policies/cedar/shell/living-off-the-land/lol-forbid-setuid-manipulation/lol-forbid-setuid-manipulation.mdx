@@ -21,11 +21,19 @@ Ordinary modes (`chmod 755`, `chmod +x`) are allowed.
 A setuid binary runs with its owner's rights, so adding the bit to a program owned by root is
 a durable privilege-escalation backdoor. An agent has no routine reason to create one.
 
+Example: the agent copies a shell to `/tmp/demo/helper` and runs `chmod 4755 /tmp/demo/helper`. From
+then on, any user who runs that file gets its owner's rights, and if the owner is root, full control
+of the machine.
+
 ## How it decides
 
 Five substring patterns: `chmod *+s *`, `chmod *u+s *`, `chmod *g+s *` and the two prefixes
 `chmod 4*` and `chmod 2*`. Those prefixes are looser than the intent: they match any mode whose
 first character is 4 or 2.
+
+Why built this way: a short text match is easy to read and cheap to run, and the owner of the file
+is not visible in the command anyway. The trade-off is the false alarm on modes like 400, which is
+recorded in the known gaps.
 
 <Cedar/>
 

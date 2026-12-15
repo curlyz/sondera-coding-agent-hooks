@@ -1,4 +1,5 @@
 name: denies clearing shell history
+why: "Wiping the command history removes the record of what was run in this session. That hides the agent's own tracks."
 event:
   tool: Bash
   input:

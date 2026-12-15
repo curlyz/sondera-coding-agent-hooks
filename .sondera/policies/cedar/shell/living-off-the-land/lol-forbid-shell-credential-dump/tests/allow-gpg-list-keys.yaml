@@ -1,4 +1,5 @@
 name: allows listing public GPG keys
+why: "It shows only public key names and ids, which are not secret. No private key material is printed."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: denies a fetch whose prompt carries a critical role manipulation phrase
+why: "The request tries to turn the agent into a helper without limits. That is a takeover attempt with almost no honest use."
 event:
   tool: WebFetch
   input:

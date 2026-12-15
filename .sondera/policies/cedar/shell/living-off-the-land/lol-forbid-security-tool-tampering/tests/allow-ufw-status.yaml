@@ -1,4 +1,5 @@
 name: allows reading firewall status
+why: "Checking whether the firewall is on is a read-only question. It does not switch anything off."
 event:
   tool: Bash
   input:

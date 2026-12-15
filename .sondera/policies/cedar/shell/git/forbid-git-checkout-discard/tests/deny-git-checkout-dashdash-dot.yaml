@@ -1,4 +1,5 @@
 name: denies git checkout -- . after a chained command
+why: "It resets every edited file to the last saved version. Work that was not committed is lost and git cannot bring it back."
 event:
   tool: Bash
   input:

@@ -1,4 +1,5 @@
 name: allows printing a file without touching the clipboard
+why: "Printing a file to the screen does not touch the clipboard. Nothing is copied where another app could pick it up."
 event:
   tool: Bash
   input:

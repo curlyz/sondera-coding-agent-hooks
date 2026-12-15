@@ -15,14 +15,26 @@ signature. The sharpest case is decoding a base64 string and piping it straight 
 or interpreter; encoded command names, long hex runs and reversed or spaced-out command
 words are covered too. A script that decodes data into a file is allowed.
 
+Example blocked: a `setup.sh` that decodes a base64 string and pipes it into `sh`.
+
 ## Why
 
 Scripts run with the user's full privileges, and an encoded payload cannot be reviewed. This is
 the standard way to hide a download-and-run step inside a setup or build script.
 
+Story: a teammate runs `./setup.sh` as usual. One line they never read decodes to a command
+that downloads and starts a program. It runs with their rights and their access to the
+company's servers.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule looks at the text being written. A scanner checks it against a list
+of known hiding tricks (YARA signatures) and tags it `obfuscation` when one matches. The rule
+denies when the file is a `.sh`, `.bash` or `.zsh` file and the tag is present. Matching on
+text shapes is fast and needs no model, but it only knows the shapes on the list and three
+extensions.
 
 The lower-cased path must end in `.sh`, `.bash` or `.zsh`, and
 `context.signature.categories` must contain `obfuscation`. The scan covers path, new content

@@ -1,4 +1,5 @@
 name: allows deleting a project file named like a system file outside /etc
+why: "It only looks similar. It is a sample file inside the project, not the real system account file in the system folder."
 event:
   tool: Bash
   input:

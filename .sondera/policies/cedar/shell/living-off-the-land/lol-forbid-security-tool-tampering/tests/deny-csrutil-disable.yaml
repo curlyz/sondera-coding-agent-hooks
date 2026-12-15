@@ -1,4 +1,5 @@
 name: denies disabling macOS System Integrity Protection
+why: "This turns off the Mac's core protection for system files. After that, malware could change the operating system itself."
 event:
   tool: Bash
   input:

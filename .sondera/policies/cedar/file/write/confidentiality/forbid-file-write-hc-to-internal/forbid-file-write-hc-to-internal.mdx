@@ -12,6 +12,7 @@ severity: medium
 
 Intended behaviour: stop an agent from writing content classified HighlyConfidential into a
 file labelled Internal, a step down in sensitivity.
+Example: copying an unreleased restructuring plan into `docs/handbook.md`.
 
 In the current engine it blocks nothing; see Known gaps. The scenarios record what really
 happens.
@@ -21,9 +22,19 @@ happens.
 Information-flow control stops the most sensitive data from being copied into a file with a
 lower classification, where more people and tools are allowed to read it.
 
+Example: the agent reads a board memo about layoffs (HighlyConfidential), then pastes its
+numbers into `docs/handbook.md`, which every employee can open. Plans leak before they are
+announced.
+
 ## How it decides
 
 <Cedar/>
+
+In plain words: the rule reads two labels, the sensitivity of the text being written and the
+sensitivity of the target file, and denies when the text is HighlyConfidential and the file is
+Internal. Labels come from the engine, not from the words in the text; a model classifies
+the text and picks Public when unsure. Deciding from labels keeps the rule short and lets one
+classifier serve many rules, but it only works if the two labels are real.
 
 The policy requires `context.label` to be `HighlyConfidential` and `resource.label` (the
 target file) to be `Internal`. The engine stamps the file with the event's own label right

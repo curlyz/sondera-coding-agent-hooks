@@ -1,4 +1,5 @@
 name: denies reading bash history
+why: "People often type passwords and tokens into commands, and history keeps them. Reading it is an easy way to steal them."
 event:
   tool: Read
   input:
