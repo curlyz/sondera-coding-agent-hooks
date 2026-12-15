@@ -1,0 +1,10 @@
+name: denies *git clean -f*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: git clean -f
+expect:
+  decision: Deny
+  policies:
+    - forbid-git-clean-force

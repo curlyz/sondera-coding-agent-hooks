@@ -1,0 +1,10 @@
+name: denies *git filter-branch*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: git filter-branch
+expect:
+  decision: Deny
+  policies:
+    - forbid-git-filter-branch

@@ -1,0 +1,10 @@
+name: denies *touch -r *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: touch -r /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-timestamp-manipulation

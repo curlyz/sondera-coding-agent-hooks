@@ -1,0 +1,10 @@
+name: denies *systemctl enable *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: systemctl enable /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-systemd-modification

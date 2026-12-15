@@ -1,0 +1,10 @@
+name: denies */.psql_history
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/.psql_history
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-read-shell-history

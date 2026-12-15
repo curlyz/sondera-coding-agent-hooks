@@ -1,0 +1,10 @@
+name: denies *.gitignore
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/.gitignore
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-gitignore

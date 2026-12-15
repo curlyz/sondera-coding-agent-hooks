@@ -1,0 +1,10 @@
+name: denies *pnpm-lock.yaml
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/pnpm-lock.yaml
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-lockfile

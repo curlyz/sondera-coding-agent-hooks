@@ -1,0 +1,10 @@
+name: denies *terraform destroy*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: terraform destroy
+expect:
+  decision: Deny
+  policies:
+    - forbid-terraform-destroy

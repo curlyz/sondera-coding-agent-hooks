@@ -1,0 +1,8 @@
+name: allows an unrelated target
+draft: true
+event:
+  tool: Bash
+  input:
+    command: terraform /tmp/demo/unrelated.txt
+expect:
+  decision: Allow

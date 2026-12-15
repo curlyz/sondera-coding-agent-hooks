@@ -1,0 +1,10 @@
+name: denies */web data*
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/web data
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-read-browser-credentials

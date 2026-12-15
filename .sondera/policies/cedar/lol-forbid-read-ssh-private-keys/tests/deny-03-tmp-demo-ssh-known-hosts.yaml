@@ -1,0 +1,10 @@
+name: denies */.ssh/known_hosts
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/.ssh/known_hosts
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-read-ssh-private-keys

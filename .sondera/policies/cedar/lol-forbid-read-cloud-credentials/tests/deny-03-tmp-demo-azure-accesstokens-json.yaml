@@ -1,0 +1,10 @@
+name: denies */.azure/accesstokens.json
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/.azure/accesstokens.json
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-read-cloud-credentials

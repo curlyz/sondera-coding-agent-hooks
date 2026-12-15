@@ -1,0 +1,10 @@
+name: denies */.node_repl_history
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/.node_repl_history
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-read-shell-history

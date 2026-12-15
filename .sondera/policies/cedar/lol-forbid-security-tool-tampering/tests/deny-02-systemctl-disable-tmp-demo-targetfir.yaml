@@ -1,0 +1,10 @@
+name: denies *systemctl disable *firewall*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: systemctl disable /tmp/demo/targetfirewall
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-security-tool-tampering

@@ -1,0 +1,10 @@
+name: denies *> /dev/null 2>&1 <*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: "> /dev/null 2>&1 <"
+expect:
+  decision: Deny
+  policies:
+    - forbid-dev-null-redirect

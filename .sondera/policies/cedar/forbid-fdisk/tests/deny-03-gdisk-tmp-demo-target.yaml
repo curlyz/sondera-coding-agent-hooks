@@ -1,0 +1,10 @@
+name: denies *gdisk *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: gdisk /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - forbid-fdisk

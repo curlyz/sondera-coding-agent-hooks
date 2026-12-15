@@ -1,0 +1,10 @@
+name: denies *security.yml
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/security.yml
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-security-config

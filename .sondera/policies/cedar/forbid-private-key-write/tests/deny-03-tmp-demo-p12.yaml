@@ -1,0 +1,11 @@
+name: denies *.p12
+draft: true
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/.p12
+    content: demo content
+expect:
+  decision: Deny
+  policies:
+    - forbid-private-key-write

@@ -1,0 +1,29 @@
+---
+id: ifc-forbid-shell-egress-highly-confidential
+title: "Shell egress highly confidential"
+effect: forbid
+actions: [ShellCommand]
+draft: true
+---
+
+# Shell egress highly confidential
+
+## What it blocks
+
+IFC: block shell network clients once the trajectory carries highly confidential data
+
+## Why
+
+The ShellCommand half of the WebFetch outbound lockdown.
+
+## How it decides
+
+<Cedar/>
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+TODO: list what this rule does not catch.

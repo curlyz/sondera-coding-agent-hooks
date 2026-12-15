@@ -1,0 +1,11 @@
+name: denies */systemd/user/*.service
+draft: true
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/systemd/user/file.service
+    content: demo content
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-write-systemd-units

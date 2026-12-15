@@ -1,0 +1,10 @@
+name: denies *chkconfig --list*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: chkconfig --list
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-service-enumeration

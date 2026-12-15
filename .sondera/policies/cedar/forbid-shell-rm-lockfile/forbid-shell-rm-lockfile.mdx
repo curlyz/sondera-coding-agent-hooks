@@ -1,0 +1,46 @@
+---
+id: forbid-shell-rm-lockfile
+title: "Shell commands may not delete lock files"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+---
+
+# Shell commands may not delete lock files
+
+## What it blocks
+
+Any shell command that contains `rm ` followed (anywhere later in the line) by the name of a
+package lock file: `package-lock`, `yarn.lock`, `pnpm-lock`, `Cargo.lock`, `poetry.lock`,
+`uv.lock` or `go.sum`. Flags, directories and chained commands do not matter: `rm -f yarn.lock`
+and `cd app && rm package-lock.json` are both blocked.
+
+## Why
+
+A lock file pins every transitive dependency. Agents delete it to "fix" a confusing install
+error, then the next install resolves fresh versions and the build is no longer reproducible,
+and a poisoned release can slip in unnoticed. The agent should repair the install with the
+package manager (`npm ci`, `cargo update -p <crate>`), which rewrites the lock file in a
+reviewable way.
+
+The twin rule `forbid-delete-lockfile` covers the file-tool path (`FileDelete`); this rule
+covers the shell path.
+
+## How it decides
+
+<Cedar/>
+
+The rule is a pure text match on `context.command`. Cedar's `like` has no word boundary, so
+`*rm *` also matches the tail of words such as `terraform `.
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+- `bun.lock`, `bun.lockb`, `Gemfile.lock` and `composer.lock` are not listed here (the
+  `FileDelete` twin covers some of them).
+- Other deletion verbs (`unlink`, `find -delete`, `mv yarn.lock /tmp`, `git rm`) are not matched.
+- False positive: any word ending in `rm` followed by a lock file name, such as
+  `terraform package-lock.json`.

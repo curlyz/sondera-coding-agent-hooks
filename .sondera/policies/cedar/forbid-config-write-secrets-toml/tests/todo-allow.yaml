@@ -1,0 +1,9 @@
+name: "allow: TODO supply a real scenario for forbid-config-write-secrets-toml"
+draft: true
+todo: FileWrite/FileEdit rule depends on signature, label, parse or output context that cannot be derived from patterns; a human must supply the event that must pass.
+event:
+  tool: Bash
+  input:
+    command: TODO
+expect:
+  decision: Allow

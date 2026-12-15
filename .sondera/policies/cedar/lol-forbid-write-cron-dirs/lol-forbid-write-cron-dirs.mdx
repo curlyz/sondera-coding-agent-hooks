@@ -1,0 +1,29 @@
+---
+id: lol-forbid-write-cron-dirs
+title: "Write cron dirs"
+effect: forbid
+actions: [FileWrite, FileEdit]
+draft: true
+---
+
+# Write cron dirs
+
+## What it blocks
+
+LotL: block writing to cron directories
+
+## Why
+
+Prevents persistence via cron.d, cron.daily, etc.
+
+## How it decides
+
+<Cedar/>
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+TODO: list what this rule does not catch.

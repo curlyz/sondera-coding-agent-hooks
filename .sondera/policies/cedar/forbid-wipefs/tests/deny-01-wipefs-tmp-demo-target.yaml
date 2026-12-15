@@ -1,0 +1,10 @@
+name: denies *wipefs *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: wipefs /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - forbid-wipefs

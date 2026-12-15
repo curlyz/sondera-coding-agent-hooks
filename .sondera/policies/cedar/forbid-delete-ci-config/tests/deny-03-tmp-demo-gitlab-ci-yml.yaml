@@ -1,0 +1,10 @@
+name: denies *.gitlab-ci.yml
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/.gitlab-ci.yml
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-ci-config

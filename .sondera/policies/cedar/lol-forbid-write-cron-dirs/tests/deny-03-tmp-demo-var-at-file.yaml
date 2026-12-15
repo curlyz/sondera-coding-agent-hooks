@@ -1,0 +1,11 @@
+name: denies */var/at/*
+draft: true
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/var/at/file
+    content: demo content
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-write-cron-dirs

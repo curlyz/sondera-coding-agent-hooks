@@ -1,0 +1,29 @@
+---
+id: lol-forbid-authorized-keys-modification
+title: "Authorized keys modification"
+effect: forbid
+actions: [FileWrite, FileEdit]
+draft: true
+---
+
+# Authorized keys modification
+
+## What it blocks
+
+LotL: block modification of SSH authorized_keys
+
+## Why
+
+Prevents persistence via SSH backdoor.
+
+## How it decides
+
+<Cedar/>
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+TODO: list what this rule does not catch.

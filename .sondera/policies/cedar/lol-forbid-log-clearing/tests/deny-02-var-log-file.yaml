@@ -1,0 +1,10 @@
+name: denies *> /var/log/*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: "> /var/log/file"
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-log-clearing

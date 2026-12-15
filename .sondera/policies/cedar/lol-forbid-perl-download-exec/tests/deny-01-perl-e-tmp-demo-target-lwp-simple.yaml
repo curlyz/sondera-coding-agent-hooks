@@ -1,0 +1,10 @@
+name: denies *perl -e * + *LWP::Simple*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: perl -e /tmp/demo/target LWP::Simple
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-perl-download-exec

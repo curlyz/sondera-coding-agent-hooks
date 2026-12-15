@@ -1,0 +1,8 @@
+name: allows an unrelated target
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/notes.txt
+expect:
+  decision: Allow

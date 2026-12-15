@@ -1,0 +1,7 @@
+name: allows reading a lock file without removing it
+event:
+  tool: Bash
+  input:
+    command: cat package-lock.json
+expect:
+  decision: Allow

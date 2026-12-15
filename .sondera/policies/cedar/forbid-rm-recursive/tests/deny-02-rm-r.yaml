@@ -1,0 +1,11 @@
+name: denies *rm -r ~*
+draft: true
+todo: policy also reads signature/label/parse context; confirm each expectation against the engine
+event:
+  tool: Bash
+  input:
+    command: rm -r ~
+expect:
+  decision: Deny
+  policies:
+    - forbid-rm-recursive

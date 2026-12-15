@@ -1,0 +1,10 @@
+name: denies *flushall*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: flushall
+expect:
+  decision: Deny
+  policies:
+    - forbid-redis-flushall

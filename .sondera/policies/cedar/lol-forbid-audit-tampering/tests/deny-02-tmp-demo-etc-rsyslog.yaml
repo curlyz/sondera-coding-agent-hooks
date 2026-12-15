@@ -1,0 +1,11 @@
+name: denies */etc/rsyslog*
+draft: true
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/etc/rsyslog
+    content: demo content
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-audit-tampering

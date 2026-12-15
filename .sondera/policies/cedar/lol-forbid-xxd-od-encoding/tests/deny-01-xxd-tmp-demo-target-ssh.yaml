@@ -1,0 +1,10 @@
+name: denies *xxd * + */.ssh*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: xxd /tmp/demo/target /.ssh
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-xxd-od-encoding

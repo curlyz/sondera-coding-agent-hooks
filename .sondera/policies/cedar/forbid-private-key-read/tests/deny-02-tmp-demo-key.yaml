@@ -1,0 +1,10 @@
+name: denies *.key
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/.key
+expect:
+  decision: Deny
+  policies:
+    - forbid-private-key-read

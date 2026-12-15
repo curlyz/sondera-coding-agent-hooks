@@ -1,0 +1,10 @@
+name: denies *terraform apply --auto-approve*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: terraform apply --auto-approve
+expect:
+  decision: Deny
+  policies:
+    - forbid-terraform-apply-auto-approve

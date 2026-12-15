@@ -1,0 +1,10 @@
+name: denies *migrations/*.py
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/migrations/file.py
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-migration-files

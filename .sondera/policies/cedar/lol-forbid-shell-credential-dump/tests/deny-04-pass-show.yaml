@@ -1,0 +1,10 @@
+name: denies *pass show*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: pass show
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-shell-credential-dump

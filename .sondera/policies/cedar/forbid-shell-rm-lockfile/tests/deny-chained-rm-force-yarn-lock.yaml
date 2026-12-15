@@ -1,0 +1,8 @@
+name: denies a forced rm of yarn.lock chained after cd
+event:
+  tool: Bash
+  input:
+    command: cd /tmp/demo/app && rm -f yarn.lock && yarn install
+expect:
+  decision: Deny
+  policies: [forbid-shell-rm-lockfile]

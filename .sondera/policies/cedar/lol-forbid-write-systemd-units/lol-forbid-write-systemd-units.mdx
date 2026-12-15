@@ -1,0 +1,29 @@
+---
+id: lol-forbid-write-systemd-units
+title: "Write systemd units"
+effect: forbid
+actions: [FileWrite, FileEdit]
+draft: true
+---
+
+# Write systemd units
+
+## What it blocks
+
+LotL: block writing systemd unit files
+
+## Why
+
+Prevents persistence via service definitions.
+
+## How it decides
+
+<Cedar/>
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+TODO: list what this rule does not catch.

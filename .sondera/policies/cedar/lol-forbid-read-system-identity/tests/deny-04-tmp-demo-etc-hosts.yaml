@@ -1,0 +1,10 @@
+name: denies */etc/hosts
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/etc/hosts
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-read-system-identity

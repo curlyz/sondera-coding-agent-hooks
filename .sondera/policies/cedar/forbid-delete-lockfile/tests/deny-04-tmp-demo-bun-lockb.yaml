@@ -1,0 +1,10 @@
+name: denies *bun.lockb
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/bun.lockb
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-lockfile

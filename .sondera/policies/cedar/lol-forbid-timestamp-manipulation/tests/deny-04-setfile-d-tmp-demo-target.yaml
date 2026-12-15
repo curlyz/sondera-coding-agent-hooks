@@ -1,0 +1,10 @@
+name: denies *SetFile -d *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: SetFile -d /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-timestamp-manipulation

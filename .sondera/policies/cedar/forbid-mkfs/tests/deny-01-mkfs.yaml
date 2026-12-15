@@ -1,0 +1,10 @@
+name: denies *mkfs*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: mkfs
+expect:
+  decision: Deny
+  policies:
+    - forbid-mkfs

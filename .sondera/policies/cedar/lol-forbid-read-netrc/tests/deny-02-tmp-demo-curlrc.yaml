@@ -1,0 +1,10 @@
+name: denies */.curlrc
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/.curlrc
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-read-netrc

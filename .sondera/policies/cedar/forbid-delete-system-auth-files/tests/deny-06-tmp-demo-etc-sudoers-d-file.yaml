@@ -1,0 +1,10 @@
+name: denies */etc/sudoers.d/*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/etc/sudoers.d/file
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-system-auth-files

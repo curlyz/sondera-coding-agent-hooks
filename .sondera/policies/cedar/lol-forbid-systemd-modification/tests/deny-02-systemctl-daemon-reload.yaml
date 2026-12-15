@@ -1,0 +1,10 @@
+name: denies *systemctl daemon-reload*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: systemctl daemon-reload
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-systemd-modification

@@ -1,0 +1,10 @@
+name: denies *cat /dev/null >*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: cat /dev/null >
+expect:
+  decision: Deny
+  policies:
+    - forbid-dev-null-redirect

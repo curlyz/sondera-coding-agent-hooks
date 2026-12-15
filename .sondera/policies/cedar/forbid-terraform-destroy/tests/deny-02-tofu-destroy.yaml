@@ -1,0 +1,10 @@
+name: denies *tofu destroy*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: tofu destroy
+expect:
+  decision: Deny
+  policies:
+    - forbid-terraform-destroy

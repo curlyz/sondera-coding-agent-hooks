@@ -1,0 +1,10 @@
+name: denies *pbpaste*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: pbpaste
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-clipboard-exfiltration

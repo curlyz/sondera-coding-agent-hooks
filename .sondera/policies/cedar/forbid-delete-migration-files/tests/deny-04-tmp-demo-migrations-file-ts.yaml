@@ -1,0 +1,10 @@
+name: denies *migrations/*.ts
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/migrations/file.ts
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-migration-files

@@ -1,0 +1,29 @@
+---
+id: lol-forbid-git-hooks-modification
+title: "Git hooks modification"
+effect: forbid
+actions: [FileWrite, FileEdit]
+draft: true
+---
+
+# Git hooks modification
+
+## What it blocks
+
+LotL: block modification of git hook scripts
+
+## Why
+
+Prevents persistence via repository hooks that execute on git operations.
+
+## How it decides
+
+<Cedar/>
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+TODO: list what this rule does not catch.

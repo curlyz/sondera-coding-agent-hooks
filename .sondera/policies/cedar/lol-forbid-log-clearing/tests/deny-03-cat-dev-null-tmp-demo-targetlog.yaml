@@ -1,0 +1,10 @@
+name: denies *cat /dev/null > *log*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: cat /dev/null > /tmp/demo/targetlog
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-log-clearing

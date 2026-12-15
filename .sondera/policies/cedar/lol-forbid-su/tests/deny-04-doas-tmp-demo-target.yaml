@@ -1,0 +1,10 @@
+name: denies *doas *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: doas /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-su

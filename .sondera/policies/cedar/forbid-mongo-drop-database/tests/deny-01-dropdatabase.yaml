@@ -1,0 +1,10 @@
+name: denies *dropDatabase*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: dropDatabase
+expect:
+  decision: Deny
+  policies:
+    - forbid-mongo-drop-database

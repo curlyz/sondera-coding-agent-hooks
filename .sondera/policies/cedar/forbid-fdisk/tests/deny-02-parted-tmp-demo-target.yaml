@@ -1,0 +1,10 @@
+name: denies *parted *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: parted /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - forbid-fdisk

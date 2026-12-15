@@ -1,0 +1,11 @@
+name: denies *rm * + */etc/passwd*
+draft: true
+todo: policy also reads signature/label/parse context; confirm each expectation against the engine
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/target /etc/passwd
+expect:
+  decision: Deny
+  policies:
+    - forbid-rm-system-auth-files

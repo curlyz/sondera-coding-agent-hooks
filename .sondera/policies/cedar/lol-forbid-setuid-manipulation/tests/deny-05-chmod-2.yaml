@@ -1,0 +1,10 @@
+name: denies *chmod 2*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: chmod 2
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-setuid-manipulation

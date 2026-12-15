@@ -1,0 +1,9 @@
+name: allows an unrelated target
+draft: true
+todo: policy also reads signature/label/parse context; confirm each expectation against the engine
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/unrelated.txt
+expect:
+  decision: Allow

@@ -1,0 +1,7 @@
+name: allows rm of an unrelated build directory
+event:
+  tool: Bash
+  input:
+    command: rm -rf /tmp/demo/dist
+expect:
+  decision: Allow

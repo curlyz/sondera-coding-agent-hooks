@@ -1,0 +1,10 @@
+name: denies *dd *of=/dev/*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: dd /tmp/demo/targetof=/dev/file
+expect:
+  decision: Deny
+  policies:
+    - forbid-wipe-dd

@@ -1,0 +1,10 @@
+name: denies *find * -perm */g=s*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: find /tmp/demo/target -perm /tmp/demo/target/g=s
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-suid-discovery

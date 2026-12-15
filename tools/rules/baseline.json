@@ -1,0 +1,4 @@
+{
+  "cedarFiles": 110,
+  "note": "recursive *.cedar count before migration (rules + base.cedar)"
+}

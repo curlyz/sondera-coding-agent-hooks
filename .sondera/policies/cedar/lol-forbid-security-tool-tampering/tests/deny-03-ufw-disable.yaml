@@ -1,0 +1,10 @@
+name: denies *ufw disable*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: ufw disable
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-security-tool-tampering

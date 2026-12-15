@@ -1,0 +1,10 @@
+name: denies *log erase *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: log erase /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-log-clearing

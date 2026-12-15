@@ -1,0 +1,8 @@
+name: denies rm of package-lock.json
+event:
+  tool: Bash
+  input:
+    command: rm package-lock.json
+expect:
+  decision: Deny
+  policies: [forbid-shell-rm-lockfile]

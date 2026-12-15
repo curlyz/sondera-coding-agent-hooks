@@ -1,0 +1,10 @@
+name: denies */.azure/azureprofile.json
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/.azure/azureprofile.json
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-read-cloud-credentials

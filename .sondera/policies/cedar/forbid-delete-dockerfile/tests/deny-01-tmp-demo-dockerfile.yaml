@@ -1,0 +1,10 @@
+name: denies *dockerfile
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/dockerfile
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-dockerfile

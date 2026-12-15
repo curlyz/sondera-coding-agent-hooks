@@ -1,0 +1,11 @@
+name: denies */.ssh/authorized_keys2
+draft: true
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/.ssh/authorized_keys2
+    content: demo content
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-authorized-keys-modification

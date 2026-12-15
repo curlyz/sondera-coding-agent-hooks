@@ -1,0 +1,10 @@
+name: denies *security dump-keychain*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: security dump-keychain
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-keychain-access

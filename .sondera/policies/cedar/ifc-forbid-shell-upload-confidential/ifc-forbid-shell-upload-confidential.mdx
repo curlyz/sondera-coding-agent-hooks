@@ -1,0 +1,29 @@
+---
+id: ifc-forbid-shell-upload-confidential
+title: "Shell upload confidential"
+effect: forbid
+actions: [ShellCommand]
+draft: true
+---
+
+# Shell upload confidential
+
+## What it blocks
+
+Block outbound shell uploads once the trajectory carries confidential data
+
+## Why
+
+Curl/wget invoked with a request body, and inherently bulk-transfer clients.
+
+## How it decides
+
+<Cedar/>
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+TODO: list what this rule does not catch.

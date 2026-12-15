@@ -1,0 +1,10 @@
+name: denies *chmod *+s *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: chmod /tmp/demo/target+s /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-setuid-manipulation

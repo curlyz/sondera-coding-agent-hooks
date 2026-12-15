@@ -1,0 +1,11 @@
+name: "deny: TODO supply a real scenario for forbid-file-delete-highly-confidential"
+draft: true
+todo: FileDelete rule depends on signature, label, parse or output context that cannot be derived from patterns; a human must supply the event that triggers it and any state/models it needs.
+event:
+  tool: Bash
+  input:
+    command: TODO
+expect:
+  decision: Deny
+  policies:
+    - forbid-file-delete-highly-confidential

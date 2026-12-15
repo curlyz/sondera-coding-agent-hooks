@@ -1,0 +1,11 @@
+name: denies */.zprofile
+draft: true
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/.zprofile
+    content: demo content
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-shell-profile-modification

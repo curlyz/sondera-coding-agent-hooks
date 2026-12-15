@@ -1,0 +1,11 @@
+name: denies */launchdaemons/*.plist
+draft: true
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/launchdaemons/file.plist
+    content: demo content
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-launchd-modification

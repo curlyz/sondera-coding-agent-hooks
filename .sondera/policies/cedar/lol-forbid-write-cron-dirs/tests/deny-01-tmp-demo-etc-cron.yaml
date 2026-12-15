@@ -1,0 +1,11 @@
+name: denies */etc/cron*
+draft: true
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/etc/cron
+    content: demo content
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-write-cron-dirs

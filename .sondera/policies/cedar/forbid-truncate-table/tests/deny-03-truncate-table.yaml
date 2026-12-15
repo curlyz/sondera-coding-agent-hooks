@@ -1,0 +1,10 @@
+name: denies *truncate table*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: truncate table
+expect:
+  decision: Deny
+  policies:
+    - forbid-truncate-table

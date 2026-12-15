@@ -1,0 +1,10 @@
+name: denies *cargo.lock
+draft: true
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/cargo.lock
+expect:
+  decision: Deny
+  policies:
+    - forbid-delete-lockfile

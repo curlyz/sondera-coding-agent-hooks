@@ -1,0 +1,10 @@
+name: denies *iptables -X*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: iptables -X
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-security-tool-tampering

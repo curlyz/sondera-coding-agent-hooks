@@ -1,0 +1,14 @@
+{
+  "name": "sondera-rules-tool",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "migrate": "bun run cli.ts migrate",
+    "check": "bun run cli.ts check"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1",
+    "zod": "^4.1.12"
+  }
+}

@@ -1,0 +1,10 @@
+name: denies *docker volume rm *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: docker volume rm /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - forbid-docker-volume-rm

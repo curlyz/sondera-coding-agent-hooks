@@ -1,0 +1,10 @@
+name: denies *git restore --staged --worktree *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: git restore --staged --worktree /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - forbid-git-restore-discard

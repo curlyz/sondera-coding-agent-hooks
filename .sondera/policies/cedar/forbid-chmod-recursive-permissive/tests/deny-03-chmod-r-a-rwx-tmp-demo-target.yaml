@@ -1,0 +1,10 @@
+name: denies *chmod -R a+rwx *
+draft: true
+event:
+  tool: Bash
+  input:
+    command: chmod -R a+rwx /tmp/demo/target
+expect:
+  decision: Deny
+  policies:
+    - forbid-chmod-recursive-permissive

@@ -1,0 +1,10 @@
+name: denies */.aws/config
+draft: true
+event:
+  tool: Read
+  input:
+    file_path: /tmp/demo/.aws/config
+expect:
+  decision: Deny
+  policies:
+    - lol-forbid-read-cloud-credentials

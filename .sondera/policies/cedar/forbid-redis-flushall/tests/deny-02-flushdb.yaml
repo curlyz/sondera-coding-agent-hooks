@@ -1,0 +1,10 @@
+name: denies *FLUSHDB*
+draft: true
+event:
+  tool: Bash
+  input:
+    command: FLUSHDB
+expect:
+  decision: Deny
+  policies:
+    - forbid-redis-flushall
