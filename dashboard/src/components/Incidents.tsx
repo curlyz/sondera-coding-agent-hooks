@@ -1,5 +1,5 @@
 import { Alert02Icon } from "@hugeicons/core-free-icons";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -25,11 +25,49 @@ const actionOf = (i: Incident): { tool: string; input: Record<string, unknown> }
 };
 
 function chip(i: Incident) {
-  if (i.mode.toLowerCase() === "monitor") return <Badge variant="warn">WOULD HAVE BLOCKED</Badge>;
+  if (!i.enforced) return <Badge variant="warn">WOULD HAVE BLOCKED</Badge>;
   return i.decision.decision === "Escalate" ? (
     <Badge variant="warn">ESCALATED</Badge>
   ) : (
     <Badge variant="deny">BLOCKED</Badge>
+  );
+}
+
+/** The attempted action, cut to a few lines with a Show all toggle. */
+function ActionText({ text }: { text: string }) {
+  const [all, setAll] = useState(false);
+  const long = text.length > 320 || text.split("\n").length > 4;
+  return (
+    <div className="mt-1">
+      <pre
+        className={`overflow-x-auto rounded-md bg-code px-3 py-2 font-mono text-[13px] break-all whitespace-pre-wrap ${all ? "" : "line-clamp-4"}`}
+      >
+        {text}
+      </pre>
+      {long && (
+        <Button
+          variant="link"
+          size="sm"
+          className="h-auto px-0 text-xs"
+          onClick={() => setAll(!all)}
+        >
+          {all ? "Show less" : "Show all"}
+        </Button>
+      )}
+    </div>
+  );
+}
+
+/** Opens its children and scrolls them into view, so a replay is never left off screen. */
+function InView({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }, []);
+  return (
+    <div ref={ref} className="mt-2 scroll-mb-4">
+      {children}
+    </div>
   );
 }
 
@@ -56,9 +94,7 @@ export function IncidentCard({
         {fp && <Badge variant="outline">false positive</Badge>}
       </div>
       <div className="mt-2 text-sm text-muted-foreground">The agent tried:</div>
-      <pre className="mt-1 overflow-x-auto rounded-md bg-code px-3 py-2 font-mono text-[13px] break-all whitespace-pre-wrap">
-        {eventDetail({ tool: act.tool, input: act.input })}
-      </pre>
+      <ActionText text={eventDetail({ tool: act.tool, input: act.input })} />
       <p className="mt-2 text-sm">
         <span className="text-muted-foreground">How it was prevented: </span>
         {i.reason}
@@ -100,7 +136,7 @@ export function IncidentCard({
         </Collapsible>
       </div>
       {replay && (
-        <div className="mt-2">
+        <InView>
           <Player
             step={{
               event: { tool: act.tool, input: act.input, cwd: i.cwd ?? undefined },
@@ -108,7 +144,7 @@ export function IncidentCard({
             }}
             autoplay
           />
-        </div>
+        </InView>
       )}
     </article>
   );

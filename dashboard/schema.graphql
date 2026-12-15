@@ -377,7 +377,10 @@ type Incident {
   "Every rule that decided this action together."
   ruleIds: [ID!]!
   decision: Decision!
+  "Enforce, Monitor or Off: the rule's effective mode for the incident's project. decision.mode keeps the engine's raw label."
   mode: String!
+  "True unless the rule is MONITOR or OFF for the project, in which case the action was not actually blocked."
+  enforced: Boolean!
   project: Project
   cwd: String
   agent: String!
@@ -411,7 +414,7 @@ type IncidentEdge {
   node: Incident!
 }
 
-"denies counts every Deny, including monitor-mode ones; monitorWouldDeny is the monitor-mode subset."
+"denies counts every Deny; monitorWouldDeny counts only those with enforced = false."
 type IncidentStats {
   total: Int!
   denies: Int!

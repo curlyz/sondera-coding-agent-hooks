@@ -305,6 +305,7 @@ export type RuleIncidentsQuery = {
         at: string;
         ruleIds: Array<string>;
         mode: string;
+        enforced: boolean;
         cwd: string | null;
         agent: string;
         sessionId: string;
@@ -355,6 +356,7 @@ export type ProjectIncidentsQuery = {
         at: string;
         ruleIds: Array<string>;
         mode: string;
+        enforced: boolean;
         cwd: string | null;
         agent: string;
         sessionId: string;
@@ -1326,6 +1328,7 @@ export const RuleIncidentsDocument = {
                               },
                             },
                             { kind: "Field", name: { kind: "Name", value: "mode" } },
+                            { kind: "Field", name: { kind: "Name", value: "enforced" } },
                             {
                               kind: "Field",
                               name: { kind: "Name", value: "project" },
@@ -1609,6 +1612,7 @@ export const ProjectIncidentsDocument = {
                               },
                             },
                             { kind: "Field", name: { kind: "Name", value: "mode" } },
+                            { kind: "Field", name: { kind: "Name", value: "enforced" } },
                             {
                               kind: "Field",
                               name: { kind: "Name", value: "project" },

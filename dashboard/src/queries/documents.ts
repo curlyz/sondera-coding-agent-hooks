@@ -281,6 +281,7 @@ export const RuleIncidentsQuery = graphql(`
             mode
           }
           mode
+          enforced
           project {
             path
             name
@@ -356,6 +357,7 @@ export const ProjectIncidentsQuery = graphql(`
             mode
           }
           mode
+          enforced
           project {
             path
             name

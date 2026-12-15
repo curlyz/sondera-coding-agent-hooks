@@ -1,3 +1,4 @@
+import { statSync } from "node:fs";
 import { join } from "node:path";
 import { GraphQLError } from "graphql";
 import { HOME, tilde } from "./env";
@@ -126,4 +127,32 @@ export function resetProject(policies: string, projectPath: string): Promise<Rul
     });
     return ruleStates(policies, path);
   });
+}
+
+const stamp = (p: string): string => {
+  try {
+    const st = statSync(p);
+    return `${st.mtimeMs}:${st.size}`;
+  } catch {
+    return "absent";
+  }
+};
+
+let indexCache: { key: string; file: TomlTable; locked: Set<string> } | null = null;
+
+function modeIndex() {
+  const key = `${stamp(PROJECTS_TOML)}|${stamp(REPO_TOML)}`;
+  if (indexCache?.key !== key)
+    indexCache = { key, file: readToml(PROJECTS_TOML), locked: lockedIds() };
+  return indexCache;
+}
+
+/** The mode a rule has for a project, without loading the registry. Locked rules are always ACTIVE. */
+export function effectiveMode(ruleId: string, projectPath: string | null): RuleModeName {
+  const { file, locked } = modeIndex();
+  if (locked.has(ruleId)) return "ACTIVE";
+  const own = projectPath
+    ? sub(sub(sub(file, "projects"), projectPath), "rules")[ruleId]
+    : undefined;
+  return modeOf(own) ?? modeOf(sub(sub(file, "defaults"), "rules")[ruleId]) ?? "ACTIVE";
 }

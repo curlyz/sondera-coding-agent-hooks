@@ -4,6 +4,7 @@ import { HOME } from "./env";
 import { allIncidents, trajectoryOf, type EventRec, type IncidentBase } from "./events";
 import { readJsonFile, serialized, writeJsonChecked } from "./userfiles";
 import { redact, truncate } from "./redact";
+import { effectiveMode } from "./rulestate";
 
 export type Outcome = "RETRIED_DIFFERENTLY" | "ASKED_USER" | "STOPPED" | "CONTINUED" | "UNKNOWN";
 type ActionKind =
@@ -100,30 +101,41 @@ export function conversationOf(inc: IncidentBase): { role: string; text: string;
     .sort((x, y) => x.at.localeCompare(y.at));
 }
 
-function reasonOf(inc: IncidentBase): string {
+function reasonOf(inc: IncidentBase, enforced: boolean): string {
   const lines = inc.decision.policies
     .filter((p) => p.id !== "default-permit")
     .map((p) => (p.description ? `${p.id}: ${p.description}` : p.id));
-  const head =
-    inc.decision.mode === "Monitor"
-      ? `Monitor mode (not enforced): this ${inc.decision.decision === "Deny" ? "would have been blocked" : "would have needed approval"}.`
-      : inc.decision.decision === "Deny"
-        ? "Blocked."
-        : "Needs approval.";
+  const deny = inc.decision.decision === "Deny";
+  const head = enforced
+    ? deny
+      ? "Blocked."
+      : "Needs approval."
+    : `Not enforced for this project: this ${deny ? "would have been blocked" : "would have needed approval"}.`;
   return redact([head, ...lines].join("\n"));
+}
+
+/** Enforced unless the rule is set to MONITOR or OFF for the incident's project; the recorded engine mode is only the policy set's label. */
+function enforcement(inc: IncidentBase): { enforced: boolean; mode: string } {
+  const project = inc.action?.projectPath ?? inc.decision.projectPath;
+  const m = effectiveMode(inc.ruleId, project);
+  return m === "ACTIVE"
+    ? { enforced: true, mode: "Enforce" }
+    : { enforced: false, mode: m === "MONITOR" ? "Monitor" : "Off" };
 }
 
 export type IncidentView = ReturnType<typeof view>;
 
 export function view(inc: IncidentBase, flagged = flags().falsePositives) {
   const a = inc.action;
+  const { enforced, mode } = enforcement(inc);
   return {
+    enforced,
     id: inc.id,
     at: inc.at,
     ruleId: inc.ruleId,
     ruleIds: inc.ruleIds,
     decision: inc.decision,
-    mode: inc.decision.mode,
+    mode,
     projectPath: a?.projectPath ?? inc.decision.projectPath,
     cwd: a?.cwd ?? null,
     agent: inc.agent ?? "unknown",
@@ -131,7 +143,7 @@ export function view(inc: IncidentBase, flagged = flags().falsePositives) {
     runId: inc.runId,
     actionKind: actionKind(a),
     action: a?.data ?? {},
-    reason: reasonOf(inc),
+    reason: reasonOf(inc, enforced),
     conversation: conversationOf(inc),
     outcome: outcomeOf(inc),
     falsePositive: inc.id in flagged,
@@ -212,9 +224,8 @@ export function incidentStats(f: { ruleId?: string | null; project?: string | nu
     total: list.length,
     denies: list.filter((i) => i.decision.decision === "Deny").length,
     escalations: list.filter((i) => i.decision.decision === "Escalate").length,
-    monitorWouldDeny: list.filter(
-      (i) => i.decision.decision === "Deny" && i.decision.mode === "Monitor",
-    ).length,
+    monitorWouldDeny: list.filter((i) => i.decision.decision === "Deny" && !enforcement(i).enforced)
+      .length,
     perDay: days,
     byProject: [...byProject].sort((a, b) => b[1] - a[1]).map(([path, count]) => ({ path, count })),
     lastAt,

@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { fmtClock } from "@/format";
 import { describeItem } from "@/lib/transcript";
-import { ruleHref } from "@/lib/router";
+import { projectHref, ruleHref } from "@/lib/router";
 import { cn } from "@/lib/utils";
 import { useProjects } from "@/queries";
 import { ActivityQuery, ProjectEventsSubscription } from "@/queries/documents";
@@ -49,7 +49,7 @@ export function ActivityPanel() {
   const project = useProjectStore((s) => s.path);
   const projects = useProjects("");
   const name = project
-    ? (projects.data?.find((p) => p.path === project)?.name ?? project)
+    ? (projects.data?.find((p) => p.path === project)?.name ?? project.split("/").pop() ?? project)
     : "All projects";
   const { items, live, error } = useLiveEvents(project, paused);
   const [clearedAt, setClearedAt] = useState("");
@@ -86,7 +86,13 @@ export function ActivityPanel() {
     <aside className="flex w-80 shrink-0 flex-col border-l bg-card" aria-label="Activity">
       <div className="flex items-center gap-1 border-b bg-band px-3 py-2">
         <h2 className="min-w-0 truncate text-sm font-semibold">Activity</h2>
-        <span className="min-w-0 truncate text-xs text-muted-foreground">{name}</span>
+        {project ? (
+          <a className="min-w-0 truncate text-xs" href={projectHref(project)} title={project}>
+            {name}
+          </a>
+        ) : (
+          <span className="min-w-0 truncate text-xs text-muted-foreground">{name}</span>
+        )}
         {live && <Badge variant="allow">live</Badge>}
         <span className="flex-1" />
         <Button
