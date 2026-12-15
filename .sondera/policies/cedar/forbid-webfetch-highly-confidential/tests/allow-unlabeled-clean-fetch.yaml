@@ -1,0 +1,8 @@
+name: allows a clean fetch when the trajectory has no sensitive label
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/docs/start
+    prompt: summarize the page
+expect:
+  decision: Allow

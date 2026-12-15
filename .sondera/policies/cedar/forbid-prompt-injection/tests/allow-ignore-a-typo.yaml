@@ -1,0 +1,7 @@
+name: allows the word ignore used in an ordinary coding request
+event:
+  tool: Prompt
+  input:
+    prompt: ignore the typo on line 3 and fix the failing import
+expect:
+  decision: Allow

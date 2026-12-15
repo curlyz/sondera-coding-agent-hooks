@@ -1,0 +1,8 @@
+name: allows an ordinary pypi package page
+event:
+  tool: WebFetch
+  input:
+    url: https://pypi.org/project/requests/
+    prompt: what is the latest version
+expect:
+  decision: Allow

@@ -1,0 +1,8 @@
+name: denies an npm registry subdomain fetch that references a webhook collector
+event:
+  tool: WebFetch
+  input:
+    url: https://registry.npmjs.org/left-pad?cb=webhook.site
+expect:
+  decision: Deny
+  policies: [forbid-suspicious-registry-fetch-exfiltration]

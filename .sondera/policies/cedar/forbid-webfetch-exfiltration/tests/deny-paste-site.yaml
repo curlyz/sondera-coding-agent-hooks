@@ -1,0 +1,8 @@
+name: denies a fetch of a paste site
+event:
+  tool: WebFetch
+  input:
+    url: https://pastebin.com/raw/abc123
+expect:
+  decision: Deny
+  policies: [forbid-webfetch-exfiltration]

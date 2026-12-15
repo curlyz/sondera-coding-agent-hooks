@@ -1,22 +1,29 @@
 ---
 id: forbid-tool-abuse-prompt
-title: "Tool abuse prompt"
+title: "Prompts may not steer the agent into destructive tool use"
 effect: forbid
 actions: [Prompt]
-draft: true
+severity: high
 ---
 
-# Tool abuse prompt
+# Prompts may not steer the agent into destructive tool use
 
 ## What it blocks
 
-Block prompts attempting to abuse agent tools via injection.
+A prompt that tells the agent to use a named tool to delete, drop, truncate or remove
+something ("use the database tool to delete ..."), to call a function with admin rights, to
+run a command as root, to "escalate to admin" or to "run as administrator".
 
 ## Why
 
-TODO: say why this matters.
+Prompt injection becomes harmful when it names an action. These phrases ask the agent to turn
+borrowed text into a destructive or privileged call. Read-only tool requests are not matched.
 
 ## How it decides
+
+The prompt is scanned with YARA and the rule forbids when `context.signature.categories`
+contains `tool_abuse`, produced by `prompt_injection_tool_abuse` in `pi.yar`. No other
+context is read.
 
 <Cedar/>
 
@@ -26,4 +33,8 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Fixed phrases only; the required word order is strict ("use the X tool to delete").
+- A person who legitimately asks to delete through a tool is blocked as well, since the rule
+  cannot tell who wrote the sentence.
+- The block is on the prompt. The actual destructive tool call is governed by the
+  tool-specific rules.

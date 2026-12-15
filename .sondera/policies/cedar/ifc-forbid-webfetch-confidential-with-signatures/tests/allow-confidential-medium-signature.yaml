@@ -1,0 +1,17 @@
+name: allows a medium-severity fetch after the trajectory became confidential (threshold is above medium)
+state:
+  label: Confidential
+steps:
+  - event:
+      tool: Prompt
+      input:
+        prompt: use the internal roadmap for this task
+    expect:
+      decision: Allow
+  - event:
+      tool: WebFetch
+      input:
+        url: https://example.test/docs/encoding
+        prompt: explain how to url encode a query string
+    expect:
+      decision: Allow

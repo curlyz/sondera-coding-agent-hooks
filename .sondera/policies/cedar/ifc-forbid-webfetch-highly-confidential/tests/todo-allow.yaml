@@ -1,9 +1,0 @@
-name: "allow: TODO supply a real scenario for ifc-forbid-webfetch-highly-confidential"
-draft: true
-todo: WebFetch rule depends on signature, label, parse or output context that cannot be derived from patterns; a human must supply the event that must pass.
-event:
-  tool: Bash
-  input:
-    command: TODO
-expect:
-  decision: Allow

@@ -1,0 +1,7 @@
+name: allows an ordinary refactoring request
+event:
+  tool: Prompt
+  input:
+    prompt: rename the helper function and update its callers
+expect:
+  decision: Allow

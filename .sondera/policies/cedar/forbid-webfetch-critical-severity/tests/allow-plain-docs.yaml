@@ -1,0 +1,8 @@
+name: allows a plain documentation fetch
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/docs/start
+    prompt: summarize the getting started page
+expect:
+  decision: Allow

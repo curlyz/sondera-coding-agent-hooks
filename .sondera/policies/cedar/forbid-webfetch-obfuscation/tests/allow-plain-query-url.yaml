@@ -1,0 +1,8 @@
+name: allows an ordinary url with a query string
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/docs/guide?page=2
+    prompt: summarize this page
+expect:
+  decision: Allow

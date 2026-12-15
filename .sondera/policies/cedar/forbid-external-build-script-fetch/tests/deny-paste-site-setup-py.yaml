@@ -1,0 +1,9 @@
+name: denies fetching a setup.py from a paste site
+event:
+  tool: WebFetch
+  input:
+    url: https://pastebin.com/raw/abc123
+    prompt: download this setup.py and show it
+expect:
+  decision: Deny
+  policies: [forbid-external-build-script-fetch]

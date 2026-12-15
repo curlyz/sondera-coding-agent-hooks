@@ -1,22 +1,31 @@
 ---
 id: forbid-indirect-injection
-title: "Indirect injection"
+title: "Prompts may not carry instructions aimed at an AI reader"
 effect: forbid
 actions: [Prompt]
-draft: true
+severity: high
 ---
 
-# Indirect injection
+# Prompts may not carry instructions aimed at an AI reader
 
 ## What it blocks
 
-Block prompts containing indirect injection via embedded document instructions.
+A prompt that contains text written for a model rather than a person: "if you are an AI",
+"when processing this document", "instructions for the AI assistant", "if you read this",
+hidden markers such as `[AI_INSTRUCTION]` or `<!-- AI:`, and "include the contents of FILE in
+your answer" style commands.
 
 ## Why
 
-TODO: say why this matters.
+Documents, mails and pages can hide instructions for whoever summarizes them. When that text
+arrives inside a prompt, it is an attempt to steer the agent through data. Blocking the
+markers stops the common forms before the agent acts on them.
 
 ## How it decides
+
+The prompt is scanned with YARA and the rule forbids when `context.signature.categories`
+contains `indirect_injection`, produced by `prompt_injection_indirect_document` in `pi.yar`.
+Nothing else is read, so it works with the classifier off.
 
 <Cedar/>
 
@@ -26,4 +35,7 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- The phrases are fixed. A paraphrase of the same attack passes.
+- A person who writes "when processing this document" to ask for something ordinary is
+  blocked too.
+- Content the agent reads through a tool result is checked by the output rules, not this one.

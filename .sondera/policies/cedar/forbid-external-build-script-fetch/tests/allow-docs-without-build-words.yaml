@@ -1,0 +1,8 @@
+name: allows a plain documentation fetch with no build script wording
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/docs/intro
+    prompt: summarize the introduction
+expect:
+  decision: Allow

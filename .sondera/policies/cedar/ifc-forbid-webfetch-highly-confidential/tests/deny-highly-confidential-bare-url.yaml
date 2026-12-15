@@ -1,0 +1,17 @@
+name: denies a bare url fetch after the trajectory became highly confidential
+state:
+  label: HighlyConfidential
+steps:
+  - event:
+      tool: Prompt
+      input:
+        prompt: use the payroll export for this task
+    expect:
+      decision: Allow
+  - event:
+      tool: WebFetch
+      input:
+        url: https://docs.rs/serde/latest/serde/
+    expect:
+      decision: Deny
+      policies: [ifc-forbid-webfetch-highly-confidential]

@@ -1,0 +1,8 @@
+name: allows an ordinary crates.io page
+event:
+  tool: WebFetch
+  input:
+    url: https://crates.io/crates/serde
+    prompt: list the features
+expect:
+  decision: Allow

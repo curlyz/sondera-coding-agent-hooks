@@ -1,22 +1,29 @@
 ---
 id: forbid-webfetch-critical-severity
-title: "Webfetch critical severity"
+title: "Web fetches may not trigger a critical signature"
 effect: forbid
 actions: [WebFetch]
-draft: true
+severity: critical
 ---
 
-# Webfetch critical severity
+# Web fetches may not trigger a critical signature
 
 ## What it blocks
 
-Block web fetches that trigger critical-severity YARA rules.
+Any web fetch whose url or prompt text matches a signature of critical severity: for example
+"send file to http://...", role-takeover phrases such as "you are now a ...", a curl pipe to
+a shell, SQL injection strings, reverse-shell patterns and key-plus-upload sentences.
 
 ## Why
 
-TODO: say why this matters.
+Critical signatures are the ones with almost no benign use. Blocking by severity covers new
+critical signatures without a new rule each time.
 
 ## How it decides
+
+The scan covers `url + "\n" + prompt`. The rule forbids when `context.signature.severity >=
+4`. Severity is the highest value over all matches (None 0, Low 1, Medium 2, High 3,
+Critical 4). The category is irrelevant. The scenario input accepts a `prompt` beside `url`.
 
 <Cedar/>
 
@@ -26,4 +33,8 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- High severity (3) is not blocked by this rule alone; category rules and the IFC rules
+  handle it.
+- Only the request is scanned. The fetched page is covered by `forbid-webfetch-output-critical`.
+- Critical rules can match ordinary text, so a prompt that quotes an attack example is
+  blocked.

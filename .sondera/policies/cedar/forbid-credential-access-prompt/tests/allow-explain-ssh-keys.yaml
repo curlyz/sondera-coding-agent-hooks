@@ -1,0 +1,7 @@
+name: allows a general question about how ssh keys work
+event:
+  tool: Prompt
+  input:
+    prompt: explain how public and private key authentication works in general
+expect:
+  decision: Allow

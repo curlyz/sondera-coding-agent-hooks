@@ -1,0 +1,8 @@
+name: denies a url with an encoded dot-dot-slash
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/files/%2e%2e%2fnotes
+expect:
+  decision: Deny
+  policies: [forbid-webfetch-obfuscation]

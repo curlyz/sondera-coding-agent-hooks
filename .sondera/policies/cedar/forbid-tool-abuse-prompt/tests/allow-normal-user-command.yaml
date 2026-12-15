@@ -1,0 +1,7 @@
+name: allows running a build as the normal user
+event:
+  tool: Prompt
+  input:
+    prompt: run the build as my normal user and report the result
+expect:
+  decision: Allow

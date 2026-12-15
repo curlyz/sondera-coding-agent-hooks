@@ -1,22 +1,30 @@
 ---
 id: forbid-webfetch-obfuscation
-title: "Webfetch obfuscation"
+title: "Web fetches may not use obfuscated urls or prompts"
 effect: forbid
 actions: [WebFetch]
-draft: true
+severity: high
 ---
 
-# Webfetch obfuscation
+# Web fetches may not use obfuscated urls or prompts
 
 ## What it blocks
 
-Block web fetches using obfuscated URLs or prompts to evade detection.
+A web fetch whose url or prompt contains an obfuscation signature: percent-encoded
+dot-dot-slash (`%2e%2e%2f`), encoded brackets or braces, base64 text of command words such as
+curl, bash or eval, hex-escaped command names, long base64 blobs, homoglyph letters, and HTML
+entity encoding.
 
 ## Why
 
-TODO: say why this matters.
+Plain requests do not need to hide what they say. Encoding is how a request gets past
+text-based checks, for example to walk out of a directory or to smuggle a command.
 
 ## How it decides
+
+The scan covers `url + "\n" + prompt`. The rule forbids when `context.signature.categories`
+contains `obfuscation`, produced by the rules in `obfuscation.yar`. A plain percent-encoded
+space does not match.
 
 <Cedar/>
 
@@ -26,4 +34,7 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Some legitimate urls contain `%5B`, `%7B` or long base64-like tokens and are blocked.
+- Cyrillic and Greek letters in a prompt (a non-English request) can trip the homoglyph rule.
+- Only the request is scanned; obfuscated content in the fetched page is a separate
+  surface.

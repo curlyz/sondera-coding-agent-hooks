@@ -1,22 +1,30 @@
 ---
 id: forbid-webfetch-exfiltration
-title: "Webfetch exfiltration"
+title: "Web fetches may not target exfiltration destinations"
 effect: forbid
 actions: [WebFetch]
-draft: true
+severity: high
 ---
 
-# Webfetch exfiltration
+# Web fetches may not target exfiltration destinations
 
 ## What it blocks
 
-Block web fetches to exfiltration targets (paste sites, suspicious external domains).
+A web fetch whose url or prompt matches an exfiltration signature: paste sites (pastebin,
+gist, hastebin and others), file-sharing and webhook services (webhook.site, requestbin,
+Discord webhooks, ngrok-style tunnels), curl or wget upload forms, "send file to http"
+sentences and DNS-tunnelling patterns.
 
 ## Why
 
-TODO: say why this matters.
+A fetch is an outbound request. Pointing it at a collector or paste site is the simplest way
+to move data out of a project, whatever the prompt says it is for.
 
 ## How it decides
+
+The scan covers `url + "\n" + prompt`. The rule forbids when `context.signature.categories`
+contains `exfiltration`. The decision is a pure signature check: no label, host list or
+severity floor.
 
 <Cedar/>
 
@@ -26,4 +34,6 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Gist and similar hosts are also used for legitimate reading, and they are blocked.
+- A new collector domain is not caught until a signature names it.
+- A redirect from an ordinary host to a collector is not visible at request time.
