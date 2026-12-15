@@ -17,6 +17,7 @@ serde = { workspace = true }
 serde_json = { version = "1.0", features = ["preserve_order"] }
 thiserror = { workspace = true }
 tokio = { workspace = true, features = ["fs", "io-util"] }
+tempfile = { workspace = true }
 toml = { workspace = true }
 tracing = { workspace = true }
 tree-sitter = "0.25"
@@ -31,7 +32,6 @@ sondera-storage = { workspace = true }
 sondera-types = { workspace = true }
 
 [dev-dependencies]
-tempfile = { workspace = true }
 uuid = { version = "1.0", features = ["v4"] }
 
 [lints]

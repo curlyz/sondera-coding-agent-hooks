@@ -1,0 +1,26 @@
+{
+  "event": { "tool": "Read", "input": { "file_path": "/work/app/src/index.ts" }, "cwd": "/work/app" },
+  "configs": [{ "dir": "~/.sondera", "hash": "3f9a1c0e" }],
+  "stages": [
+    { "id": "normalize", "label": "Normalize", "output": { "action": "FileRead", "tool": "Read" } },
+    { "id": "signature", "label": "Signatures", "output": { "matches": [], "categories": [], "severity": 0 } },
+    { "id": "matchers", "label": "Matchers", "output": { "matched": [], "models": [] } },
+    { "id": "label", "label": "Label", "output": { "label": "Public" } },
+    { "id": "context", "label": "Context", "output": { "action": "FileRead", "path_normalized": "/work/app/src/index.ts" } },
+    {
+      "id": "cedar",
+      "label": "Cedar",
+      "output": {
+        "policies": [
+          { "id": "default-permit", "effect": "permit", "matched": true, "description": "Permit all actions unless a forbid below fires." },
+          { "id": "forbid-read-ssh-keys", "effect": "forbid", "matched": false, "description": "Block reading SSH private keys." },
+          { "id": "forbid-read-env-files", "effect": "forbid", "matched": false, "description": "Block reading .env files." }
+        ],
+        "decision": "Allow",
+        "determining": ["default-permit"]
+      }
+    }
+  ],
+  "decision": "Allow",
+  "mode": "Enforce"
+}

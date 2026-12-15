@@ -10,8 +10,12 @@
 //!   read surface over the same store.
 //! - `mcp` — runs Cedar authoring and unary console tools over MCP stdio,
 //!   reading the console over gRPC rather than opening the store.
+//! - `policy` — `explain` one event's adjudication trace, or `check` the policy
+//!   set and its scenarios.
 //! - `tui` — the terminal reading view over a running `serve`'s console
 //!   surface: the trajectory feed and one run's event transcript.
+
+mod policy_cmd;
 
 use anyhow::{Context, Result};
 use clap::{Args, Parser, Subcommand};
@@ -48,6 +52,11 @@ enum Command {
     Serve(ServeArgs),
     /// Run the Cedar policy and console MCP server on stdio.
     Mcp(McpArgs),
+    /// Explain an event's adjudication, or check the policy set and its scenarios.
+    Policy {
+        #[command(subcommand)]
+        command: policy_cmd::PolicyCommand,
+    },
     /// Browse trajectories and their event transcripts in the terminal.
     ///
     /// Reads the console gRPC surface of a running `sondera serve`; start one
@@ -145,6 +154,7 @@ async fn main() -> Result<()> {
         }
         Command::Serve(args) => run_serve(args, cli.verbose).await?,
         Command::Mcp(args) => run_mcp(args, cli.verbose).await?,
+        Command::Policy { command } => policy_cmd::run(command).await?,
         // No tracing setup: the TUI owns the alternate screen, and a subscriber
         // writing to stdout or stderr would paint over it. Errors surface in the
         // UI's own status line, and the fatal ones print after the terminal is

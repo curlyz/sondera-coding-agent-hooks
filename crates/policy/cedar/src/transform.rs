@@ -131,6 +131,51 @@ async fn classify_policy(model: Option<&PolicyModel>, content: &str) -> PolicyCo
     }
 }
 
+/// What [`CedarPolicyHarness::build_request_captured`] records on the way.
+///
+/// Cedar's `Context` cannot be turned back into JSON, so the explain path keeps
+/// the `serde_json::Value` each request site built before converting it, plus
+/// the signature scan that fed it.
+pub(super) struct Capture {
+    enabled: bool,
+    pub(super) context: Option<serde_json::Value>,
+    pub(super) signature: Option<sondera_signature::SignatureContext>,
+}
+
+impl Capture {
+    pub(super) fn off() -> Self {
+        Self {
+            enabled: false,
+            context: None,
+            signature: None,
+        }
+    }
+
+    pub(super) fn on() -> Self {
+        Self {
+            enabled: true,
+            ..Self::off()
+        }
+    }
+
+    fn scan(&mut self, content: &str) -> sondera_signature::SignatureContext {
+        let sig = sondera_signature::scan(content);
+        if self.enabled {
+            self.signature = Some(sig.clone());
+        }
+        sig
+    }
+
+    fn context(&mut self, value: serde_json::Value) -> Result<Context> {
+        if !self.enabled {
+            return Ok(Context::from_json_value(value, None)?);
+        }
+        let context = Context::from_json_value(value.clone(), None)?;
+        self.context = Some(value);
+        Ok(context)
+    }
+}
+
 impl CedarPolicyHarness {
     /// Classify one piece of content with both model guardrails.
     ///
@@ -140,6 +185,11 @@ impl CedarPolicyHarness {
     /// declares `policy` classifies through here; `Prompt`, which declares none,
     /// calls [`classify_label`] alone.
     async fn classify(&self, content: &str) -> (Label, PolicyContext) {
+        // A pinned label stands in for the label model only; the policy
+        // classifier stays off in the sandbox that pins one.
+        if let Some(label) = self.pinned_label {
+            return (label, PolicyContext::unjudged());
+        }
         tokio::join!(
             classify_label(self.data_model.as_ref(), content),
             classify_policy(self.policy_model.as_ref(), content),
@@ -173,6 +223,20 @@ impl CedarPolicyHarness {
 
     /// Build a Cedar authorization request from an Event.
     pub(super) async fn build_request(&self, event: &Event) -> Result<Request> {
+        self.build_request_captured(event, &mut Capture::off())
+            .await
+    }
+
+    /// [`build_request`](Self::build_request), recording what `capture` asks for.
+    ///
+    /// The one place a request is built: the adjudication path passes
+    /// [`Capture::off`] and the explain path passes [`Capture::on`], so the
+    /// trace can never describe a context the engine did not evaluate.
+    pub(super) async fn build_request_captured(
+        &self,
+        event: &Event,
+        capture: &mut Capture,
+    ) -> Result<Request> {
         let workspace_ctx = workspace_context(event);
         let principal_id = euid("Agent", &event.actor.id)?;
         let trajectory_id = euid("Trajectory", &event.trajectory_id)?;
@@ -207,12 +271,15 @@ impl CedarPolicyHarness {
                 let message_id = euid("Message", &event.event_id)?;
 
                 // Build signature context from prompt content.
-                let sig = sondera_signature::scan(&prompt.content);
+                let sig = capture.scan(&prompt.content);
                 let severity: i64 = sig.severity.into();
                 let categories: Vec<&str> = sig.categories.iter().map(|s| s.as_str()).collect();
 
                 // Get the max sensitivity label of Message.
-                let label = classify_label(self.data_model.as_ref(), &prompt.content).await;
+                let label = match self.pinned_label {
+                    Some(label) => label,
+                    None => classify_label(self.data_model.as_ref(), &prompt.content).await,
+                };
                 let label_id = euid("Label", &label.to_string())?;
 
                 // Build Message entity and add to store.
@@ -235,7 +302,7 @@ impl CedarPolicyHarness {
                         "severity": severity,
                     }
                 });
-                let context = Context::from_json_value(context_value, None)?;
+                let context = capture.context(context_value)?;
                 (
                     euid("Action", "Prompt")?,
                     euid("Message", &event.event_id)?,
@@ -245,28 +312,25 @@ impl CedarPolicyHarness {
             TrajectoryEvent::Action(Action::ToolCall(tc)) => {
                 let arguments = serde_json::to_string(&tc.arguments)?;
                 let content = format!("{}\n{}", tc.tool, arguments);
-                let sig = sondera_signature::scan(&content);
+                let sig = capture.scan(&content);
                 let severity: i64 = sig.severity.into();
                 let categories: Vec<&str> = sig.categories.iter().map(String::as_str).collect();
                 let (label, policy) = self.classify(&content).await;
                 let label_id = euid("Label", &label.to_string())?;
                 self.mark_trajectory_label(&trajectory_uid, label).await?;
 
-                let context = Context::from_json_value(
-                    serde_json::json!({
-                        "workspace": workspace_ctx,
-                        "tool": tc.tool,
-                        "arguments": arguments,
-                        "label": label_id.to_json_value()?,
-                        "policy": policy,
-                        "signature": {
-                            "matches": sig.matches.len() as i64,
-                            "categories": categories,
-                            "severity": severity,
-                        },
-                    }),
-                    None,
-                )?;
+                let context = capture.context(serde_json::json!({
+                    "workspace": workspace_ctx,
+                    "tool": tc.tool,
+                    "arguments": arguments,
+                    "label": label_id.to_json_value()?,
+                    "policy": policy,
+                    "signature": {
+                        "matches": sig.matches.len() as i64,
+                        "categories": categories,
+                        "severity": severity,
+                    },
+                }))?;
                 (
                     euid("Action", "PreToolUse")?,
                     euid("Tool", &tc.tool)?,
@@ -275,7 +339,7 @@ impl CedarPolicyHarness {
             }
             TrajectoryEvent::Action(Action::ShellCommand(sc)) => {
                 let working_dir = sc.working_dir.as_deref().unwrap_or("");
-                let sig = sondera_signature::scan(&sc.command);
+                let sig = capture.scan(&sc.command);
                 let severity: i64 = sig.severity.into();
                 let categories: Vec<&str> = sig.categories.iter().map(|s| s.as_str()).collect();
                 let (label, policy) = self.classify(&sc.command).await;
@@ -304,13 +368,13 @@ impl CedarPolicyHarness {
                     },
                     "parse": parse.to_cedar_json(),
                 });
-                let context = Context::from_json_value(context_value, None)?;
+                let context = capture.context(context_value)?;
                 (euid("Action", "ShellCommand")?, trajectory_id, context)
             }
             TrajectoryEvent::Action(Action::WebFetch(wf)) => {
                 // Scan url + prompt content for signatures.
                 let content = format!("{}\n{}", wf.url, wf.prompt);
-                let sig = sondera_signature::scan(&content);
+                let sig = capture.scan(&content);
                 let severity: i64 = sig.severity.into();
                 let categories: Vec<&str> = sig.categories.iter().map(|s| s.as_str()).collect();
 
@@ -332,7 +396,7 @@ impl CedarPolicyHarness {
                     },
                     "url_parse": url_parse.to_cedar_json(),
                 });
-                let context = Context::from_json_value(context_value, None)?;
+                let context = capture.context(context_value)?;
                 (euid("Action", "WebFetch")?, trajectory_id, context)
             }
             TrajectoryEvent::Action(Action::FileOperation(fo)) => {
@@ -348,7 +412,7 @@ impl CedarPolicyHarness {
                 }
 
                 // Scan for YARA signatures.
-                let sig = sondera_signature::scan(&scannable);
+                let sig = capture.scan(&scannable);
                 let severity: i64 = sig.severity.into();
                 let categories: Vec<&str> = sig.categories.iter().map(|s| s.as_str()).collect();
 
@@ -386,14 +450,14 @@ impl CedarPolicyHarness {
                 if let Some(old_content) = &fo.old_content {
                     context_value["old_content"] = serde_json::Value::String(old_content.clone());
                 }
-                let context = Context::from_json_value(context_value, None)?;
+                let context = capture.context(context_value)?;
                 let action = euid("Action", format!("File{}", fo.operation).as_str())?;
                 (action, file_id, context)
             }
             TrajectoryEvent::Observation(Observation::ShellCommandOutput(sco)) => {
                 // Scan stdout and stderr for signatures.
                 let content = format!("{}\n{}", sco.stdout, sco.stderr);
-                let sig = sondera_signature::scan(&content);
+                let sig = capture.scan(&content);
                 let severity: i64 = sig.severity.into();
                 let categories: Vec<&str> = sig.categories.iter().map(|s| s.as_str()).collect();
 
@@ -416,7 +480,7 @@ impl CedarPolicyHarness {
                         "severity": severity,
                     }
                 });
-                let context = Context::from_json_value(context_value, None)?;
+                let context = capture.context(context_value)?;
                 (
                     euid("Action", "ShellCommandOutput")?,
                     trajectory_id,
@@ -425,7 +489,7 @@ impl CedarPolicyHarness {
             }
             TrajectoryEvent::Observation(Observation::WebFetchOutput(wfo)) => {
                 // Scan result content for signatures.
-                let sig = sondera_signature::scan(&wfo.result);
+                let sig = capture.scan(&wfo.result);
                 let severity: i64 = sig.severity.into();
                 let categories: Vec<&str> = sig.categories.iter().map(|s| s.as_str()).collect();
 
@@ -446,7 +510,7 @@ impl CedarPolicyHarness {
                         "severity": severity,
                     }
                 });
-                let context = Context::from_json_value(context_value, None)?;
+                let context = capture.context(context_value)?;
                 (euid("Action", "WebFetchOutput")?, trajectory_id, context)
             }
             TrajectoryEvent::Observation(Observation::FileOperationResult(fo)) => {
@@ -454,7 +518,7 @@ impl CedarPolicyHarness {
 
                 // Scan result content for signatures.
                 let content = fo.content.as_deref().unwrap_or("");
-                let sig = sondera_signature::scan(content);
+                let sig = capture.scan(content);
                 let severity: i64 = sig.severity.into();
                 let categories: Vec<&str> = sig.categories.iter().map(|s| s.as_str()).collect();
 
@@ -485,7 +549,7 @@ impl CedarPolicyHarness {
                         "severity": severity,
                     }
                 });
-                let context = Context::from_json_value(context_value, None)?;
+                let context = capture.context(context_value)?;
                 (
                     euid("Action", "FileOperationResult")?,
                     trajectory_id,
@@ -499,7 +563,7 @@ impl CedarPolicyHarness {
                     .as_str()
                     .map(|s| s.to_string())
                     .unwrap_or_else(|| serde_json::to_string(&to.output).unwrap_or_default());
-                let sig = sondera_signature::scan(&content);
+                let sig = capture.scan(&content);
                 let severity: i64 = sig.severity.into();
                 let categories: Vec<&str> = sig.categories.iter().map(|s| s.as_str()).collect();
 
@@ -518,7 +582,7 @@ impl CedarPolicyHarness {
                         "severity": severity,
                     }
                 });
-                let context = Context::from_json_value(context_value, None)?;
+                let context = capture.context(context_value)?;
                 (euid("Action", "ToolOutput")?, trajectory_id, context)
             }
             _ => {

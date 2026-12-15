@@ -1,0 +1,22 @@
+{
+  "name": "sondera-web",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "serve": "bun server.ts",
+    "start": "vite build && bun server.ts"
+  },
+  "dependencies": {
+    "lit": "^3.3.0",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

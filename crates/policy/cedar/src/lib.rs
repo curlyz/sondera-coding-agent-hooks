@@ -5,12 +5,17 @@
 //! trajectory and entity state.
 
 mod entity;
+mod explain;
 mod path_normalize;
 mod shell_parse;
 mod transform;
 mod url_parse;
 
 pub use entity::{EntityBuilder, Trajectory, euid, json_to_restricted_expr};
+pub use explain::{
+    CedarStage, ConfigRef, ExplainSession, LabelStage, MatcherModel, MatchersStage, PolicyVerdict,
+    SignatureMatch, SignatureStage, Stage, Trace,
+};
 pub use sondera_information_flow_control::Label;
 
 // The `.sondera` configuration surface now lives in `sondera-settings`: the
@@ -63,6 +68,31 @@ fn load_policy_model(
     Ok(Some(PolicyModel::with_config(templates, config)?))
 }
 
+/// Add the `Label` entities matching the sensitivity lattice.
+///
+/// Names must match Label enum's Display impl and the `resource.label` /
+/// `context.label` references in the `ifc-forbid-*.cedar` policies. Shared by
+/// the engine and the explain sandbox so both evaluate against one lattice.
+async fn seed_label_entities(store: &TrajectoryStore) -> Result<()> {
+    let highly_confidential_label =
+        EntityBuilder::new(euid("Label", "HighlyConfidential")?).build()?;
+    let confidential_label = EntityBuilder::new(euid("Label", "Confidential")?)
+        .parent_uid(highly_confidential_label.uid())
+        .build()?;
+    let internal_label = EntityBuilder::new(euid("Label", "Internal")?)
+        .parent_uid(confidential_label.uid())
+        .build()?;
+    let public_label = EntityBuilder::new(euid("Label", "Public")?)
+        .parent_uid(internal_label.uid())
+        .build()?;
+
+    store.upsert(&highly_confidential_label).await?;
+    store.upsert(&confidential_label).await?;
+    store.upsert(&internal_label).await?;
+    store.upsert(&public_label).await?;
+    Ok(())
+}
+
 pub struct CedarPolicyHarness {
     authorizer: Authorizer,
     /// One database holding the trajectory event ledger, the agent registry,
@@ -80,6 +110,10 @@ pub struct CedarPolicyHarness {
     // deterministic YARA + Cedar path still adjudicates every event.
     data_model: Option<DataModel>,
     policy_model: Option<PolicyModel>,
+    /// A label to use instead of asking the label model. Only the explain
+    /// sandbox sets it: scenarios pin the label because the classifier is an
+    /// LLM, and the production engine never does.
+    pinned_label: Option<Label>,
 }
 
 impl CedarPolicyHarness {
@@ -175,25 +209,7 @@ impl CedarPolicyHarness {
         );
         let (policy_set, schema, mode) = (compiled.policy_set, compiled.schema, compiled.mode);
 
-        // Add Label entity types matching the sensitivity lattice.
-        // Names must match Label enum's Display impl and the `resource.label` /
-        // `context.label` references in the `ifc-forbid-*.cedar` policies.
-        let highly_confidential_label =
-            EntityBuilder::new(euid("Label", "HighlyConfidential")?).build()?;
-        let confidential_label = EntityBuilder::new(euid("Label", "Confidential")?)
-            .parent_uid(highly_confidential_label.uid())
-            .build()?;
-        let internal_label = EntityBuilder::new(euid("Label", "Internal")?)
-            .parent_uid(confidential_label.uid())
-            .build()?;
-        let public_label = EntityBuilder::new(euid("Label", "Public")?)
-            .parent_uid(internal_label.uid())
-            .build()?;
-
-        store.upsert(&highly_confidential_label).await?;
-        store.upsert(&confidential_label).await?;
-        store.upsert(&internal_label).await?;
-        store.upsert(&public_label).await?;
+        seed_label_entities(&store).await?;
 
         // The `.toml` files in the config directory carry the label and policy
         // templates; which model evaluates them comes from `sondera.toml`.
@@ -230,6 +246,7 @@ impl CedarPolicyHarness {
             mode,
             data_model,
             policy_model,
+            pinned_label: None,
         })
     }
 

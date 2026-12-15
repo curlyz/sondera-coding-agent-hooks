@@ -1,0 +1,23 @@
+- name: a plain listing is allowed
+  event:
+    tool: Bash
+    input: { command: "ls -la" }
+  expect:
+    decision: Allow
+
+- name: writing a NO-SHIP marker is allowed because that rule is not installed
+  event:
+    tool: Write
+    input:
+      file_path: /workspace/notes.txt
+      content: "NO-SHIP: draft"
+  expect:
+    decision: Allow
+
+- name: a sequence keeps its state across steps
+  state: { label: Public }
+  steps:
+    - event: { tool: Read, input: { file_path: /workspace/README.md } }
+      expect: { decision: Allow }
+    - event: { tool: Bash, input: { command: "pwd" } }
+      expect: { decision: Allow }

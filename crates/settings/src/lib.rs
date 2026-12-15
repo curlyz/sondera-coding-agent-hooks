@@ -109,6 +109,10 @@
 //! that: with neither the key nor the variable set, the harness fails at startup
 //! rather than silently picking one.
 
+mod repo;
+
+pub use repo::{REPO_FILE, RepoConfigResolver, ResolvedRepoConfig, RuleMode};
+
 use std::net::SocketAddr;
 use std::path::{Path, PathBuf};
 

@@ -243,7 +243,12 @@ fn tool_input_str<'a>(tool_input: &'a Value, keys: &[&str]) -> Option<&'a str> {
         .find_map(|key| tool_input.get(key).and_then(|value| value.as_str()))
 }
 
-fn normalize_pre_tool_action(
+/// Map a Claude Code tool call (`tool_name` plus its `tool_input` JSON) to the
+/// normalized [`Action`] the harness adjudicates.
+///
+/// The same mapping the `PreToolUse` hook applies, exposed so offline tooling
+/// such as the scenario runner shares it instead of copying it.
+pub fn normalize_pre_tool_action(
     tool_name: &str,
     tool_use_id: &str,
     cwd: &str,
