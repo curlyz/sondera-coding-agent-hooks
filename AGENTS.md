@@ -65,14 +65,15 @@ Three rules that are easy to get wrong:
 
 - **Policies must namespace-qualify every type**: `Sondera::Action::"ShellCommand"`.
   Bare `Action::"…"` parses fine and then never matches.
-- **One policy per file, filename equal to its `@id`.** The corpus holds exactly
-  110 policies in 110 files — `forbid-*.cedar`, `lol-*.cedar`,
-  `ifc-forbid-*.cedar`, plus `base.cedar`'s default permit — and that 1:1 is an
-  invariant, not a coincidence. Add a rule as a new file named for its `@id`; do
-  not append a second policy to an existing one, and do not reintroduce
-  comment-only category files. A `.cedar` file with no uncommented `@id`
-  enforces nothing no matter what its header claims, which is why the 25 such
-  banners this layout replaced were deleted rather than filled in.
+- **One rule, one folder, one `metadata.yaml`.** Every rule lives in
+  `.sondera/policies/cedar/<surface>/<topic>/<id>/` with exactly one policy in
+  `<id>.cedar` (the file name equals its `@id`), its `<id>.mdx` explanation, its
+  `tests/*.yaml` scenarios and a `metadata.yaml` that points to all three. Rules are found
+  by walking for `metadata.yaml`, never by folder name. The default permit is `base.cedar`
+  at the root of `cedar/`. Read `.sondera/policies/AGENTS.md` before you add, change or
+  move a rule, and run `sdr policy check` before any reload. Do not append a second policy
+  to a file, and do not reintroduce comment-only category files: a `.cedar` file with no
+  uncommented `@id` enforces nothing no matter what its header claims.
 - **`crates/harness` is depended on twice.** Hooks take it as
   `sondera-harness-client` (`default-features = false, features = ["client"]`)
   so they link the gRPC client without the policy engine. Adding a dependency to
@@ -80,10 +81,12 @@ Three rules that are easy to get wrong:
 
 ## Conventions
 
-- Fail closed. A hook that cannot reach the harness denies preventive events; it
-  never proceeds unadjudicated. Anything touching `runner.rs`,
-  `fail_closed_response`, or a provider's degraded path is security-relevant —
-  say so in the PR.
+- Fail open by default (operator decision, 2026-12-15): a hook that cannot get a
+  decision because Sondera itself failed (server unreachable, configuration error, timeout)
+  lets the action proceed; `SONDERA_FAIL_MODE=closed` restores strict denial. A decision the
+  engine did make, deny or ask, is always honored in both modes. Anything touching
+  `runner.rs`, `FailMode`, or a provider's degraded path is security-relevant — say so in
+  the PR. Only the Claude adapter has the open mode so far; the others still fail closed.
 - No `unwrap()` / `expect()` outside tests. `thiserror` in libraries, `anyhow`
   only in binaries.
 - `///` documents what a public item does and how to use it; `//` explains why
@@ -113,4 +116,5 @@ Do not paper over these in docs; fix or report them.
   never had a behavioural check — or record that the gap is accepted.
 
 When you write a user-facing remediation string, name a command that exists.
-`sondera` has exactly four subcommands: `hook`, `serve`, `mcp`, and `tui`.
+The command is `sdr` (the Cargo package is still `sondera`). It has exactly five
+subcommands: `hook`, `serve`, `mcp`, `policy` and `tui`.
