@@ -216,6 +216,16 @@ async fn run_serve(args: ServeArgs, verbose: bool) -> Result<()> {
     }
     tracing::info!(config_dirs = ?settings.config_dirs, "Resolved config directories");
 
+    // CONTEXT: the signature rules compile once, on first scan, so the extra
+    // directories must be registered before the harness starts.
+    sondera_signature::set_extra_rules_dirs(
+        settings
+            .config_dirs
+            .iter()
+            .map(|dir| dir.join("signatures"))
+            .collect(),
+    );
+
     let addr = args
         .addr
         .or(settings.harness.addr)
