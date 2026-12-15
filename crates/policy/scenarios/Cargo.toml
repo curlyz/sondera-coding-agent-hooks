@@ -1,0 +1,26 @@
+[package]
+name = "sondera-scenarios"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Scenario YAML schema and runner: pinned events with expected policy decisions"
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+name = "sondera_scenarios"
+
+[dependencies]
+anyhow = "1.0"
+sondera-cedar-policy = { workspace = true }
+sondera-claude = { workspace = true }
+sondera-types = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_norway = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["fs", "macros", "rt"] }
+
+[lints]
+workspace = true

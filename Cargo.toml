@@ -8,6 +8,7 @@ members = [
     "crates/harness",
     "crates/mcp",
     "crates/policy/cedar",
+    "crates/policy/scenarios",
     "crates/provider",
     "crates/settings",
     "crates/storage",
@@ -38,6 +39,7 @@ repository = "https://github.com/sondera-ai/sondera-coding-agent-hooks"
 sondera-harness = { path = "crates/harness", default-features = false }
 sondera-mcp = { path = "crates/mcp" }
 sondera-cedar-policy = { path = "crates/policy/cedar" }
+sondera-scenarios = { path = "crates/policy/scenarios" }
 # Turso-backed local store, shared by the harness (event writes) and the console
 # gRPC service (agent/trajectory reads). The console does not need the Cedar
 # entity store, so it takes this with `default-features = false`.

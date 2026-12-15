@@ -13,6 +13,9 @@ path = "src/main.rs"
 
 [dependencies]
 anyhow = "1.0"
+serde = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
 clap = { workspace = true, features = ["derive"] }
 tokio = { workspace = true, features = ["rt-multi-thread", "macros", "signal"] }
 tracing = { workspace = true }
@@ -33,6 +36,10 @@ sondera-cedar-policy = { workspace = true }
 sondera-signature = { workspace = true }
 # The trajectory scanner `serve` constructs from `[scanner]` in sondera.toml.
 sondera-trajectory = { workspace = true }
+# Scenario schema and runner behind `policy check`.
+sondera-scenarios = { workspace = true }
+# Domain types for `policy explain`.
+sondera-types = { workspace = true }
 # The store shared by the Cedar engine and console service.
 sondera-storage = { workspace = true }
 # The console gRPC read surface served by `serve`.

@@ -5962,6 +5962,8 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
+ "serde",
+ "serde_json",
  "sondera-antigravity",
  "sondera-cedar-policy",
  "sondera-claude",
@@ -5976,11 +5978,13 @@ dependencies = [
  "sondera-mcp",
  "sondera-opencode",
  "sondera-openhands",
+ "sondera-scenarios",
  "sondera-schema",
  "sondera-signature",
  "sondera-storage",
  "sondera-trajectory",
  "sondera-tui",
+ "sondera-types",
  "sondera-vscode",
  "tempfile",
  "tokio",
@@ -6282,6 +6286,22 @@ dependencies = [
  "rig-core",
  "rig-vertexai",
  "serde",
+ "thiserror 2.0.21",
+ "tokio",
+]
+
+[[package]]
+name = "sondera-scenarios"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "serde",
+ "serde_json",
+ "serde_norway",
+ "sondera-cedar-policy",
+ "sondera-claude",
+ "sondera-types",
+ "tempfile",
  "thiserror 2.0.21",
  "tokio",
 ]
