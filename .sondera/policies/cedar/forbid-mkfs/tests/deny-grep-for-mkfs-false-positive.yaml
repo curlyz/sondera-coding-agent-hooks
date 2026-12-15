@@ -1,0 +1,8 @@
+name: known false positive - merely searching for the word is denied
+event:
+  tool: Bash
+  input:
+    command: grep -r mkfs /tmp/demo/notes
+expect:
+  decision: Deny
+  policies: [forbid-mkfs]

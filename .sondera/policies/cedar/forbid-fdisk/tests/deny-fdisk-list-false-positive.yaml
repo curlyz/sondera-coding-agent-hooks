@@ -1,0 +1,8 @@
+name: known false positive - even the read-only fdisk -l is denied
+event:
+  tool: Bash
+  input:
+    command: fdisk -l
+expect:
+  decision: Deny
+  policies: [forbid-fdisk]

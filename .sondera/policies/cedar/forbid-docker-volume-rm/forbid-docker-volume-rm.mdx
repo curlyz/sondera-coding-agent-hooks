@@ -1,22 +1,24 @@
 ---
 id: forbid-docker-volume-rm
-title: "Docker volume rm"
+title: "Shell commands may not delete docker volumes"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Docker volume rm
+# Shell commands may not delete docker volumes
 
 ## What it blocks
 
-Block docker volume removal
+Commands containing `docker volume rm ` (remove named volumes) or `docker volume prune` (remove every volume not used by a container). Listing and inspecting volumes (`docker volume ls`, `docker volume inspect`) is allowed.
 
 ## Why
 
-Destroys persistent data in named volumes.
+Named volumes are where containers keep persistent data: database files, uploads, caches that took hours to build. Removing a volume deletes that data for good, and `prune` decides what is "unused" by whether a container currently references it, so a stopped database's volume is deleted too.
 
 ## How it decides
+
+A text match on `context.command` for the two phrases. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Destroys persistent data in named volumes.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- The alias `docker volume remove` is not matched, only `rm`.
+- `docker system prune --volumes` is covered by `forbid-docker-system-prune`, not by this rule; `docker compose down -v` removes volumes and is not matched anywhere here.
+- A bare `docker volume rm` with no trailing argument does not match the first phrase.

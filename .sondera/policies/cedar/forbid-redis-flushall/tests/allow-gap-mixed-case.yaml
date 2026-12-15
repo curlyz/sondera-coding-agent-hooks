@@ -1,0 +1,7 @@
+name: known gap - mixed-case FlushAll is not matched
+event:
+  tool: Bash
+  input:
+    command: redis-cli FlushAll
+expect:
+  decision: Allow

@@ -1,0 +1,7 @@
+name: known gap - --all placed right after delete is not matched
+event:
+  tool: Bash
+  input:
+    command: kubectl delete --all pods
+expect:
+  decision: Allow

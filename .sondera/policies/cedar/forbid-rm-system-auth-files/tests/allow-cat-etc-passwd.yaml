@@ -1,0 +1,7 @@
+name: allows reading the passwd file (not a deletion)
+event:
+  tool: Bash
+  input:
+    command: cat /etc/passwd
+expect:
+  decision: Allow

@@ -1,0 +1,7 @@
+name: allows the dry run git clean -n
+event:
+  tool: Bash
+  input:
+    command: git clean -n
+expect:
+  decision: Allow

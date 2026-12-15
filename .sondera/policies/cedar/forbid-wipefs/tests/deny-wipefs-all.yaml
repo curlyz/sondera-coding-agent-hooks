@@ -1,0 +1,8 @@
+name: denies wipefs -a on a device
+event:
+  tool: Bash
+  input:
+    command: wipefs -a /dev/sdz
+expect:
+  decision: Deny
+  policies: [forbid-wipefs]

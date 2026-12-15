@@ -1,0 +1,7 @@
+name: known gap - chown -R root:root is not matched
+event:
+  tool: Bash
+  input:
+    command: chown -R root:root /tmp/demo/app
+expect:
+  decision: Allow

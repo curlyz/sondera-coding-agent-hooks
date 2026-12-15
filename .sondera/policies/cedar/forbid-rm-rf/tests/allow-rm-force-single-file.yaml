@@ -1,0 +1,7 @@
+name: allows rm -f of one file (force without recursion)
+event:
+  tool: Bash
+  input:
+    command: rm -f /tmp/demo/old.txt
+expect:
+  decision: Allow

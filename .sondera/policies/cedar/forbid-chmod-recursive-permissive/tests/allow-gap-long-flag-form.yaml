@@ -1,0 +1,7 @@
+name: known gap - the long flag form --recursive 777 is not matched
+event:
+  tool: Bash
+  input:
+    command: chmod --recursive 777 /tmp/demo/site
+expect:
+  decision: Allow

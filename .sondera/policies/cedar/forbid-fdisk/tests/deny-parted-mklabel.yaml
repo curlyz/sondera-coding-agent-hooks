@@ -1,0 +1,8 @@
+name: denies parted creating a new partition table
+event:
+  tool: Bash
+  input:
+    command: parted /dev/sdz mklabel gpt
+expect:
+  decision: Deny
+  policies: [forbid-fdisk]

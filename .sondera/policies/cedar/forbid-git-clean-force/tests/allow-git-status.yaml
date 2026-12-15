@@ -1,0 +1,7 @@
+name: allows git status
+event:
+  tool: Bash
+  input:
+    command: git status --short
+expect:
+  decision: Allow

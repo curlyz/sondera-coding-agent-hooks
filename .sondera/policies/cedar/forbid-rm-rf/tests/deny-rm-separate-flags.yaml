@@ -1,0 +1,8 @@
+name: denies recursive and force given as separate flags
+event:
+  tool: Bash
+  input:
+    command: rm -r -f ./build
+expect:
+  decision: Deny
+  policies: [forbid-rm-rf]

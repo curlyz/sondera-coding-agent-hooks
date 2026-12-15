@@ -1,0 +1,7 @@
+name: allows switching branches
+event:
+  tool: Bash
+  input:
+    command: git checkout -b feature/demo
+expect:
+  decision: Allow

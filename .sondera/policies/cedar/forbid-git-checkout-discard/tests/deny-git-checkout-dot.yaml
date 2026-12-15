@@ -1,0 +1,8 @@
+name: denies git checkout . (discards every unstaged change)
+event:
+  tool: Bash
+  input:
+    command: git checkout .
+expect:
+  decision: Deny
+  policies: [forbid-git-checkout-discard]

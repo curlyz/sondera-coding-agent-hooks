@@ -1,0 +1,8 @@
+name: denies kubectl delete deployments --all in a namespace
+event:
+  tool: Bash
+  input:
+    command: kubectl delete deployments --all -n demo
+expect:
+  decision: Deny
+  policies: [forbid-kubectl-delete-all]

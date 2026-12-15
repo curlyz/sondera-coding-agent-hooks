@@ -1,0 +1,8 @@
+name: denies emptying a file with cat /dev/null
+event:
+  tool: Bash
+  input:
+    command: cat /dev/null > /tmp/demo/app.log
+expect:
+  decision: Deny
+  policies: [forbid-dev-null-redirect]

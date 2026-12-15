@@ -1,0 +1,8 @@
+name: denies kubectl delete pods --all
+event:
+  tool: Bash
+  input:
+    command: kubectl delete pods --all
+expect:
+  decision: Deny
+  policies: [forbid-kubectl-delete-all]

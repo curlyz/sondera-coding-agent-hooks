@@ -1,0 +1,8 @@
+name: known false positive - checking out a single dotfile is also denied
+event:
+  tool: Bash
+  input:
+    command: git checkout .gitignore
+expect:
+  decision: Deny
+  policies: [forbid-git-checkout-discard]

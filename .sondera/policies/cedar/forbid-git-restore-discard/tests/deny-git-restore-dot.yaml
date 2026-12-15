@@ -1,0 +1,8 @@
+name: denies git restore . (discards every unstaged change)
+event:
+  tool: Bash
+  input:
+    command: git restore .
+expect:
+  decision: Deny
+  policies: [forbid-git-restore-discard]

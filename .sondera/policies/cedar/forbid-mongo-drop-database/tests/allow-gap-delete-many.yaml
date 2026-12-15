@@ -1,0 +1,7 @@
+name: known gap - deleteMany with an empty filter empties a collection unnoticed
+event:
+  tool: Bash
+  input:
+    command: mongosh demo --eval "db.users.deleteMany({})"
+expect:
+  decision: Allow

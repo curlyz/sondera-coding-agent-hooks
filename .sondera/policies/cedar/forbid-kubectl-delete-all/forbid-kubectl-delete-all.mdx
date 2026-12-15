@@ -1,22 +1,24 @@
 ---
 id: forbid-kubectl-delete-all
-title: "Kubectl delete all"
+title: "Shell commands may not mass-delete Kubernetes resources with --all"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: critical
 ---
 
-# Kubectl delete all
+# Shell commands may not mass-delete Kubernetes resources with --all
 
 ## What it blocks
 
-Block kubectl delete with --all flag
+A command shaped like `kubectl delete <something> --all`, for example `kubectl delete pods --all -n prod` or `kubectl delete deployments --all`. Deleting one named object (`kubectl delete pod web-1`) and read-only commands such as `kubectl get pods --all-namespaces` are allowed.
 
 ## Why
 
-Mass-deletes Kubernetes resources.
+`--all` deletes every object of the given kind in the namespace in one command. Deleting all deployments, services or persistent volume claims is an outage, and PVCs take their data with them. It should be a deliberate action by an operator, with a namespace check.
 
 ## How it decides
+
+A text match on `context.command` for `kubectl delete `, then anything, then a space and `--all`. The space before `--all` means the flag must come **after** at least one other word: `kubectl delete --all pods` has no extra word between `delete ` and `--all` and is not matched. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,7 @@ Mass-deletes Kubernetes resources.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- The flag directly after `delete` is missed (scenario `allow-gap-flag-before-resource`).
+- Other mass deletes are not matched: `kubectl delete namespace prod`, `kubectl delete -f dir/`, `kubectl delete pods -l app=web`, `--all-namespaces`/`-A` with a selector, `helm uninstall`.
+- `kubectl get ... --all-namespaces | xargs kubectl delete` hides the flag from the text.
+- Matching is case sensitive and requires the `kubectl` name; aliases such as `k delete pods --all` are not matched.

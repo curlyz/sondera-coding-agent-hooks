@@ -1,0 +1,8 @@
+name: denies git clean -xdf (also removes ignored files)
+event:
+  tool: Bash
+  input:
+    command: git clean -xdf
+expect:
+  decision: Deny
+  policies: [forbid-git-clean-force]

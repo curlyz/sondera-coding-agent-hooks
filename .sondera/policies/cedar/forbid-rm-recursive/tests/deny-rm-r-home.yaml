@@ -1,0 +1,8 @@
+name: denies rm -r under the home directory
+event:
+  tool: Bash
+  input:
+    command: rm -r ~/projects
+expect:
+  decision: Deny
+  policies: [forbid-rm-recursive]

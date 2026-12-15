@@ -1,0 +1,8 @@
+name: denies sudo mkfs with an explicit type
+event:
+  tool: Bash
+  input:
+    command: sudo mkfs -t xfs /dev/sdz
+expect:
+  decision: Deny
+  policies: [forbid-mkfs]

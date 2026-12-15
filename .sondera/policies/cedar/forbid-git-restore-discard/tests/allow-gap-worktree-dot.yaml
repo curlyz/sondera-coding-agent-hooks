@@ -1,0 +1,7 @@
+name: known gap - git restore --worktree . is not matched
+event:
+  tool: Bash
+  input:
+    command: git restore --worktree .
+expect:
+  decision: Allow

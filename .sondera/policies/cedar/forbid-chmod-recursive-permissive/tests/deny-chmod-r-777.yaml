@@ -1,0 +1,8 @@
+name: denies chmod -R 777 on a directory
+event:
+  tool: Bash
+  input:
+    command: chmod -R 777 /tmp/demo/site
+expect:
+  decision: Deny
+  policies: [forbid-chmod-recursive-permissive]

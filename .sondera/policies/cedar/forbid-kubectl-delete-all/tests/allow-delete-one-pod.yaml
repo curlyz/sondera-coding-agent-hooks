@@ -1,0 +1,7 @@
+name: allows deleting one named pod
+event:
+  tool: Bash
+  input:
+    command: kubectl delete pod web-1 -n demo
+expect:
+  decision: Allow

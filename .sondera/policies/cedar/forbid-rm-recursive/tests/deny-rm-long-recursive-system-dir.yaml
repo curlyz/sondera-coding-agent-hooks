@@ -1,0 +1,8 @@
+name: denies the long flag --recursive on a system directory (parsed branch)
+event:
+  tool: Bash
+  input:
+    command: rm --recursive /usr
+expect:
+  decision: Deny
+  policies: [forbid-rm-recursive]

@@ -1,0 +1,7 @@
+name: allows reading a file whose name only starts with shred
+event:
+  tool: Bash
+  input:
+    command: cat /tmp/demo/shredder.txt
+expect:
+  decision: Allow

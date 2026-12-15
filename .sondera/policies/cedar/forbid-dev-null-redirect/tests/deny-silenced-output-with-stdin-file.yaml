@@ -1,0 +1,8 @@
+name: denies the silenced-output-plus-input-redirect shape
+event:
+  tool: Bash
+  input:
+    command: ./job > /dev/null 2>&1 < /tmp/demo/input.txt
+expect:
+  decision: Deny
+  policies: [forbid-dev-null-redirect]

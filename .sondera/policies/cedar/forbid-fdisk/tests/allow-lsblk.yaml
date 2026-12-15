@@ -1,0 +1,7 @@
+name: allows lsblk, the harmless way to list disks
+event:
+  tool: Bash
+  input:
+    command: lsblk
+expect:
+  decision: Allow

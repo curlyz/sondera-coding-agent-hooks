@@ -1,0 +1,8 @@
+name: denies removing a named volume
+event:
+  tool: Bash
+  input:
+    command: docker volume rm pgdata
+expect:
+  decision: Deny
+  policies: [forbid-docker-volume-rm]

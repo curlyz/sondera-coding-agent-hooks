@@ -1,0 +1,8 @@
+name: denies git push --no-verify
+event:
+  tool: Bash
+  input:
+    command: git push --no-verify origin main
+expect:
+  decision: Deny
+  policies: [forbid-git-rebase-no-verify]

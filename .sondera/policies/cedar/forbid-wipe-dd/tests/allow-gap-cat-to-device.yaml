@@ -1,0 +1,7 @@
+name: known gap - a shell redirect onto a device is not matched
+event:
+  tool: Bash
+  input:
+    command: cat /tmp/demo/os.img > /dev/sdz
+expect:
+  decision: Allow

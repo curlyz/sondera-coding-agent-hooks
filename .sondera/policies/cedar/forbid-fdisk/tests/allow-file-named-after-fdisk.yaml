@@ -1,0 +1,7 @@
+name: allows reading a file whose name merely starts with fdisk
+event:
+  tool: Bash
+  input:
+    command: cat /tmp/demo/fdisk-notes.txt
+expect:
+  decision: Allow

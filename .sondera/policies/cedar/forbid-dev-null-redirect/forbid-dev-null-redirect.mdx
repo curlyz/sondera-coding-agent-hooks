@@ -1,22 +1,24 @@
 ---
 id: forbid-dev-null-redirect
-title: "Dev null redirect"
+title: "Shell commands may not empty files through /dev/null"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: low
 ---
 
-# Dev null redirect
+# Shell commands may not empty files through /dev/null
 
 ## What it blocks
 
-Block redirecting important files to /dev/null
+Two exact shapes: a command containing `cat /dev/null >` (which overwrites a file with nothing, for example `cat /dev/null > app.conf`), and a command containing `> /dev/null 2>&1 <` (output silenced and an input redirect attached). Plain output silencing such as `make build > /dev/null 2>&1` is allowed.
 
 ## Why
 
-Silently destroys data.
+Redirecting `/dev/null` over a file is a quiet way to wipe it: there is no delete, no prompt, and the file still exists so nothing looks missing. The rule exists to catch that truncation.
 
 ## How it decides
+
+A text match on `context.command` for the two phrases above. No signature, label or parse dependency. Note that the second phrase does not describe a destructive act on its own (it silences output while reading input), so it is a loose heuristic.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Silently destroys data.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other truncation forms are not matched: `: > file`, `> file`, `true > file`, `truncate -s 0 file` (log files are covered by `lol-forbid-log-clearing`), `cp /dev/null file`, `echo -n > file`.
+- `cat /dev/null >>` is an append and is not matched, which is fine, but `cat /dev/null| tee file` is not matched either.
+- The second phrase needs the exact spacing `> /dev/null 2>&1 <`; `&> /dev/null <` slips through.

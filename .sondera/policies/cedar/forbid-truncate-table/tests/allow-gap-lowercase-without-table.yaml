@@ -1,0 +1,7 @@
+name: known gap - lower-case truncate without the table keyword is not matched
+event:
+  tool: Bash
+  input:
+    command: psql demo -c "truncate users"
+expect:
+  decision: Allow

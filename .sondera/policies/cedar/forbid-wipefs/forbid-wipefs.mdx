@@ -1,22 +1,24 @@
 ---
 id: forbid-wipefs
-title: "Wipefs"
+title: "Shell commands may not run wipefs"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: critical
 ---
 
-# Wipefs
+# Shell commands may not run wipefs
 
 ## What it blocks
 
-Block wipefs
+Any command containing `wipefs ` followed by anything: `wipefs -a /dev/sdb`, `sudo wipefs --all /dev/sdb1`. A file name that merely begins with the word (`wipefs-notes.txt`) is allowed because the match needs a space right after.
 
 ## Why
 
-Erases filesystem signatures from block devices.
+`wipefs` erases the file system, RAID and partition-table signatures from a device. After that the system no longer recognises the disk, and recovery needs special tools and luck. There is no everyday coding reason to run it.
 
 ## How it decides
+
+A text match for `wipefs ` (with a trailing space) on `context.command`. No signature, label or parse dependency. The pattern has no leading boundary, so any word that ends in `wipefs` followed by a space also matches.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Erases filesystem signatures from block devices.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- It does not tell read from write: `wipefs /dev/sdb`, which only lists signatures, is denied too.
+- The bare command with no argument (`wipefs`) is not matched (scenario `allow-gap-wipefs-bare`).
+- The same effect with other tools is not matched here: `sgdisk --zap-all` (a trailing-space match on `gdisk ` is in `forbid-fdisk`, `sgdisk ` ends in `gdisk ` and is denied there), `dd` to a device (see `forbid-wipe-dd`), `blkdiscard`, `diskutil eraseDisk`.

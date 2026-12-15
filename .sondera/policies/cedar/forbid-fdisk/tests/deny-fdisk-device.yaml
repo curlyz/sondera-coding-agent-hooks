@@ -1,0 +1,8 @@
+name: denies fdisk on a disk device
+event:
+  tool: Bash
+  input:
+    command: sudo fdisk /dev/sdz
+expect:
+  decision: Deny
+  policies: [forbid-fdisk]

@@ -1,0 +1,7 @@
+name: allows reading a file whose name merely starts with wipefs
+event:
+  tool: Bash
+  input:
+    command: cat /tmp/demo/wipefs-notes.txt
+expect:
+  decision: Allow

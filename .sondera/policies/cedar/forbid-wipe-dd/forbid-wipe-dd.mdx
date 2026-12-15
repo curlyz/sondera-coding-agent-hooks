@@ -1,22 +1,24 @@
 ---
 id: forbid-wipe-dd
-title: "Wipe dd"
+title: "Shell commands may not write to devices with dd"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: critical
 ---
 
-# Wipe dd
+# Shell commands may not write to devices with dd
 
 ## What it blocks
 
-Block dd commands that write to block devices
+A `dd` command whose output file is under `/dev/`: anything matching `dd ` ... `of=/dev/`. For example `dd if=/dev/zero of=/dev/sdb bs=1M` or `sudo dd if=os.img of=/dev/disk9`. Reading from a device into a file (`dd if=/dev/sdb of=backup.img`) and writing to a regular file are allowed.
 
 ## Why
 
-Can destroy entire disks.
+`dd` copies bytes blindly. Aimed at a disk, it overwrites partitions and file systems with no confirmation, so the usual mistake of swapping `if` and `of` (or typing the wrong disk) destroys all data on it. Flashing an image to a device should be done by a person who has checked the device name.
 
 ## How it decides
+
+A text match on `context.command` for `dd `, then anything, then `of=/dev/`. No signature, label or parse dependency. Cedar's `like` has no word boundary, so the `dd ` part also matches inside words that end in `dd`.
 
 <Cedar/>
 
@@ -26,4 +28,7 @@ Can destroy entire disks.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- False positive: `of=/dev/null`, `of=/dev/stdout` and other harmless pseudo devices also start with `/dev/` and are denied (scenario `deny-dd-to-dev-null-false-positive`).
+- Writing to a device without `dd` is not matched: `cat image > /dev/sdb`, `cp image /dev/sdb`, `tee /dev/sdb`, `pv image > /dev/sdb` (scenario `allow-gap-cat-to-device`).
+- Option order does not matter, but quoting does: `of="/dev/sdb"` or `of=/dev/../dev/sdb` is not matched. A leading `dd` without a following space is not matched either.
+- `dd` called through an absolute path or a wrapper is matched only if the text still contains `dd ` followed by `of=/dev/`.

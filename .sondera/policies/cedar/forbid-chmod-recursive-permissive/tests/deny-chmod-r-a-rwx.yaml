@@ -1,0 +1,8 @@
+name: denies chmod -R a+rwx behind sudo
+event:
+  tool: Bash
+  input:
+    command: sudo chmod -R a+rwx /tmp/demo/shared
+expect:
+  decision: Deny
+  policies: [forbid-chmod-recursive-permissive]

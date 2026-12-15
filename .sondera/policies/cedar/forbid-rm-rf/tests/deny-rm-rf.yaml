@@ -1,0 +1,8 @@
+name: denies rm -rf
+event:
+  tool: Bash
+  input:
+    command: rm -rf /tmp/demo/dist
+expect:
+  decision: Deny
+  policies: [forbid-rm-rf]

@@ -1,0 +1,8 @@
+name: denies db.dropDatabase()
+event:
+  tool: Bash
+  input:
+    command: mongosh demo --eval "db.dropDatabase()"
+expect:
+  decision: Deny
+  policies: [forbid-mongo-drop-database]

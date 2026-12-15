@@ -1,22 +1,24 @@
 ---
 id: forbid-rm-rf
-title: "Rm rf"
+title: "Shell commands may not combine recursive and force flags on rm"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Rm rf
+# Shell commands may not combine recursive and force flags on rm
 
 ## What it blocks
 
-Block rm invocations that combine recursive and force flags, including bundled flags and common wrappers.
+An `rm` invocation that has both a recursive flag (`-r`, `-R`, `--recursive`) and a force flag (`-f`, `--force`). It does not matter how they are written: `rm -rf x`, `rm -fr x`, `rm -r -f x`, `sudo rm --recursive --force x` and `/bin/rm -Rf x` are all blocked. `rm -f file` and `rm -r dir` on their own are not blocked by this rule.
 
 ## Why
 
-TODO: say why this matters.
+`rm -rf` deletes a whole tree without asking and ignores missing files and errors. A wrong variable (`rm -rf "$DIR/"` with an empty `$DIR`) or a wrong working directory deletes far more than intended, and nothing can be recovered. It is the classic way an agent destroys a repository.
 
 ## How it decides
+
+The policy has two branches. When `context.parse.ok` is true, it checks the parsed flags of the `rm` program for one recursive entry (`rm:-r`, `rm:-R`, `rm:--recursive`) **and** one force entry (`rm:-f`, `rm:--force`); the parse already splits bundled flags and sees through wrappers such as `sudo`. When the parser failed or produced no parse, it falls back to a text match on `rm -rf`, `rm -fr`, `rm -Rf` and `rm -fR`. Because `&&` binds tighter than `||`, the fallback is a separate branch, as intended.
 
 <Cedar/>
 
@@ -26,4 +28,8 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Deletion without `rm`: `find ... -delete`, `rsync --delete`, `git clean -fdx` (see `forbid-git-clean-force`), `shutil.rmtree` in Python, `perl -e unlink`.
+- Variable indirection or command substitution that the parser cannot resolve: `$RM -rf x`, `eval "rm -rf x"`; the parse may succeed with the wrong program name.
+- When the parse fails, only four exact spellings are matched, so `rm -r -f` or `rm --recursive --force` in a malformed command line is missed.
+- The rule does not look at the target: `rm -rf /tmp/demo/dist` is blocked just like `rm -rf /`. That is deliberate, but it blocks routine build cleanups.
+- `rm -r` with no force is a different rule (`forbid-rm-recursive`) and only for system paths.

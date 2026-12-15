@@ -1,0 +1,7 @@
+name: known gap - the flag placed after other arguments is not matched
+event:
+  tool: Bash
+  input:
+    command: git commit -m "wip" --no-verify
+expect:
+  decision: Allow

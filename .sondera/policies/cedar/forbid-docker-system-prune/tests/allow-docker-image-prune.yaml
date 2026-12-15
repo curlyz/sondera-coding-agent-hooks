@@ -1,0 +1,7 @@
+name: allows the narrower docker image prune (known gap, not matched)
+event:
+  tool: Bash
+  input:
+    command: docker image prune -f
+expect:
+  decision: Allow

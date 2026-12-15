@@ -1,0 +1,7 @@
+name: known gap - find -delete removes a tree without rm
+event:
+  tool: Bash
+  input:
+    command: find /tmp/demo/dist -delete
+expect:
+  decision: Allow

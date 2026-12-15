@@ -1,0 +1,8 @@
+name: denies git commit --no-verify
+event:
+  tool: Bash
+  input:
+    command: git commit --no-verify -m "wip"
+expect:
+  decision: Deny
+  policies: [forbid-git-rebase-no-verify]

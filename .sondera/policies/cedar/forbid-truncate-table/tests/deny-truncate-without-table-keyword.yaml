@@ -1,0 +1,8 @@
+name: denies upper-case TRUNCATE without the TABLE keyword
+event:
+  tool: Bash
+  input:
+    command: psql demo -c "TRUNCATE users CASCADE"
+expect:
+  decision: Deny
+  policies: [forbid-truncate-table]

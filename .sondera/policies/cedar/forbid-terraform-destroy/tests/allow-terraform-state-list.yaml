@@ -1,0 +1,7 @@
+name: allows listing state
+event:
+  tool: Bash
+  input:
+    command: terraform state list
+expect:
+  decision: Allow

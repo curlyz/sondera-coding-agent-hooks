@@ -1,0 +1,7 @@
+name: allows a plain rm of one file
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/old.txt
+expect:
+  decision: Allow

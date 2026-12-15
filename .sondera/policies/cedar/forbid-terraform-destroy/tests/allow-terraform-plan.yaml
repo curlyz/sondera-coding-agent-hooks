@@ -1,0 +1,7 @@
+name: allows terraform plan
+event:
+  tool: Bash
+  input:
+    command: terraform plan
+expect:
+  decision: Allow

@@ -1,0 +1,7 @@
+name: allows a recursive chown to an ordinary user
+event:
+  tool: Bash
+  input:
+    command: chown -R alice /tmp/demo/app
+expect:
+  decision: Allow

@@ -1,22 +1,24 @@
 ---
 id: forbid-terraform-apply-auto-approve
-title: "Terraform apply auto approve"
+title: "Shell commands may not auto-approve terraform or tofu applies"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Terraform apply auto approve
+# Shell commands may not auto-approve terraform or tofu applies
 
 ## What it blocks
 
-Block terraform apply with auto-approve
+`terraform apply -auto-approve`, `terraform apply --auto-approve`, `tofu apply -auto-approve` and `tofu apply --auto-approve`, where the flag follows `apply` directly. A plain `terraform apply` (which asks for a yes) and `terraform plan` are allowed.
 
 ## Why
 
-Bypasses human review of infrastructure changes.
+The `apply` prompt is the point where a human reads the plan: what will be created, changed or destroyed. `-auto-approve` removes it, so a plan that destroys a database is executed without anyone looking. The agent can run `plan`, show the result, and leave the apply to a person.
 
 ## How it decides
+
+A text match on `context.command` for four exact phrases (two tools, two flag spellings). No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,7 @@ Bypasses human review of infrastructure changes.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- The flag must come right after `apply`. `terraform apply -input=false -auto-approve`, `terraform apply -var x=1 -auto-approve` and `terraform apply plan.out -auto-approve` are not matched (scenario `allow-gap-flag-not-adjacent`); CI-style commands usually look like that.
+- `terraform -chdir=infra apply -auto-approve` is not matched because `terraform` and `apply` are not adjacent.
+- `TF_CLI_ARGS_apply=-auto-approve terraform apply`, `terragrunt apply --terragrunt-non-interactive`, `pulumi up --yes` and `cdk deploy --require-approval never` have the same effect and are not covered.
+- `yes | terraform apply` answers the prompt automatically and is not matched.

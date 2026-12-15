@@ -1,22 +1,24 @@
 ---
 id: forbid-git-restore-discard
-title: "Git restore discard"
+title: "Shell commands may not discard the whole working tree with git restore"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Git restore discard
+# Shell commands may not discard the whole working tree with git restore
 
 ## What it blocks
 
-Block git restore .
+Commands containing `git restore .` (followed by anything) or `git restore --staged --worktree ` (followed by anything). The first resets every modified file; the second resets both the index and the working tree for the named paths. `git restore src/app.ts` and `git restore --staged src/app.ts` are allowed.
 
 ## Why
 
-Discards all unstaged changes (modern equivalent of checkout .).
+This is the modern spelling of `git checkout .`. Unstaged changes exist only in the working tree, so discarding them cannot be undone with git. `--staged --worktree` is the combination that throws away both the staged and the unstaged version of a file.
 
 ## How it decides
+
+A text match on `context.command`. As in the checkout rule, `git restore .*` matches any argument that starts with a dot, so `git restore .env` is denied too. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Discards all unstaged changes (modern equivalent of checkout .).
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- `git restore --worktree .`, `git restore -W .`, `git restore -SW src/` and `git restore --source=HEAD .` do not match the contiguous phrases (scenario `allow-gap-worktree-dot`).
+- False positive: restoring a single dotfile (`git restore .gitignore`) is denied.
+- Restoring a whole directory (`git restore src/`) is not matched.

@@ -1,0 +1,7 @@
+name: known gap - the flag after other arguments is not matched
+event:
+  tool: Bash
+  input:
+    command: terraform apply -input=false -auto-approve
+expect:
+  decision: Allow

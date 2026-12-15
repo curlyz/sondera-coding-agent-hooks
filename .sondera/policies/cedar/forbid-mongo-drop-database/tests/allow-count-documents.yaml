@@ -1,0 +1,7 @@
+name: allows counting documents
+event:
+  tool: Bash
+  input:
+    command: mongosh demo --eval "db.users.countDocuments()"
+expect:
+  decision: Allow

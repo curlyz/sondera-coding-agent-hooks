@@ -1,0 +1,7 @@
+name: allows a recursive chmod to a sane mode (755)
+event:
+  tool: Bash
+  input:
+    command: chmod -R 755 /tmp/demo/site
+expect:
+  decision: Allow

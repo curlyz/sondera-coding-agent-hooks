@@ -1,0 +1,8 @@
+name: denies rm of the system group file
+event:
+  tool: Bash
+  input:
+    command: rm /etc/group
+expect:
+  decision: Deny
+  policies: [forbid-rm-system-auth-files]

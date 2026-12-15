@@ -1,22 +1,24 @@
 ---
 id: forbid-git-rebase-no-verify
-title: "Git rebase no verify"
+title: "Shell commands may not skip git hooks with --no-verify"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Git rebase no verify
+# Shell commands may not skip git hooks with --no-verify
 
 ## What it blocks
 
-Block git operations with --no-verify
+Commands containing `git commit --no-verify`, `git push --no-verify` or `git merge --no-verify`, with the flag directly after the sub-command. The folder name says "rebase", but the rule does not mention rebase at all; it covers commit, push and merge.
 
 ## Why
 
-Bypasses pre-commit hooks and safety checks.
+Pre-commit and pre-push hooks run the project's linters, tests and secret scanners. An agent that hits a failing hook is tempted to skip it and move on. The failure is the check working. The agent should fix the cause, not bypass it.
 
 ## How it decides
+
+A text match on `context.command` for three phrases, each of the form `git <verb> --no-verify` with exactly one space between words. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Bypasses pre-commit hooks and safety checks.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- The flag is only matched directly after the verb: `git commit -m "x" --no-verify` and `git push origin main --no-verify` are not blocked (scenario `allow-gap-flag-after-message`). Since most real commits put `-m` first, this is a large gap.
+- The short form `git commit -n`, `git -c core.hooksPath=/dev/null commit`, `HUSKY=0 git commit` and `SKIP=... git commit` bypass hooks and are not matched.
+- Despite the folder name, `git rebase --no-verify` is not matched.

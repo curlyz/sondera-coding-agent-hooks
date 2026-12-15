@@ -1,0 +1,7 @@
+name: allows a non-recursive chown of one file
+event:
+  tool: Bash
+  input:
+    command: chown root /tmp/demo/file.txt
+expect:
+  decision: Allow

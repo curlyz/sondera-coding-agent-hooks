@@ -1,22 +1,24 @@
 ---
 id: forbid-chown-recursive-root
-title: "Chown recursive root"
+title: "Shell commands may not recursively hand files to root"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Chown recursive root
+# Shell commands may not recursively hand files to root
 
 ## What it blocks
 
-Block recursive chown to root
+A shell command containing `chown -R root ` (with a trailing space and a target). `sudo chown -R root ./data` and `cd x && chown -R root .` are blocked. A non-recursive chown, or a recursive chown to any other user, is allowed.
 
 ## Why
 
-Can lock out the current user from their own files.
+Changing the owner of a whole tree to root locks the normal user out of their own project files: editors, git and package managers then fail with permission errors, and the usual "fix" is another sudo command. It is easy to do by accident and tedious to undo, because the previous owners are not recorded.
 
 ## How it decides
+
+A pure text match on `context.command` for the phrase `chown -R root `. No signature, label or parse dependency. The trailing space is part of the phrase, which creates a gap (below).
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Can lock out the current user from their own files.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- `chown -R root:root dir` is **not** matched: after `root` comes a colon, not a space. This is the most common real form, so the rule is weaker than its description suggests (scenario `allow-gap-owner-group-form`).
+- `chown --recursive root`, `chown root -R dir`, `chown -Rh root`, `chgrp -R root` and `chown -R 0` are not matched.
+- `find ... -exec chown root {} +` and other interpreters are not covered.

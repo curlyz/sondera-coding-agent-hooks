@@ -1,0 +1,7 @@
+name: known gap - the bare command with no argument is not matched
+event:
+  tool: Bash
+  input:
+    command: wipefs
+expect:
+  decision: Allow

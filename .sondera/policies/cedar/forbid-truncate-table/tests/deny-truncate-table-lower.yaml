@@ -1,0 +1,8 @@
+name: denies lower-case truncate table
+event:
+  tool: Bash
+  input:
+    command: psql demo -c "truncate table orders"
+expect:
+  decision: Deny
+  policies: [forbid-truncate-table]

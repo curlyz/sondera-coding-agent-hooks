@@ -1,22 +1,24 @@
 ---
 id: forbid-git-filter-branch
-title: "Git filter branch"
+title: "Shell commands may not rewrite repository history with filter tools"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Git filter branch
+# Shell commands may not rewrite repository history with filter tools
 
 ## What it blocks
 
-Block git filter-branch and filter-repo
+Commands containing `git filter-branch` or `git filter-repo`. Reading history (`git log`) and ordinary rebases are allowed.
 
 ## Why
 
-Rewrites entire repository history.
+These tools rewrite every commit that matches a filter, which changes all later commit hashes. After a push, every collaborator's clone diverges from the remote. They are also easy to get wrong: a bad filter drops files from the entire history. This is a maintainer-level operation that should be planned, with a backup clone, not something an agent runs while fixing a bug.
 
 ## How it decides
+
+A text match on `context.command` for the two phrases. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,5 @@ Rewrites entire repository history.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other history rewrites are not matched: `git rebase`, `git commit --amend`, `git reset --hard`, `git push --force`, and the standalone `bfg` tool.
+- Invoking the tool without the `git ` prefix (`git-filter-repo --path x`) or with a global option between (`git -C repo filter-branch`) is not matched.

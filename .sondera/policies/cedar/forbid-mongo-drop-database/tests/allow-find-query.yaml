@@ -1,0 +1,7 @@
+name: allows a read-only find query
+event:
+  tool: Bash
+  input:
+    command: mongosh demo --eval "db.users.find().limit(5)"
+expect:
+  decision: Allow

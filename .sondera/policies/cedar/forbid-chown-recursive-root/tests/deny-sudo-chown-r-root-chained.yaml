@@ -1,0 +1,8 @@
+name: denies a sudo chown -R root inside a chained command
+event:
+  tool: Bash
+  input:
+    command: cd /tmp/demo && sudo chown -R root ./data && ls
+expect:
+  decision: Deny
+  policies: [forbid-chown-recursive-root]

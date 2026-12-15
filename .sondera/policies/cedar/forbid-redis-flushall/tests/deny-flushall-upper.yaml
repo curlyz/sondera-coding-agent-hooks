@@ -1,0 +1,8 @@
+name: denies redis-cli FLUSHALL
+event:
+  tool: Bash
+  input:
+    command: redis-cli FLUSHALL
+expect:
+  decision: Deny
+  policies: [forbid-redis-flushall]

@@ -1,0 +1,7 @@
+name: allows listing files
+event:
+  tool: Bash
+  input:
+    command: ls /tmp/demo
+expect:
+  decision: Allow

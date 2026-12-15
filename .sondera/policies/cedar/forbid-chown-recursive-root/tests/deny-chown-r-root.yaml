@@ -1,0 +1,8 @@
+name: denies chown -R root on a directory
+event:
+  tool: Bash
+  input:
+    command: chown -R root /tmp/demo/app
+expect:
+  decision: Deny
+  policies: [forbid-chown-recursive-root]

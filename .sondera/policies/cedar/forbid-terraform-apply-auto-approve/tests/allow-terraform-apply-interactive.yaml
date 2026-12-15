@@ -1,0 +1,7 @@
+name: allows terraform apply that waits for a human yes
+event:
+  tool: Bash
+  input:
+    command: terraform apply
+expect:
+  decision: Allow
