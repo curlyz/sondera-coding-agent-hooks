@@ -365,7 +365,7 @@ impl CedarPolicyHarness {
                 // Raise the trajectory label from the file label.
                 self.mark_trajectory_label(&trajectory_uid, label).await?;
 
-                let context_value = serde_json::json!({
+                let mut context_value = serde_json::json!({
                     "workspace": workspace_ctx,
                     "path": fo.path,
                     "path_normalized": path_normalize::normalize_path_value(&fo.path),
@@ -378,6 +378,14 @@ impl CedarPolicyHarness {
                         "severity": severity,
                     }
                 });
+                // CONTEXT: `content` and `old_content` are optional schema attributes, so
+                // they are omitted rather than set to null when the hook did not supply them.
+                if let Some(content) = &fo.content {
+                    context_value["content"] = serde_json::Value::String(content.clone());
+                }
+                if let Some(old_content) = &fo.old_content {
+                    context_value["old_content"] = serde_json::Value::String(old_content.clone());
+                }
                 let context = Context::from_json_value(context_value, None)?;
                 let action = euid("Action", format!("File{}", fo.operation).as_str())?;
                 (action, file_id, context)

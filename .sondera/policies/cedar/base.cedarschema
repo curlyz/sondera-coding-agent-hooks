@@ -372,6 +372,11 @@ type FileOperationContext = {
     path_normalized: String,
     // Operation type: "Read", "Write", "Edit", or "Delete".
     operation: String,
+    // The text being written (Write) or the replacement text (Edit), verbatim.
+    // Absent for Read and Delete, and when the agent did not supply it.
+    content?: String,
+    // For Edit, the text being replaced, verbatim. Absent otherwise.
+    old_content?: String,
 };
 
 action "FileRead" appliesTo {
