@@ -1,0 +1,8 @@
+name: allows a guide about uploads on an ordinary host
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/guides/file-uploads
+    prompt: how do I validate an uploaded file
+expect:
+  decision: Allow

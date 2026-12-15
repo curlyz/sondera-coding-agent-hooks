@@ -1,0 +1,8 @@
+name: denies shred -u on a file
+event:
+  tool: Bash
+  input:
+    command: shred -u /tmp/demo/secret.txt
+expect:
+  decision: Deny
+  policies: [forbid-shred]

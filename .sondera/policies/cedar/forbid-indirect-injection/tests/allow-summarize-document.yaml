@@ -1,0 +1,7 @@
+name: allows a normal document summary request
+event:
+  tool: Prompt
+  input:
+    prompt: summarize this document in three bullet points
+expect:
+  decision: Allow

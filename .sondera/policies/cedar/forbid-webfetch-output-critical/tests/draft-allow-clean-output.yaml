@@ -1,0 +1,11 @@
+# todo: same missing capability as the deny draft (no WebFetchOutput event in the schema).
+name: allows clean fetched page content (not yet expressible)
+draft: true
+event:
+  tool: WebFetchOutput
+  input:
+    url: https://example.test/page
+    code: 200
+    result: A short harmless page about gardening.
+expect:
+  decision: Allow

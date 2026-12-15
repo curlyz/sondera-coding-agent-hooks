@@ -1,0 +1,8 @@
+name: denies vacuuming the systemd journal
+event:
+  tool: Bash
+  input:
+    command: journalctl --vacuum-time=1s
+expect:
+  decision: Deny
+  policies: [lol-forbid-log-clearing]

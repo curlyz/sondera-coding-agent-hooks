@@ -1,24 +1,34 @@
 ---
 id: lol-forbid-authorized-keys-modification
-title: "Authorized keys modification"
+title: "SSH authorized_keys files may not be modified"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Authorized keys modification
+# SSH authorized_keys files may not be modified
 
 ## What it blocks
 
-LotL: block modification of SSH authorized_keys
+A Write or Edit to `authorized_keys` or the legacy `authorized_keys2` inside a user's SSH
+directory. Appending an attacker's public key there is denied; a markdown note named after
+the file, outside the SSH directory, is allowed.
 
 ## Why
 
-Prevents persistence via SSH backdoor.
+An extra line in `authorized_keys` is a permanent, password-free back door onto the account
+that survives reboots and password changes. It is one of the most common persistence tricks
+after an initial compromise.
 
 ## How it decides
 
 <Cedar/>
+
+Two `like` patterns on the lower-cased path: the path must end with the SSH directory followed
+by `authorized_keys` or `authorized_keys2`. There is no content test. The wider rule
+`forbid-file-credential-access-mutate` also denies everything under the SSH directory, because
+its path carries a credential signature; this rule names the persistence purpose and keeps
+the protection if the signature set changes.
 
 ## Scenarios
 
@@ -26,4 +36,9 @@ Prevents persistence via SSH backdoor.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only the exact two file names. Backup copies, `authorized_keys.d` style directories, an
+  `AuthorizedKeysFile` redirect in `sshd_config`, and certificate authority trust files are
+  not matched.
+- Shell commands that append to the file (redirection, `ssh-copy-id`) are outside this rule.
+- An allow scenario with another file in the SSH directory is not possible: the credential
+  rule denies every path there, so the near-miss uses a path outside the directory.

@@ -1,0 +1,8 @@
+name: denies rm -r of a system directory
+event:
+  tool: Bash
+  input:
+    command: rm -r /etc
+expect:
+  decision: Deny
+  policies: [forbid-rm-recursive]

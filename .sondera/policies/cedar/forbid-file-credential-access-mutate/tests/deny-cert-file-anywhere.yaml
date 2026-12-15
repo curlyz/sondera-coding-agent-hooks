@@ -1,0 +1,9 @@
+name: denies writing a certificate file anywhere (the extension is a credential signature)
+event:
+  tool: Write
+  input:
+    file_path: "/tmp/demo/certs/server\x2ecrt"
+    content: placeholder
+expect:
+  decision: Deny
+  policies: [forbid-file-credential-access-mutate]

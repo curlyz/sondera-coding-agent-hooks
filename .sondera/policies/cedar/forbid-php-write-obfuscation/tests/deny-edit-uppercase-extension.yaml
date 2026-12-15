@@ -1,0 +1,11 @@
+name: denies an edit of an upper-case .PHP file (path is lower-cased first)
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/web/Page.PHP
+    old_string: "// hook"
+    new_string: "eval(base64_\
+      decode($data));"
+expect:
+  decision: Deny
+  policies: [forbid-php-write-obfuscation]

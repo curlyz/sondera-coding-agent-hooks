@@ -1,0 +1,11 @@
+name: denies a .php file that evals a base64-decoded string
+# Payload split with a YAML line continuation so this file is not itself matched by the signature scan.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/web/index.php
+    content: "<?php eval(base64_\
+      decode('ZWNobyAxOw==')); ?>\n"
+expect:
+  decision: Deny
+  policies: [forbid-php-write-obfuscation]

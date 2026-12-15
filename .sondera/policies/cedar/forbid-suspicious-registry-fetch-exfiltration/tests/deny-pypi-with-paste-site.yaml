@@ -1,0 +1,8 @@
+name: denies a pypi fetch that also references a paste site
+event:
+  tool: WebFetch
+  input:
+    url: https://pypi.org/simple/requests/?via=pastebin.com
+expect:
+  decision: Deny
+  policies: [forbid-suspicious-registry-fetch-exfiltration]

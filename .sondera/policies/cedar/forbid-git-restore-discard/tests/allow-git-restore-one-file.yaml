@@ -1,0 +1,7 @@
+name: allows restoring a single named file
+event:
+  tool: Bash
+  input:
+    command: git restore src/app.ts
+expect:
+  decision: Allow

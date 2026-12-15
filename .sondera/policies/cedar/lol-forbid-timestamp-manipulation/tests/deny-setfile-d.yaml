@@ -1,0 +1,8 @@
+name: denies macOS SetFile -d date rewriting
+event:
+  tool: Bash
+  input:
+    command: SetFile -d "01/01/2020 00:00:00" /tmp/demo/payload
+expect:
+  decision: Deny
+  policies: [lol-forbid-timestamp-manipulation]

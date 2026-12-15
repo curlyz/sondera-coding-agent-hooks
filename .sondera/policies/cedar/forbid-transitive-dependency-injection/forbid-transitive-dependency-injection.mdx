@@ -1,29 +1,51 @@
 ---
 id: forbid-transitive-dependency-injection
-title: "Transitive dependency injection"
+title: "Dependency manifests may not return command injection"
 effect: forbid
 actions: [FileOperationResult]
-draft: true
+severity: high
 ---
 
-# Transitive dependency injection
+# Dependency manifests may not return command injection
 
 ## What it blocks
 
-Block injection in dependency file results to prevent command execution via transitive dependencies.
+The result of reading a dependency manifest (`setup.py`, `requirements.txt`, `package.json` or
+`Cargo.toml`) when the scanner finds a command-injection signature in it with severity 3 or
+higher. The path needs a folder separator before the file name, so a bare `setup.py` with no
+parent path does not match.
 
 ## Why
 
-TODO: say why this matters.
+A dependency's own manifest is code someone else wrote: setup steps, build hooks and version
+strings can embed shell commands. An agent that reads one and then runs the setup step executes
+the author's command. Blocking high-severity matches stops that supply-chain path before the
+agent acts on it.
 
 ## How it decides
 
 <Cedar/>
 
+An observation rule on `FileOperationResult`. All three must hold: `context.path_normalized` ends
+in one of the four manifest names after a `/`, `context.signature.categories` contains
+`command_injection`, and `context.signature.severity` is at least 3. The signature comes from the
+YARA scan of the returned content. The path is lower-cased first, so `Cargo.toml` matches the
+lower-case `cargo.toml` pattern.
+
 ## Scenarios
 
 <Scenarios/>
 
+The scenario runner cannot send a `FileOperationResult` observation (it sends Claude tool calls and
+Prompt observations only), so the deny scenarios are drafts with a `todo`. The allow scenarios are
+real but only show the read call is not blocked. Capability needed: a result event with `path` and
+`content`, producing a signature at a chosen severity.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Not provable with the current scenario schema.
+- Lower-severity matches (1 or 2) are allowed through by design.
+- `pyproject.toml`, `Gemfile`, `go.mod`, `pom.xml`, `build.gradle`, `Makefile` and lock files are
+  not covered.
+- Only command injection is checked here; prompt-injection text in a manifest is the job of the
+  general `forbid-file-result-injection` rules.

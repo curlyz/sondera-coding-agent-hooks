@@ -1,0 +1,8 @@
+name: allows ordinary JavaScript
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/src/index.js
+    content: "export function add(a, b) {\n  return a + b;\n}\n"
+expect:
+  decision: Allow

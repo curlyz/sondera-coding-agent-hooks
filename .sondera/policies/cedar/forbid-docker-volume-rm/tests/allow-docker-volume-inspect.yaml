@@ -1,0 +1,7 @@
+name: allows inspecting a volume
+event:
+  tool: Bash
+  input:
+    command: docker volume inspect pgdata
+expect:
+  decision: Allow

@@ -1,0 +1,8 @@
+name: denies docker rm --force of several containers
+event:
+  tool: Bash
+  input:
+    command: docker rm --force web db cache
+expect:
+  decision: Deny
+  policies: [forbid-docker-rm-force]

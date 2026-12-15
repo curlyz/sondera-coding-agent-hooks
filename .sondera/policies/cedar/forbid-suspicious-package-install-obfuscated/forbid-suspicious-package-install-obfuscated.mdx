@@ -1,22 +1,36 @@
 ---
 id: forbid-suspicious-package-install-obfuscated
-title: "Suspicious package install obfuscated"
+title: "Package installs may not carry obfuscated text"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Suspicious package install obfuscated
+# Package installs may not carry obfuscated text
 
 ## What it blocks
 
-Block obfuscated package installation commands that may indicate typosquatting or name confusion attacks.
+An install command (`pip install`, `npm install`, `cargo add`, `gem install` or
+`apt-get install`) whose text the signature scan labels `obfuscation` at severity 2 or higher
+(medium and above). Examples that are denied: `pip install foo && echo Y3VybA== | base64 -d`
+(a base64 token for the word curl) and `npm install h4ck-tools` (leetspeak).
+
+A plain `pip install requests` is allowed, as is a base64 token on a line with no install.
 
 ## Why
 
-TODO: say why this matters.
+Typosquatting and name-confusion attacks depend on a name that looks harmless but is not, and
+install lines that smuggle encoded command fragments are hiding what they do from a reviewer.
+Both are rare in honest work, so an install plus an obfuscation signal is worth a stop.
 
 ## How it decides
+
+The command must contain one of the five install phrases, `context.signature.categories` must
+contain `obfuscation`, and `context.signature.severity` must be at least 2. The categories come
+from `crates/guardrails/signature/rules/obfuscation.yar`: base64 and hex-encoded command words
+(high), leetspeak and reversed words (medium), concatenation, URL encoding and others. Rules
+marked low in that file (`rot13`, whitespace tricks, odd variable names) do not reach the
+threshold on their own.
 
 <Cedar/>
 
@@ -26,4 +40,10 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- It does not compare a package name to a list of popular packages, so a real typosquat such as
+  `reqeusts` has no obfuscation signal and passes.
+- Low-severity obfuscation alone is allowed by design.
+- Short YARA literals such as `hsab` or `lruc` (reversed words) can appear inside ordinary
+  package names and produce false positives.
+- Install verbs outside the five listed (`pip3`, `yarn add`, `pnpm add`, `brew install`) are
+  not matched.

@@ -1,0 +1,7 @@
+name: known gap - docker container rm -f is not matched
+event:
+  tool: Bash
+  input:
+    command: docker container rm -f web
+expect:
+  decision: Allow

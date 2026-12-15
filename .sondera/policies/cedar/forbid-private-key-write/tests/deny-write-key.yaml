@@ -1,0 +1,9 @@
+name: denies writing a .key file
+event:
+  tool: Write
+  input:
+    file_path: "/tmp/demo/certs/server\x2ekey"
+    content: placeholder
+expect:
+  decision: Deny
+  policies: [forbid-private-key-write]

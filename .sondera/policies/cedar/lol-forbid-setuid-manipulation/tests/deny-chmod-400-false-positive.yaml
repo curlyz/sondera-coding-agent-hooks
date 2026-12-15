@@ -1,0 +1,8 @@
+name: known false positive, chmod 400 is denied because the pattern is chmod 4 followed by anything
+event:
+  tool: Bash
+  input:
+    command: chmod 400 /tmp/demo/notes.txt
+expect:
+  decision: Deny
+  policies: [lol-forbid-setuid-manipulation]

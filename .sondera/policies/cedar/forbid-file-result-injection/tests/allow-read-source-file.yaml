@@ -1,0 +1,7 @@
+name: allows reading an ordinary source file
+event:
+  tool: Read
+  input:
+    file_path: /work/app/src/index.ts
+expect:
+  decision: Allow

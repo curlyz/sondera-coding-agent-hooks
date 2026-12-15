@@ -1,0 +1,8 @@
+name: allows one base64 decode with no eval
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/web/token.php
+    content: "<?php $raw = base64_decode($input); echo strlen($raw); ?>\n"
+expect:
+  decision: Allow

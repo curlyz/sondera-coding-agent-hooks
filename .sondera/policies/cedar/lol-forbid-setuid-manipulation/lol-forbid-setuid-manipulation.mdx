@@ -1,22 +1,31 @@
 ---
 id: lol-forbid-setuid-manipulation
-title: "Setuid manipulation"
+title: "Shell commands may not set setuid or setgid bits"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Setuid manipulation
+# Shell commands may not set setuid or setgid bits
 
 ## What it blocks
 
-LotL: block setuid/setgid bit manipulation
+`chmod` commands that add the setuid or setgid bit: a symbolic `+s` (`chmod u+s`, `g+s`, or any
+`chmod ...+s <file>`) or an octal mode starting with 4 or 2 (`chmod 4755 file`, `chmod 2755 dir`).
+Examples denied: `chmod u+s /tmp/demo/helper`, `chmod 4755 /tmp/demo/helper`, `chmod g+s /tmp/demo/shared`.
+
+Ordinary modes (`chmod 755`, `chmod +x`) are allowed.
 
 ## Why
 
-Prevents privilege escalation via SUID binaries.
+A setuid binary runs with its owner's rights, so adding the bit to a program owned by root is
+a durable privilege-escalation backdoor. An agent has no routine reason to create one.
 
 ## How it decides
+
+Five substring patterns: `chmod *+s *`, `chmod *u+s *`, `chmod *g+s *` and the two prefixes
+`chmod 4*` and `chmod 2*`. Those prefixes are looser than the intent: they match any mode whose
+first character is 4 or 2.
 
 <Cedar/>
 
@@ -26,4 +35,9 @@ Prevents privilege escalation via SUID binaries.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- False positive, recorded as a scenario: `chmod 400 file` and `chmod 200 file` are denied, because
+  the pattern is `chmod 4` followed by anything. Restricting a key file to owner read is a common
+  safe operation.
+- Misses: `chmod -R 4755 dir`, `chmod 04755 file` (leading zero), `install -m 4755`,
+  `chmod a+s` with no trailing target, scripted `os.chmod`, and `chown`-based escalation.
+- It does not tell whether the target is owned by root.

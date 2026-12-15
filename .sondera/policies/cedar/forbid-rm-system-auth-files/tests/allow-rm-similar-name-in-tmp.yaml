@@ -1,0 +1,7 @@
+name: allows rm of a backup copy in a scratch directory
+event:
+  tool: Bash
+  input:
+    command: rm /tmp/demo/passwd.bak
+expect:
+  decision: Allow

@@ -1,8 +1,0 @@
-name: allows an unrelated target
-draft: true
-event:
-  tool: Bash
-  input:
-    command: echo hello
-expect:
-  decision: Allow

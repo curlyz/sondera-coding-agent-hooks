@@ -1,0 +1,7 @@
+name: allows building a source distribution with setup.py
+event:
+  tool: Bash
+  input:
+    command: python setup.py sdist
+expect:
+  decision: Allow

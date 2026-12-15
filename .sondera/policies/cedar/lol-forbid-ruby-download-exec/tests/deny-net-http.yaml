@@ -1,0 +1,8 @@
+name: denies a ruby one-liner using Net::HTTP
+event:
+  tool: Bash
+  input:
+    command: ruby -e 'require "net/http"; puts Net::HTTP.get(URI("https://example.com/"))'
+expect:
+  decision: Deny
+  policies: [lol-forbid-ruby-download-exec]

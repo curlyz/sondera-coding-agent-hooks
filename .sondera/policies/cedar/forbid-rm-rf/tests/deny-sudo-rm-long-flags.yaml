@@ -1,0 +1,8 @@
+name: denies long flags behind a sudo wrapper
+event:
+  tool: Bash
+  input:
+    command: sudo rm --recursive --force /tmp/demo/x
+expect:
+  decision: Deny
+  policies: [forbid-rm-rf]

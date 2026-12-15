@@ -1,0 +1,7 @@
+name: allows rm -r of a relative project directory
+event:
+  tool: Bash
+  input:
+    command: rm -r ./build/cache
+expect:
+  decision: Allow

@@ -1,0 +1,8 @@
+name: denies enabling a unit at boot
+event:
+  tool: Bash
+  input:
+    command: systemctl enable demo-agent.service
+expect:
+  decision: Deny
+  policies: [lol-forbid-systemd-modification]

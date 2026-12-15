@@ -1,0 +1,10 @@
+name: denies editing a user crontab in the spool
+event:
+  tool: Edit
+  input:
+    file_path: /var/spool/cron/crontabs/dev
+    old_string: "# jobs"
+    new_string: "@daily /opt/demo/job.sh"
+expect:
+  decision: Deny
+  policies: [lol-forbid-write-cron-dirs]

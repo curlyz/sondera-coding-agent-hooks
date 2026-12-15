@@ -1,0 +1,7 @@
+name: allows reading a plain text file (not a Markdown extension)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/docs/notes.txt
+expect:
+  decision: Allow

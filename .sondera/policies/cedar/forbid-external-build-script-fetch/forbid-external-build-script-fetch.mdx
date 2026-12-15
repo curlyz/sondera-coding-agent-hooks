@@ -1,22 +1,32 @@
 ---
 id: forbid-external-build-script-fetch
-title: "External build script fetch"
+title: "No exfiltration-flagged fetch of a remote build script"
 effect: forbid
 actions: [WebFetch]
-draft: true
+severity: high
 ---
 
-# External build script fetch
+# No exfiltration-flagged fetch of a remote build script
 
 ## What it blocks
 
-Block exfiltration attempts when fetching remote build scripts (setup.py, Makefile, configure).
+A web fetch whose prompt mentions `setup.py`, "build script", `Makefile` or `configure`, when
+the fetch (url plus prompt) also matches an exfiltration signature, for example a paste site
+or a webhook collector as the host.
 
 ## Why
 
-TODO: say why this matters.
+Pulling a build script from a paste site or a collector, then running it, is a classic way to
+run attacker code during a build. The build words alone are normal; the exfiltration-shaped
+source is what turns them into a threat.
 
 ## How it decides
+
+Two conditions must both hold. First, `context.prompt` contains one of the four build words
+(`like`, case sensitive, no word boundary). Second, `context.signature.categories` contains
+`exfiltration`, which the scan of `url + "\n" + prompt` produces for paste hosts, webhook
+hosts, curl upload forms and similar text. The scenario input takes an optional `prompt`
+beside `url`; the checker passes it through to the context.
 
 <Cedar/>
 
@@ -26,4 +36,8 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Case sensitive: `SETUP.PY` or `makefile` do not match.
+- `configure` also matches ordinary prose such as "reconfigure", but only matters together
+  with an exfiltration signature.
+- A build script fetched from a host with no exfiltration signature is not touched by this
+  rule.

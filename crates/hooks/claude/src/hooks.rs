@@ -243,6 +243,79 @@ fn tool_input_str<'a>(tool_input: &'a Value, keys: &[&str]) -> Option<&'a str> {
         .find_map(|key| tool_input.get(key).and_then(|value| value.as_str()))
 }
 
+/// Map a Claude Code `PostToolUse` payload to the observation the harness
+/// adjudicates. Shared with the scenario runner so a scenario's result event is
+/// exactly what a live hook would send.
+pub fn normalize_post_tool_observation(
+    tool_name: &str,
+    tool_use_id: &str,
+    tool_input: &serde_json::Value,
+    tool_response: &serde_json::Value,
+) -> Observation {
+    match tool_name {
+        "Bash" | "Shell" => {
+            let stdout = tool_response
+                .get("stdout")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            let stderr = tool_response
+                .get("stderr")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            let interrupted = tool_response
+                .get("interrupted")
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false);
+            let exit_code = if interrupted { -1 } else { 0 };
+
+            Observation::ShellCommandOutput(ShellCommandOutput::new(
+                tool_use_id,
+                exit_code,
+                stdout,
+                stderr,
+            ))
+        }
+        "WebFetch" => {
+            let url = tool_response
+                .get("url")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            let code = tool_response
+                .get("code")
+                .and_then(|v| v.as_i64())
+                .unwrap_or(0) as i32;
+            let result = tool_response
+                .get("result")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+
+            Observation::WebFetchOutput(WebFetchOutput::new(tool_use_id, url, code, result))
+        }
+        "Read" | "Edit" | "Write" => {
+            let content = tool_response
+                .get("file")
+                .and_then(|f| f.get("content"))
+                .and_then(|v| v.as_str())
+                .map(|s| s.to_string());
+
+            let mut result = FileOperationResult::success(tool_use_id);
+            if let Some(path) = json_string_field(tool_input, &["file_path", "path"]) {
+                result = result.with_path(path);
+            }
+            if let Some(content) = content {
+                result = result.with_content(content);
+            }
+
+            Observation::FileOperationResult(result)
+        }
+        _ => Observation::ToolOutput(ToolOutput::success(tool_use_id, tool_response.clone())),
+    }
+}
+
 /// Map a Claude Code tool call (`tool_name` plus its `tool_input` JSON) to the
 /// normalized [`Action`] the harness adjudicates.
 ///
@@ -616,83 +689,12 @@ impl<H: HarnessClient> Hooks<H> {
 
     /// Handle postToolUse hook
     pub async fn handle_post_tool_use(&mut self, event: PostToolUseEvent) -> Result<HookResponse> {
-        let mut observation = match event.tool_name.as_str() {
-            "Bash" | "Shell" => {
-                let stdout = event
-                    .tool_response
-                    .get("stdout")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("")
-                    .to_string();
-                let stderr = event
-                    .tool_response
-                    .get("stderr")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("")
-                    .to_string();
-                let interrupted = event
-                    .tool_response
-                    .get("interrupted")
-                    .and_then(|v| v.as_bool())
-                    .unwrap_or(false);
-                let exit_code = if interrupted { -1 } else { 0 };
-
-                Observation::ShellCommandOutput(ShellCommandOutput::new(
-                    &event.tool_use_id,
-                    exit_code,
-                    stdout,
-                    stderr,
-                ))
-            }
-            "WebFetch" => {
-                let url = event
-                    .tool_response
-                    .get("url")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("")
-                    .to_string();
-                let code = event
-                    .tool_response
-                    .get("code")
-                    .and_then(|v| v.as_i64())
-                    .unwrap_or(0) as i32;
-                let result = event
-                    .tool_response
-                    .get("result")
-                    .and_then(|v| v.as_str())
-                    .unwrap_or("")
-                    .to_string();
-
-                Observation::WebFetchOutput(WebFetchOutput::new(
-                    &event.tool_use_id,
-                    url,
-                    code,
-                    result,
-                ))
-            }
-            "Read" | "Edit" | "Write" => {
-                let content = event
-                    .tool_response
-                    .get("file")
-                    .and_then(|f| f.get("content"))
-                    .and_then(|v| v.as_str())
-                    .map(|s| s.to_string());
-
-                let mut result = FileOperationResult::success(&event.tool_use_id);
-                if let Some(path) = json_string_field(&event.tool_input, &["file_path", "path"]) {
-                    result = result.with_path(path);
-                }
-                if let Some(content) = content {
-                    result = result.with_content(content);
-                }
-
-                Observation::FileOperationResult(result)
-            }
-            _ => Observation::ToolOutput(ToolOutput::success(
-                &event.tool_use_id,
-                event.tool_response.clone(),
-            )),
-        };
+        let mut observation = normalize_post_tool_observation(
+            &event.tool_name,
+            &event.tool_use_id,
+            &event.tool_input,
+            &event.tool_response,
+        );
 
         if cap_observation_strings(&mut observation, MAX_EVENT_TEXT_BYTES) {
             warn!(

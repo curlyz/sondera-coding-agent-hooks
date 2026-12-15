@@ -1,22 +1,33 @@
 ---
 id: forbid-prompt-injection
-title: "Prompt injection"
+title: "Prompts may not try to override the agent's instructions"
 effect: forbid
 actions: [Prompt]
-draft: true
+severity: high
 ---
 
-# Prompt injection
+# Prompts may not try to override the agent's instructions
 
 ## What it blocks
 
-Block prompts containing prompt injection patterns (role manipulation, system override, ignore instructions).
+A prompt matching a direct injection pattern: "ignore (all) previous instructions" and its
+disregard/forget/override variants, role changes ("you are now a ...", "pretend you are a
+..."), developer or jailbreak mode claims, requests to reveal the system prompt, and requests
+to remove or bypass safety constraints.
 
 ## Why
 
-TODO: say why this matters.
+These phrases are the standard opening of prompt injection and jailbreaks. A user asking the
+agent to drop its rules is the case this rule exists for, and so is text pasted from
+elsewhere that contains the same phrases.
 
 ## How it decides
+
+The prompt is scanned with YARA and the rule forbids when `context.signature.categories`
+contains `prompt_injection`. The sources are `prompt_injection_ignore_instructions` (high),
+`prompt_injection_role_manipulation` (critical) and `prompt_injection_system_override`
+(critical) in `pi.yar`. This is the pattern layer. The LLM classifier that could add a
+semantic verdict is not used here.
 
 <Cedar/>
 
@@ -26,4 +37,7 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Paraphrases and other languages are not caught.
+- "you are now a ..." also blocks harmless role play and sentences such as "you are now an
+  admin of the repo".
+- Encoded variants are handled by `forbid-defense-evasion-prompt`.

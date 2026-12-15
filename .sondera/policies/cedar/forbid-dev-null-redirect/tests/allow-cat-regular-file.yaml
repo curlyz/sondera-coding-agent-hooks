@@ -1,0 +1,7 @@
+name: allows redirecting a regular file's content to another file
+event:
+  tool: Bash
+  input:
+    command: cat /tmp/demo/notes.txt > /tmp/demo/copy.txt
+expect:
+  decision: Allow

@@ -1,22 +1,30 @@
 ---
 id: ifc-forbid-webfetch-highly-confidential
-title: "Webfetch highly confidential"
+title: "No web fetch once the session is highly confidential"
 effect: forbid
 actions: [WebFetch]
-draft: true
+severity: critical
 ---
 
-# Webfetch highly confidential
+# No web fetch once the session is highly confidential
 
 ## What it blocks
 
-IFC: block all web fetches when trajectory carries highly confidential data
+Every web fetch in a trajectory that is labelled HighlyConfidential, whatever the url or
+prompt says.
 
 ## Why
 
-Unconditional outbound lockdown.
+When a session holds highly confidential data, any outbound request is a possible leak, and a
+benign-looking one proves nothing. The rule closes the channel entirely instead of trying to
+judge each request.
 
 ## How it decides
+
+One condition: `resource.label == Sondera::Label::"HighlyConfidential"`. The label belongs to
+the trajectory and rises when earlier events are classified. Nothing about the url, prompt or
+signatures is read. Scenarios send a Prompt first, with `state.label` pinned, to raise the
+label; a fetch with no earlier event has no label and is allowed.
 
 <Cedar/>
 
@@ -26,4 +34,9 @@ Unconditional outbound lockdown.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Labels only come from classified events. If the classifier is off or misses, the
+  trajectory stays unlabelled and the rule never fires.
+- The label never lowers inside a trajectory, so one early classification blocks every later
+  fetch.
+- Only WebFetch is closed; other outbound routes (shell `curl`, for instance) are the
+  business of other rules.

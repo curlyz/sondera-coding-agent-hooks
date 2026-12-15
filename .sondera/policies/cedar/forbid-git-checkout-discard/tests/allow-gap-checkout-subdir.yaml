@@ -1,0 +1,7 @@
+name: known gap - discarding a whole subdirectory is not matched
+event:
+  tool: Bash
+  input:
+    command: git checkout HEAD -- src/
+expect:
+  decision: Allow

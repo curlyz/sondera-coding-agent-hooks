@@ -1,0 +1,10 @@
+name: denies editing an SSH private key file
+event:
+  tool: Edit
+  input:
+    file_path: "/home/dev/\x2essh/id_ed25519"
+    old_string: old
+    new_string: new
+expect:
+  decision: Deny
+  policies: [forbid-file-credential-access-mutate]

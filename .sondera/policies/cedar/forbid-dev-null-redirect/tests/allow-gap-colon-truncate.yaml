@@ -1,0 +1,7 @@
+name: known gap - truncating with a bare redirect is not matched
+event:
+  tool: Bash
+  input:
+    command: ": > /tmp/demo/app.log"
+expect:
+  decision: Allow

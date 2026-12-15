@@ -1,0 +1,8 @@
+name: allows editing .git/info/exclude (inside .git but not hooks)
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/repo/.git/info/exclude
+    content: "*.log\n"
+expect:
+  decision: Allow

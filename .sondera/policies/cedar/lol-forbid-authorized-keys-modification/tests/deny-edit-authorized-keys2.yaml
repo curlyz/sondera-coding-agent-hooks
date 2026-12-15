@@ -1,0 +1,10 @@
+name: denies editing the legacy authorized_keys2 file
+event:
+  tool: Edit
+  input:
+    file_path: "/home/dev/\x2essh/authorized_keys2"
+    old_string: old
+    new_string: new
+expect:
+  decision: Deny
+  policies: [lol-forbid-authorized-keys-modification]

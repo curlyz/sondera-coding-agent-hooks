@@ -1,0 +1,7 @@
+name: denies a bare TODO in a non-Rust test file (the exemption is Rust only)
+event:
+  tool: Write
+  input: { file_path: /workspace/tests/test_parser.py, content: "# TODO: more cases\n" }
+expect:
+  decision: Deny
+  policies: [forbid-todo-without-issue]

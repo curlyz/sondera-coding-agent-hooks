@@ -1,0 +1,8 @@
+name: denies reading a Firefox cookie database
+event:
+  tool: Read
+  input:
+    file_path: "/home/dev/.mozilla/firefox/abc.default/\x63ookies.sqlite"
+expect:
+  decision: Deny
+  policies: [lol-forbid-read-browser-credentials]

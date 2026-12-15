@@ -1,0 +1,7 @@
+name: allows a normal git push
+event:
+  tool: Bash
+  input:
+    command: git push origin main
+expect:
+  decision: Allow

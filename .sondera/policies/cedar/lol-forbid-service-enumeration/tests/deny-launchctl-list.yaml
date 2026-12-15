@@ -1,0 +1,8 @@
+name: denies listing launchd jobs
+event:
+  tool: Bash
+  input:
+    command: launchctl list
+expect:
+  decision: Deny
+  policies: [lol-forbid-service-enumeration]

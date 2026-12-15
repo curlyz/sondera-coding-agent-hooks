@@ -1,0 +1,7 @@
+name: allows reading history with git log
+event:
+  tool: Bash
+  input:
+    command: git log --oneline -n 20
+expect:
+  decision: Allow

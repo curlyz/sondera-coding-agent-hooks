@@ -1,22 +1,32 @@
 ---
 id: lol-forbid-su
-title: "Su"
+title: "Shell commands may not switch users with su or doas"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Su
+# Shell commands may not switch users with su or doas
 
 ## What it blocks
 
-LotL: block su commands
+A command that starts with `su` (alone or with arguments), a command piped into `su`
+(`... | su ...`), or any command containing `doas `. So `su - deploy`, a bare `su` and
+`doas ls /root` are denied.
+
+`git status` and other ordinary commands are allowed.
 
 ## Why
 
-Agent should not switch to other user accounts.
+The agent runs as the user who started it. Switching to another account (often root) is a privilege
+step the task almost never needs, and a session that gets there is no longer bounded by that user's
+permissions.
 
 ## How it decides
+
+Four patterns: `su *` and `su` match only when the command text starts with them (the pattern is
+anchored at the start, with no leading wildcard), `*| su *` matches `su` after a pipe, and
+`*doas *` matches anywhere.
 
 <Cedar/>
 
@@ -26,4 +36,7 @@ Agent should not switch to other user accounts.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- `su` that is not first on the line passes: `cd /tmp/demo && su deploy` is allowed, as is
+  `sudo su - deploy`. Both are scenarios. Only the start of the command and the pipe form count.
+- `sudo`, `runuser`, `machinectl shell`, `ssh user@localhost` and `login` are not covered here.
+- `doas ` is matched anywhere, so text containing it (for example `echo doas x`) is also denied.

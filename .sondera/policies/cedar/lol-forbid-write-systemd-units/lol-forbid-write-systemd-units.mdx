@@ -1,24 +1,33 @@
 ---
 id: lol-forbid-write-systemd-units
-title: "Write systemd units"
+title: "systemd service units and init scripts may not be written"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Write systemd units
+# systemd service units and init scripts may not be written
 
 ## What it blocks
 
-LotL: block writing systemd unit files
+A Write or Edit to a `.service` file under a `systemd/system/` or `systemd/user/` directory, or
+to anything under `etc/init.d/`. Creating `/etc/systemd/system/demo.service`, a per-user unit
+in the home config directory, or a SysV init script is denied. A doc about systemd, or a
+`.timer` unit, is allowed.
 
 ## Why
 
-Prevents persistence via service definitions.
+A service unit starts a program at boot or login and restarts it when it exits, often as root.
+Writing one is the standard Linux persistence technique, and init scripts do the same on older
+systems.
 
 ## How it decides
 
 <Cedar/>
+
+Three `like` patterns on the lower-cased path: `systemd/system/` then anything ending in
+`.service`, `systemd/user/` then anything ending in `.service`, and `etc/init.d/` followed by
+anything. No content test.
 
 ## Scenarios
 
@@ -26,4 +35,8 @@ Prevents persistence via service definitions.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only `.service` units. `.timer`, `.socket`, `.path` and `.target` units, and drop-in override
+  files, are not matched; a scenario shows a `.timer` passing.
+- Unit directories other than the two listed (`/usr/lib/systemd`, `/run/systemd`) are only
+  matched when the path contains `systemd/system/` or `systemd/user/`.
+- Enabling or starting a unit through the shell is outside this rule.

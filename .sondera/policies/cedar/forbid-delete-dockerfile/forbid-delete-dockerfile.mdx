@@ -1,29 +1,44 @@
 ---
 id: forbid-delete-dockerfile
-title: "Delete dockerfile"
+title: "File deletes may not remove Dockerfiles or compose files"
 effect: forbid
 actions: [FileDelete]
-draft: true
+severity: medium
 ---
 
-# Delete dockerfile
+# File deletes may not remove Dockerfiles or compose files
 
 ## What it blocks
 
-Block deletion of Dockerfiles
+A structured file delete (`FileDelete`) of a file whose path ends in `Dockerfile`, or whose
+name contains `docker-compose` and ends in `.yml` or `.yaml` (so `docker-compose.yml` and
+`docker-compose.prod.yaml` both match). Case does not matter.
 
 ## Why
 
-Required for container builds and deployments.
+The Dockerfile and compose files are the only recipe for building and running the service.
+Deleting one breaks container builds and deployments, and the loss is easy to miss until the
+next release. If a container definition is obsolete, a person should decide that in review.
 
 ## How it decides
 
 <Cedar/>
 
+One condition on `context.path_normalized`, the lower-cased, slash-normalized path: three `like`
+patterns joined by `||`. There is no label, signature or model involved.
+
 ## Scenarios
 
 <Scenarios/>
 
+The deny scenarios are drafts: the scenario runner feeds events through the Claude adapter,
+which maps `Bash rm` to a `ShellCommand`, never to a `FileDelete`, so this rule cannot fire from
+a scenario yet. The allow scenarios are real.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Cannot be exercised through Claude Code today, for the reason above.
+- `*dockerfile` is a suffix match, so `Dockerfile.dev` is not protected, only names ending in
+  `dockerfile` such as `app.dockerfile`.
+- `compose.yaml` (the newer Compose file name) and `.dockerignore` are not covered.
+- A false positive: any file ending in `dockerfile`, such as `notes-dockerfile`.

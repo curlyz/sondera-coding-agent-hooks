@@ -1,29 +1,47 @@
 ---
 id: forbid-delete-lockfile
-title: "Delete lockfile"
+title: "File deletes may not remove dependency lock files"
 effect: forbid
 actions: [FileDelete]
-draft: true
+severity: medium
 ---
 
-# Delete lockfile
+# File deletes may not remove dependency lock files
 
 ## What it blocks
 
-Block deletion of package lock files
+A structured file delete (`FileDelete`) of a path ending in one of: `package-lock.json`,
+`yarn.lock`, `pnpm-lock.yaml`, `bun.lockb`, `cargo.lock`, `gemfile.lock`, `poetry.lock`,
+`uv.lock`, `composer.lock` or `go.sum`. Case is ignored, so `Cargo.lock` and `Gemfile.lock` match.
 
 ## Why
 
-Causes non-reproducible builds.
+A lock file pins every transitive dependency. Deleting it to escape an install error makes the
+next install resolve fresh versions, so builds stop being reproducible and a poisoned release
+can slip in. Repair with the package manager, which rewrites the lock file visibly.
+
+The twin rule `forbid-shell-rm-lockfile` covers the shell path (`rm` in a Bash command).
 
 ## How it decides
 
 <Cedar/>
 
+Ten `like` suffix patterns on `context.path_normalized`, the lower-cased slash-normalized path.
+Nothing else is read.
+
 ## Scenarios
 
 <Scenarios/>
 
+The deny scenarios are drafts. The runner sends events through the Claude adapter, which maps
+`Bash rm` to a `ShellCommand`, never a `FileDelete`, so this rule cannot fire from a scenario.
+They use lock files the shell twin does not list, so a future runner would prove this rule alone.
+The allow scenarios are real.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Cannot be exercised through Claude Code today; there the shell twin does the work.
+- `bun.lock` (the text format that replaced `bun.lockb`) is not listed. Neither are
+  `Pipfile.lock`, `Podfile.lock`, `flake.lock`, `pdm.lock` or `deno.lock`.
+- Suffix match: `my-yarn.lock` is also blocked.
+- Overwriting the lock file with a Write is not a delete.

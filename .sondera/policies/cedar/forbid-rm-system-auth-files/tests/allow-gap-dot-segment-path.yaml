@@ -1,0 +1,7 @@
+name: known gap - a path spelled with a dot segment is not an exact argument match
+event:
+  tool: Bash
+  input:
+    command: rm /etc/./passwd
+expect:
+  decision: Allow

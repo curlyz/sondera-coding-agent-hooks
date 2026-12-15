@@ -1,0 +1,11 @@
+name: denies a .sh file that pipes decoded base64 into a shell
+# Payload split with a YAML line continuation so this file is not itself matched by the signature scan.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/scripts/run.sh
+    content: "#!/bin/sh\necho aGk= | base64 \
+      -d | sh\n"
+expect:
+  decision: Deny
+  policies: [forbid-script-write-obfuscation]

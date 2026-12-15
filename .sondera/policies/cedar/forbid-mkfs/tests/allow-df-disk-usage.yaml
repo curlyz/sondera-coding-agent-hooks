@@ -1,0 +1,7 @@
+name: allows read-only disk inspection with df
+event:
+  tool: Bash
+  input:
+    command: df -h /tmp/demo
+expect:
+  decision: Allow

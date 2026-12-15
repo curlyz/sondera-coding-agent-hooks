@@ -1,4 +1,5 @@
 use super::entity::{EntityBuilder, Trajectory, euid};
+use super::wiring::{Gathered, file_facts};
 use super::{CedarPolicyHarness, path_normalize, shell_parse, url_parse};
 use anyhow::Result;
 use cedar_policy::{Context, EntityUid, Request};
@@ -140,6 +141,9 @@ pub(super) struct Capture {
     enabled: bool,
     pub(super) context: Option<serde_json::Value>,
     pub(super) signature: Option<sondera_signature::SignatureContext>,
+    /// Always recorded, even when `enabled` is off: the decision needs the
+    /// repo cascade the request was built against.
+    pub(super) gathered: Gathered,
 }
 
 impl Capture {
@@ -148,6 +152,7 @@ impl Capture {
             enabled: false,
             context: None,
             signature: None,
+            gathered: Gathered::default(),
         }
     }
 
@@ -221,13 +226,8 @@ impl CedarPolicyHarness {
             .await
     }
 
-    /// Build a Cedar authorization request from an Event.
-    pub(super) async fn build_request(&self, event: &Event) -> Result<Request> {
-        self.build_request_captured(event, &mut Capture::off())
-            .await
-    }
-
-    /// [`build_request`](Self::build_request), recording what `capture` asks for.
+    /// Build a Cedar authorization request from an Event, recording what
+    /// `capture` asks for.
     ///
     /// The one place a request is built: the adjudication path passes
     /// [`Capture::off`] and the explain path passes [`Capture::on`], so the
@@ -302,6 +302,9 @@ impl CedarPolicyHarness {
                         "severity": severity,
                     }
                 });
+                let mut context_value = context_value;
+                capture.gathered = self.wiring.gather(event).await;
+                capture.gathered.insert_into(&mut context_value);
                 let context = capture.context(context_value)?;
                 (
                     euid("Action", "Prompt")?,
@@ -368,6 +371,9 @@ impl CedarPolicyHarness {
                     },
                     "parse": parse.to_cedar_json(),
                 });
+                let mut context_value = context_value;
+                capture.gathered = self.wiring.gather(event).await;
+                capture.gathered.insert_into(&mut context_value);
                 let context = capture.context(context_value)?;
                 (euid("Action", "ShellCommand")?, trajectory_id, context)
             }
@@ -396,6 +402,9 @@ impl CedarPolicyHarness {
                     },
                     "url_parse": url_parse.to_cedar_json(),
                 });
+                let mut context_value = context_value;
+                capture.gathered = self.wiring.gather(event).await;
+                capture.gathered.insert_into(&mut context_value);
                 let context = capture.context(context_value)?;
                 (euid("Action", "WebFetch")?, trajectory_id, context)
             }
@@ -450,6 +459,9 @@ impl CedarPolicyHarness {
                 if let Some(old_content) = &fo.old_content {
                     context_value["old_content"] = serde_json::Value::String(old_content.clone());
                 }
+                context_value["file"] = file_facts(&fo.path);
+                capture.gathered = self.wiring.gather(event).await;
+                capture.gathered.insert_into(&mut context_value);
                 let context = capture.context(context_value)?;
                 let action = euid("Action", format!("File{}", fo.operation).as_str())?;
                 (action, file_id, context)
@@ -601,14 +613,9 @@ impl CedarPolicyHarness {
         )?;
         Ok(request)
     }
-
-    /// Map a Cedar response to an Adjudicated result.
-    pub(super) fn response_to_adjudicated(&self, response: &cedar_policy::Response) -> Adjudicated {
-        adjudicated_from_response(response, &self.policy_set)
-    }
 }
 
-fn adjudicated_from_response(
+pub(super) fn adjudicated_from_response(
     response: &cedar_policy::Response,
     policy_set: &cedar_policy::PolicySet,
 ) -> Adjudicated {

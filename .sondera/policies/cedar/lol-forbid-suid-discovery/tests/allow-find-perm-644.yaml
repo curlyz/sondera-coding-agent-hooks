@@ -1,0 +1,7 @@
+name: allows find with an ordinary permission filter
+event:
+  tool: Bash
+  input:
+    command: find /tmp/demo -perm 644 -type f
+expect:
+  decision: Allow

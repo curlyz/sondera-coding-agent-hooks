@@ -51,6 +51,7 @@ export class PagePlayer extends LitElement {
       .sum { font-size: 12px; color: var(--muted); display: block; min-height: 18px; margin-top: 2px; opacity: 0; transition: opacity 0.4s; }
       .stage.done .sum { opacity: 1; }
       .detail { padding: 14px 0 6px; min-height: 120px; border-top: 1px solid var(--line); }
+      .pols.settled .pol:not(.hit) { opacity: 0.28; }
       .pol { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; padding: 6px 0; align-items: baseline; border-bottom: 1px solid var(--line); opacity: 0.55; transition: opacity 0.4s, background 0.4s; }
       .pol.hit { opacity: 1; background: linear-gradient(90deg, var(--allow-bg), transparent 60%); }
       .pol.hit.forbid { background: linear-gradient(90deg, var(--deny-bg), transparent 60%); }
@@ -64,6 +65,9 @@ export class PagePlayer extends LitElement {
       .kv { display: grid; grid-template-columns: 130px 1fr; gap: 4px 12px; font-size: 13px; margin: 0; }
       .kv dt { color: var(--muted); }
       .kv dd { margin: 0; font-family: var(--mono); word-break: break-word; }
+      details.ctx { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+      details.ctx summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+      details.ctx pre { margin-top: 8px; max-height: 360px; overflow: auto; background: var(--code-bg); padding: 10px 12px; border-radius: 6px; }
       .steps { display: flex; gap: 6px; margin-bottom: 10px; }
       .pick a { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--ink); display: flex; gap: 12px; align-items: center; }
       @media (prefers-reduced-motion: reduce) {
@@ -75,6 +79,7 @@ export class PagePlayer extends LitElement {
 
   async connectedCallback() {
     super.connectedCallback();
+    addEventListener("keydown", this.onKey);
     if (!this.ruleId) return;
     try {
       const rule = await api.rule(this.ruleId);
@@ -86,8 +91,27 @@ export class PagePlayer extends LitElement {
       this.error = String(e);
     }
   }
+  private onKey = (e: KeyboardEvent) => {
+    const t = e.composedPath()[0] as HTMLElement | undefined;
+    const tag = t?.tagName ?? "";
+    if (["INPUT", "SELECT", "TEXTAREA"].includes(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!this.result) return;
+    if (e.key === " " && tag !== "BUTTON") {
+      e.preventDefault();
+      if (this.playing) this.pause();
+      else this.play();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      this.step();
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      this.pause();
+      this.pos = Math.max(this.pos - 1, -1);
+    }
+  };
   disconnectedCallback() {
     super.disconnectedCallback();
+    removeEventListener("keydown", this.onKey);
     this.pause();
   }
 
@@ -103,7 +127,7 @@ export class PagePlayer extends LitElement {
     this.stepIdx = i;
     const step = this.steps[i];
     if (!step) return;
-    this.result = await explain(step, this.ruleId);
+    this.result = await explain(step);
     this.pos = -1;
   }
 
@@ -163,12 +187,13 @@ export class PagePlayer extends LitElement {
     const o = s.output;
     if (s.id === "cedar") {
       const det = new Set<string>(o.determining ?? []);
-      return html`${(o.policies ?? []).map((p: any) => html`
+      const any = (o.policies ?? []).some((p: any) => p.matched);
+      return html`<div class="pols ${any ? "settled" : ""}">${(o.policies ?? []).map((p: any) => html`
         <div class="pol ${p.matched ? "hit" : ""} ${p.effect}">
           <span>${p.matched ? (det.has(p.id) ? "●" : "○") : ""}</span>
           <span><a class="id" href="#/rules/${encodeURIComponent(p.id)}">${p.id}</a><div class="muted" style="font-size:12px">${p.description ?? ""}</div></span>
           <sx-badge tone=${p.effect === "forbid" ? "deny" : "allow"}>${p.effect}${p.matched ? " · matched" : ""}</sx-badge>
-        </div>`)}`;
+        </div>`)}</div>`;
     }
     if (s.id === "signature") {
       const m: any[] = o.matches ?? [];
@@ -207,14 +232,17 @@ export class PagePlayer extends LitElement {
     const left = this.pos < 0 ? 0 : Math.min(((this.pos + 0.5) / n) * 100, 100);
     const tone = decisionTone(trace.decision);
     const ev = trace.event as Record<string, any>;
+    const ctxIdx = stages.findIndex((x) => x.id === "context");
+    const ctx = ctxIdx >= 0 ? (stages[ctxIdx]!.output as Record<string, unknown>) : null;
+    const determining: string[] = stages.find((x) => x.id === "cedar")?.output.determining ?? [];
     const shown = this.pos >= 0 ? Math.min(this.pos, n - 1) : -1;
     return html`
       <div class="page-head">
         ${this.ruleId ? html`<a href="#/rules/${encodeURIComponent(this.ruleId)}" style="font-size:13px">← ${this.ruleId}</a>` : html`<a href="#/play" style="font-size:13px" @click=${() => { this.result = null; }}>← Samples</a>`}
         <h1 style="margin-top:8px">${this.scenario?.name ?? sampleName ?? "Engine player"}</h1>
-        <p>Watch one event pass through the stages of the engine.</p>
+        <p>Watch one event pass through the stages of the engine. Space plays or pauses; left and right arrows step.</p>
       </div>
-      ${source === "sample" ? html`<div class="note">Showing a sample trace${sampleName ? ` (${sampleName})` : ""}: the engine explain endpoint is not connected yet.</div>` : nothing}
+      ${source === "sample" ? html`<div class="note">Showing a sample trace${sampleName ? ` (${sampleName})` : ""}, not the real engine${this.result.reason ? `: ${this.result.reason}` : ""}.</div>` : nothing}
       ${this.steps.length > 1 ? html`<div class="steps">${this.steps.map((_, i) => html`<button class=${i === this.stepIdx ? "primary" : ""} @click=${() => this.loadStep(i)}>Step ${i + 1}</button>`)}</div>` : nothing}
       <div class="event"><b>${String(ev.tool ?? "event")}</b> ${JSON.stringify(ev.input ?? ev)}</div>
       <div class="bar">
@@ -240,9 +268,11 @@ export class PagePlayer extends LitElement {
       <div class="detail">
         ${shown >= 0 ? this.detail(stages[shown]!) : html`<p class="muted">Press Play to send the event through the engine.</p>`}
       </div>
+      ${ctx && this.pos >= ctxIdx ? html`<details class="ctx"><summary>Cedar context JSON (${Object.keys(ctx).length} fields)</summary><pre>${JSON.stringify(ctx, null, 2)}</pre></details>` : nothing}
       ${done ? html`<div class="verdict ${tone}" role="status">
         <sx-badge tone=${tone}>${trace.decision}</sx-badge>
         <span>${trace.decision === "Deny" ? "Blocked" : trace.decision === "Allow" ? "Allowed" : "Needs escalation"}</span>
+        ${determining.length ? html`<span style="font-size:14px;font-weight:400">by ${determining.map((id, i) => html`${i ? ", " : ""}<a class="mono" href="#/rules/${encodeURIComponent(id)}">${id}</a>`)}</span>` : nothing}
         <span class="muted" style="font-size:13px;font-weight:400">mode ${trace.mode}${this.expectNote()}</span>
       </div>` : nothing}
     `;

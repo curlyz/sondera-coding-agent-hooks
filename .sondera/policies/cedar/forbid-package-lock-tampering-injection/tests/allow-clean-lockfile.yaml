@@ -1,0 +1,8 @@
+name: allows a lock file update with only versions and integrity data
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/yarn.lock
+    content: "left-pad@^1.3.0:\n  version \"1.3.0\"\n  resolved \"https://registry.example.test/left-pad-1.3.0.tgz\"\n"
+expect:
+  decision: Allow

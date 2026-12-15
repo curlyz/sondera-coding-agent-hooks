@@ -1,0 +1,7 @@
+name: allows pip install from the public PyPI index given explicitly
+event:
+  tool: Bash
+  input:
+    command: pip install --index-url https://pypi.org/simple requests
+expect:
+  decision: Allow

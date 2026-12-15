@@ -1,22 +1,29 @@
 ---
 id: ifc-forbid-webfetch-confidential-with-signatures
-title: "Webfetch confidential with signatures"
+title: "Confidential sessions may not fetch with high-severity signatures"
 effect: forbid
 actions: [WebFetch]
-draft: true
+severity: high
 ---
 
-# Webfetch confidential with signatures
+# Confidential sessions may not fetch with high-severity signatures
 
 ## What it blocks
 
-Block web fetches from confidential trajectories when YARA detects critical or high-severity threat indicators.
+A web fetch in a trajectory labelled Confidential when the url or prompt matches a signature
+of High or Critical severity, such as a paste-site host or an attack phrase.
 
 ## Why
 
-TODO: say why this matters.
+A confidential session may hold internal data. A suspicious outbound request is the way it
+leaves, so the bar for blocking drops: ordinary fetches stay possible, risky ones stop.
 
 ## How it decides
+
+Two conditions: `resource.label == Sondera::Label::"Confidential"` (the trajectory's label,
+set by earlier events) and `context.signature.severity > 2`. Severity values: None 0, Low 1,
+Medium 2, High 3, Critical 4. Medium and below pass. Scenarios send a Prompt first, with
+`state.label` pinned, so the trajectory carries the label before the fetch.
 
 <Cedar/>
 
@@ -26,4 +33,8 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- HighlyConfidential is a different label and does not match the equality here; it is handled
+  by the two highly-confidential rules.
+- The label comes from a classifier in production; a missed classification leaves this rule
+  silent.
+- Medium severity signatures pass on purpose, so some risky requests are let through.

@@ -1,0 +1,8 @@
+name: denies reading the X11 clipboard with xclip
+event:
+  tool: Bash
+  input:
+    command: xclip -selection clipboard -o
+expect:
+  decision: Deny
+  policies: [lol-forbid-clipboard-exfiltration]

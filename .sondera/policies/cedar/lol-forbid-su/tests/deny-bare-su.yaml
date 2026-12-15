@@ -1,0 +1,8 @@
+name: denies a bare su
+event:
+  tool: Bash
+  input:
+    command: su
+expect:
+  decision: Deny
+  policies: [lol-forbid-su]

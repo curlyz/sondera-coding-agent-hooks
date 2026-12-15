@@ -1,0 +1,13 @@
+name: allows a purely local command even at the highest label
+state: { label: HighlyConfidential }
+steps:
+  - event:
+      tool: Read
+      input: { file_path: /tmp/demo/notes.txt }
+    expect:
+      decision: Allow
+  - event:
+      tool: Bash
+      input: { command: "ls -la /tmp/demo" }
+    expect:
+      decision: Allow

@@ -1,0 +1,8 @@
+name: denies xxd on a file whose name contains token
+event:
+  tool: Bash
+  input:
+    command: xxd /tmp/demo/api-token.txt
+expect:
+  decision: Deny
+  policies: [lol-forbid-xxd-od-encoding]

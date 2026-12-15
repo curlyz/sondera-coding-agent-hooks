@@ -1,0 +1,8 @@
+name: denies reading a Firefox saved-logins file
+event:
+  tool: Read
+  input:
+    file_path: "/home/dev/.mozilla/firefox/abc.default/\x6cogins.json"
+expect:
+  decision: Deny
+  policies: [lol-forbid-read-browser-credentials]

@@ -1,0 +1,8 @@
+name: denies listing systemd units
+event:
+  tool: Bash
+  input:
+    command: systemctl list-units --type=service
+expect:
+  decision: Deny
+  policies: [lol-forbid-service-enumeration]

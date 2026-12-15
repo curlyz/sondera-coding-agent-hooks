@@ -1,24 +1,36 @@
 ---
 id: forbid-file-write-confidential-to-public
-title: "File write confidential to public"
+title: "Confidential content may not be written to a Public file"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: medium
 ---
 
-# File write confidential to public
+# Confidential content may not be written to a Public file
 
 ## What it blocks
 
-IFC: block writing confidential content to a file labeled Public
+Intended behaviour: stop an agent from writing content classified Confidential into a file
+that is labelled Public, so sensitive data does not spill into a place anyone can read.
+
+In the current engine it blocks nothing; see Known gaps. The scenarios below record what
+really happens.
 
 ## Why
 
-Prevents data spillage.
+Information-flow control stops data from moving down the sensitivity ladder. A model that has
+just read a customer contract should not be able to paste it into a public readme.
 
 ## How it decides
 
 <Cedar/>
+
+The policy requires `context.label` (the label of this event) to be `Confidential` and
+`resource.label` (the label of the target file) to be `Public`. In `transform.rs` the
+file entity is created with the same label as the event, immediately before the policy is
+evaluated, so the two labels are always equal. A file cannot be both Confidential and Public
+in one evaluation, so the condition can never be true. The trajectory label is raised after
+the fact and is a different entity.
 
 ## Scenarios
 
@@ -26,4 +38,10 @@ Prevents data spillage.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- **Dead rule.** Both conditions cannot hold in one event, so no Write or Edit is ever denied
+  by this policy. The scenarios pin the real behaviour (Allow) for a Confidential write and
+  edit; no Deny scenario can be built.
+- A working version would need the file's previously stored label, or the trajectory's
+  high-water mark, instead of the label stamped on the current event.
+- Label classification is a model and fails open to Public, and scenarios pin the label rather
+  than calling a model.

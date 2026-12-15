@@ -1,0 +1,8 @@
+name: denies a bare TODO
+event:
+  tool: Write
+  input: { file_path: /workspace/src/lib.rs, content: "// TODO: handle errors\nfn f() {}" }
+expect:
+  decision: Deny
+  policies: [forbid-todo-without-issue]
+  matched: [forbid-todo-without-issue.bare-todo]

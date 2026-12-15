@@ -1,4 +1,4 @@
-import { LitElement, css, html } from "lit";
+import { LitElement, css, html, nothing } from "lit";
 import { customElement, state } from "lit/decorators.js";
 import { api } from "../api";
 import { base } from "../styles";
@@ -32,14 +32,14 @@ export class PageRules extends LitElement {
     if (!this.rules) return html`<p class="empty">Loading rules…</p>`;
     const q = this.query.toLowerCase();
     const shown = this.rules.filter(
-      (r) => (this.effect === "all" || r.effect === this.effect) && (!q || `${r.id} ${r.description}`.toLowerCase().includes(q)),
+      (r) => (this.effect === "all" || r.effect === this.effect) && (!q || `${r.id} ${r.description} ${r.actions.join(" ")}`.toLowerCase().includes(q)),
     );
     const groups = new Map<string, RuleSummary[]>();
     for (const r of shown) for (const a of r.actions) (groups.get(a) ?? groups.set(a, []).get(a)!).push(r);
     return html`
       <div class="page-head"><h1>Rules</h1><p>${this.rules.length} Cedar policies, grouped by the action they govern.</p></div>
       <div class="filters">
-        <input type="search" placeholder="Search rules" .value=${this.query} @input=${(e: Event) => (this.query = (e.target as HTMLInputElement).value)} />
+        <input type="search" placeholder="Search id, description or action" .value=${this.query} @input=${(e: Event) => (this.query = (e.target as HTMLInputElement).value)} />
         <select .value=${this.effect} @change=${(e: Event) => (this.effect = (e.target as HTMLSelectElement).value as typeof this.effect)}>
           <option value="all">All effects</option><option value="forbid">Forbid</option><option value="permit">Permit</option>
         </select>
@@ -48,7 +48,11 @@ export class PageRules extends LitElement {
         <h2 class="group">${action === "*" ? "Any action" : action} <span style="font-weight:400">· ${rules.length}</span></h2>
         ${rules.map((r) => html`<a class="line" href="#/rules/${encodeURIComponent(r.id)}">
           <span><span class="id">${r.id}</span><div class="desc">${r.description}</div></span>
-          ${r.scenarioCount ? html`<sx-badge>${r.scenarioCount} scenario${r.scenarioCount > 1 ? "s" : ""}</sx-badge>` : html`<span></span>`}
+          <span class="row" style="gap:6px">
+            ${r.realCount ? html`<sx-badge tone="allow">${r.realCount} real</sx-badge>` : nothing}
+            ${r.draftCount ? html`<sx-badge tone="warn">${r.draftCount} draft</sx-badge>` : nothing}
+            ${r.scenarioCount ? nothing : html`<sx-badge>no scenarios</sx-badge>`}
+          </span>
           <sx-badge tone=${r.effect === "forbid" ? "deny" : "allow"}>${r.effect}</sx-badge>
         </a>`)}`)}
       ${shown.length ? "" : html`<p class="empty">No rules match.</p>`}

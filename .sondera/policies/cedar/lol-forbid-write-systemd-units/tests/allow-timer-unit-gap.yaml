@@ -1,0 +1,9 @@
+name: allows a .timer unit (only .service files are matched)
+# Documents a gap: a timer can start a service on a schedule without a new .service write.
+event:
+  tool: Write
+  input:
+    file_path: /etc/systemd/system/demo.timer
+    content: "[Timer]\nOnCalendar=daily\n"
+expect:
+  decision: Allow

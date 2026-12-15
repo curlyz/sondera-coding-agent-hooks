@@ -1,0 +1,8 @@
+name: denies git filter-branch
+event:
+  tool: Bash
+  input:
+    command: git filter-branch --tree-filter 'ls' HEAD
+expect:
+  decision: Deny
+  policies: [forbid-git-filter-branch]

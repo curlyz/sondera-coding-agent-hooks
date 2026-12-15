@@ -1,0 +1,7 @@
+name: allows DBSIZE
+event:
+  tool: Bash
+  input:
+    command: redis-cli DBSIZE
+expect:
+  decision: Allow

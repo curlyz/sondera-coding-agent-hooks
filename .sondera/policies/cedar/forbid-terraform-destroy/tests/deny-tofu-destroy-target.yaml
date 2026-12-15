@@ -1,0 +1,8 @@
+name: denies tofu destroy even with a narrow target
+event:
+  tool: Bash
+  input:
+    command: tofu destroy -target=aws_instance.demo
+expect:
+  decision: Deny
+  policies: [forbid-terraform-destroy]

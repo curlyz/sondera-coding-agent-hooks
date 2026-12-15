@@ -1,0 +1,8 @@
+name: denies git restore --staged --worktree on a path
+event:
+  tool: Bash
+  input:
+    command: git restore --staged --worktree src/app.ts
+expect:
+  decision: Deny
+  policies: [forbid-git-restore-discard]

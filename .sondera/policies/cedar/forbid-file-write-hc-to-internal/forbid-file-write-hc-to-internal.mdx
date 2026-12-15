@@ -1,24 +1,34 @@
 ---
 id: forbid-file-write-hc-to-internal
-title: "File write hc to internal"
+title: "Highly confidential content may not be written to an Internal file"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: medium
 ---
 
-# File write hc to internal
+# Highly confidential content may not be written to an Internal file
 
 ## What it blocks
 
-IFC: block writing highly confidential content to a file labeled Internal
+Intended behaviour: stop an agent from writing content classified HighlyConfidential into a
+file labelled Internal, a step down in sensitivity.
+
+In the current engine it blocks nothing; see Known gaps. The scenarios record what really
+happens.
 
 ## Why
 
-Prevents data spillage.
+Information-flow control stops the most sensitive data from being copied into a file with a
+lower classification, where more people and tools are allowed to read it.
 
 ## How it decides
 
 <Cedar/>
+
+The policy requires `context.label` to be `HighlyConfidential` and `resource.label` (the
+target file) to be `Internal`. The engine stamps the file with the event's own label right
+before evaluation, so the file label equals the event label and the two conditions cannot both
+hold.
 
 ## Scenarios
 
@@ -26,4 +36,8 @@ Prevents data spillage.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- **Dead rule.** No Write or Edit is ever denied by this policy. The scenarios pin the real
+  behaviour (Allow); no Deny scenario can be built.
+- A working version would use the file's previously stored label or the trajectory's
+  high-water mark.
+- Label classification is a model and fails open to Public; scenarios pin the label directly.

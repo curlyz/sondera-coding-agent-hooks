@@ -1,0 +1,9 @@
+name: denies a PascalCase file in a repo that opted in to snake_case
+config:
+  settings: ["file_naming=snake_case"]
+event:
+  tool: Write
+  input: { file_path: /workspace/src/MyFile.ts, content: "export {};" }
+expect:
+  decision: Deny
+  policies: [forbid-file-name-snake-case-opt-in]

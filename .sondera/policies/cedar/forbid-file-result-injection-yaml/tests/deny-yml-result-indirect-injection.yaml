@@ -1,0 +1,10 @@
+name: denies a .yml read result that carries an indirect injection
+draft: true
+todo: Needs a FileOperationResult observation (path ending .yml, content matching indirect_injection). The runner cannot send read results.
+event:
+  tool: Read
+  input:
+    file_path: /work/app/.github/workflows/build.yml
+expect:
+  decision: Deny
+  policies: [forbid-file-result-injection-yaml]

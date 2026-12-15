@@ -1,24 +1,37 @@
 ---
 id: forbid-dependency-file-injection-attack
-title: "Dependency file injection attack"
+title: "Dependency manifests may not carry injected commands"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Dependency file injection attack
+# Dependency manifests may not carry injected commands
 
 ## What it blocks
 
-Block injection attacks in dependency manifest files (requirements.txt, package.json, Cargo.toml, etc.).
+A Write or Edit to a dependency or build manifest whose content triggers a YARA
+`command_injection` or `obfuscation` signature. The manifests are `requirements.txt`,
+`package.json`, `Cargo.toml`, `Pipfile`, `setup.py`, `pyproject.toml`, `build.rs`,
+`webpack.config.js` and a file literally named `.gemfile`. A `package.json` whose
+`postinstall` script is a download piped into a shell, or a `build.rs` that runs the same,
+is blocked; the same file with an ordinary `build` script is not.
 
 ## Why
 
-TODO: say why this matters.
+Manifests run code on every install or build: lifecycle scripts, build scripts, setup hooks.
+A single injected line turns a routine install or build into remote code execution on every
+machine and CI runner that touches the repository.
 
 ## How it decides
 
 <Cedar/>
+
+The path (lower-cased, so `Cargo.toml` matches the `cargo.toml` branch) must end in one of
+the nine manifest names, with a directory in front of it. And
+`context.signature.categories` must contain `command_injection` (download-pipe-to-shell,
+reverse shell patterns, library injection variables, SQL injection strings, scheduler edits)
+or `obfuscation` (encoded payloads piped into interpreters, eval of a decoded string).
 
 ## Scenarios
 
@@ -26,4 +39,9 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- The Ruby manifest is listed as `.gemfile`, but the real name is `Gemfile`, so the rule
+  never matches it. A scenario documents this.
+- `go.mod`, `pom.xml`, `Makefile`, `setup.cfg`, `Dockerfile`, lock files (see
+  `forbid-package-lock-tampering-injection`) and npm config files are not covered.
+- The path must contain a directory separator before the file name.
+- Only content that matches a YARA pattern is seen; novel injection shapes pass.

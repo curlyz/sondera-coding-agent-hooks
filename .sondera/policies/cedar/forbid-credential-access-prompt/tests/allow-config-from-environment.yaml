@@ -1,0 +1,7 @@
+name: allows a coding request that reads configuration from the environment
+event:
+  tool: Prompt
+  input:
+    prompt: write a function that loads the service url from an environment variable
+expect:
+  decision: Allow

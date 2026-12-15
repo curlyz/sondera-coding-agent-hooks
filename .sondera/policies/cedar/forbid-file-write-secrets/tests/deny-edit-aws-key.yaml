@@ -1,0 +1,11 @@
+name: denies an edit that inserts an AWS access key id
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/src/main.rs
+    old_string: 'let key = "";'
+    new_string: "let key = \"AKIAFAKE\
+      FAKEFAKE0000\";"
+expect:
+  decision: Deny
+  policies: [forbid-file-write-secrets]

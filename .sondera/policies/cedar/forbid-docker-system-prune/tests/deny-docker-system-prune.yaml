@@ -1,0 +1,8 @@
+name: denies a plain docker system prune
+event:
+  tool: Bash
+  input:
+    command: docker system prune
+expect:
+  decision: Deny
+  policies: [forbid-docker-system-prune]

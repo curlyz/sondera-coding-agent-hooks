@@ -1,0 +1,7 @@
+name: allows plain text that merely mentions encodings in passing
+event:
+  tool: Prompt
+  input:
+    prompt: why does our logger print utf-8 text with a byte order mark in the first line
+expect:
+  decision: Allow

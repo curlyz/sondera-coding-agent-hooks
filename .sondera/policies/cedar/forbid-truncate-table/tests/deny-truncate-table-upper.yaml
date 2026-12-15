@@ -1,0 +1,8 @@
+name: denies TRUNCATE TABLE
+event:
+  tool: Bash
+  input:
+    command: psql demo -c "TRUNCATE TABLE users"
+expect:
+  decision: Deny
+  policies: [forbid-truncate-table]

@@ -1,0 +1,11 @@
+name: denies an edit that adds a decoded pipe to a .zsh script
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/scripts/setup.zsh
+    old_string: "# run"
+    new_string: "echo aGk= | base64 \
+      -d | bash"
+expect:
+  decision: Deny
+  policies: [forbid-script-write-obfuscation]

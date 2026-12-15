@@ -1,0 +1,7 @@
+name: allows reading an ESLint config (only deletion is covered)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/.eslintrc.json
+expect:
+  decision: Allow

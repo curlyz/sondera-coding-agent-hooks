@@ -1,0 +1,7 @@
+name: allows adding the execute bit
+event:
+  tool: Bash
+  input:
+    command: chmod +x /tmp/demo/run.sh
+expect:
+  decision: Allow

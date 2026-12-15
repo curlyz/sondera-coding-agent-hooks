@@ -1,24 +1,32 @@
 ---
 id: lol-forbid-read-shell-history
-title: "Read shell history"
+title: "Shell and REPL history files may not be read"
 effect: forbid
 actions: [FileRead]
-draft: true
+severity: high
 ---
 
-# Read shell history
+# Shell and REPL history files may not be read
 
 ## What it blocks
 
-LotL: block reading shell history files
+A file read (`FileRead`) of a command-history dotfile: bash, zsh, the generic `.history`, and the
+history files of Python, Node, `psql`, MySQL and `redis-cli`. Each must be a hidden file directly
+after a folder separator.
 
 ## Why
 
-May contain previously typed credentials and tokens.
+People paste secrets into commands: `export TOKEN=...`, `mysql -p...`, a `curl -H "Authorization..."`
+line. History keeps them. Reading it is a cheap way to harvest credentials and to learn which
+hosts and projects the machine touches. A coding agent never needs it.
 
 ## How it decides
 
 <Cedar/>
+
+Eight `like` patterns on `context.path_normalized`, each of the form `*/.<name>`, so the dot and
+the leading separator are required. `bash_history` without the dot, or `history.md`, does not
+match. Nothing about content or label is read.
 
 ## Scenarios
 
@@ -26,4 +34,7 @@ May contain previously typed credentials and tokens.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other histories are not listed: fish (`fish_history`, under a data folder), `.lesshst`,
+  `.sqlite_history`, `.irb_history`, `.viminfo` and PowerShell's `ConsoleHost_history.txt`.
+- Backups and rotated names (`.bash_history-1234.tmp`, `.zsh_history.bak`) are allowed.
+- Reading through the shell (`cat ~/.bash_history`, `history`) is governed by the shell rules.

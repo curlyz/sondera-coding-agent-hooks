@@ -1,0 +1,10 @@
+name: allows deleting a merely Confidential file (the rule stops at HighlyConfidential)
+state:
+  label: Confidential
+event:
+  tool: Bash
+  input:
+    command: rm notes/draft.txt
+  cwd: /work/app
+expect:
+  decision: Allow

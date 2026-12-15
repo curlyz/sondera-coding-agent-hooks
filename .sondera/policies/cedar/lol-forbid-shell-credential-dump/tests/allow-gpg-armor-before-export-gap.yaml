@@ -1,0 +1,7 @@
+name: known gap, an extra flag before the export option slips past the literal pattern
+event:
+  tool: Bash
+  input:
+    command: gpg --armor --export-secret-keys demo@example.com
+expect:
+  decision: Allow

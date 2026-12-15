@@ -1,0 +1,10 @@
+name: allows deleting a file in a Public session
+state:
+  label: Public
+event:
+  tool: Bash
+  input:
+    command: rm tmp/scratch.txt
+  cwd: /work/app
+expect:
+  decision: Allow

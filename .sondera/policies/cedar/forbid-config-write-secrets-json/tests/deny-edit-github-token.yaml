@@ -1,0 +1,12 @@
+name: denies an edit that adds a GitHub token to a JSON config
+# Fake token split with a YAML line continuation (see deny-write-aws-key.yaml).
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/config/app.json
+    old_string: '"token": ""'
+    new_string: "\"token\": \"ghp_FAKEFAKEFAKE\
+      FAKEFAKEFAKEFAKEFAKE0000\""
+expect:
+  decision: Deny
+  policies: [forbid-config-write-secrets-json]

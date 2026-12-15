@@ -1,0 +1,7 @@
+name: allows reading a JSON Lines file (a different extension)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/data/events.jsonl
+expect:
+  decision: Allow

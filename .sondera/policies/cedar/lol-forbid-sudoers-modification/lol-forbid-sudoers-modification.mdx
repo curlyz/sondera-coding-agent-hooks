@@ -1,24 +1,31 @@
 ---
 id: lol-forbid-sudoers-modification
-title: "Sudoers modification"
+title: "sudoers files may not be modified"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Sudoers modification
+# sudoers files may not be modified
 
 ## What it blocks
 
-LotL: block modification of sudoers files
+A Write or Edit to `/etc/sudoers` or any file in `/etc/sudoers.d/`. Adding a line that grants
+passwordless root, or dropping a new file in the include directory, is denied. A markdown
+guide named `sudoers-guide.md` is allowed.
 
 ## Why
 
-Prevents granting of elevated privileges.
+sudoers decides who may become root. A single added line is a durable, silent privilege
+escalation, so no agent should edit it; changes belong to a human administrator using the
+checked editing tool.
 
 ## How it decides
 
 <Cedar/>
+
+Two `like` patterns on the lower-cased path: the path must end in `etc/sudoers` exactly, or
+contain `etc/sudoers.d/` followed by anything. No content test.
 
 ## Scenarios
 
@@ -26,4 +33,8 @@ Prevents granting of elevated privileges.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Neighbouring files such as `/etc/sudoers.bak` or `/etc/sudoers~` do not match; the exact file
+  and the `.d` directory only. A scenario documents the backup case.
+- Other privilege changes (setuid bits, group membership, polkit rules, `doas.conf`) are not
+  covered here.
+- Shell redirection into the file is outside this rule.

@@ -1,0 +1,7 @@
+name: allows listing volumes
+event:
+  tool: Bash
+  input:
+    command: docker volume ls
+expect:
+  decision: Allow

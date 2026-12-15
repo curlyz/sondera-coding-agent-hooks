@@ -24,8 +24,8 @@ use std::sync::Arc;
 
 /// One policy directory that fed the policy set, with a content hash.
 ///
-/// Reserved: the trace carries an empty list until config resolution reports
-/// the directories it merged.
+/// The `.sondera` directories the repo cascade merged for the event, each with
+/// the cascade's digest (a hash over the applied `repo.toml` files).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ConfigRef {
     pub dir: String,
@@ -67,7 +67,7 @@ pub struct MatcherModel {
     pub reason: String,
 }
 
-/// Output of the `matchers` stage. Empty until matchers are wired in.
+/// Output of the `matchers` stage: matcher ids that matched, and model verdicts.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct MatchersStage {
     pub matched: Vec<String>,
@@ -198,6 +198,7 @@ impl CedarPolicyHarness {
                 data_model: None,
                 policy_model: None,
                 pinned_label: None,
+                wiring: self.wiring.sandbox(),
             },
             _storage: storage,
         })
@@ -244,6 +245,19 @@ impl CedarPolicyHarness {
 }
 
 impl ExplainSession {
+    /// Answer model matchers from `stub` instead of failing them. For
+    /// scenarios; the production engine never does this.
+    pub fn use_stub_models(&mut self, stub: sondera_matchers::StubModelProvider) {
+        self.harness.wiring.use_stub(stub);
+    }
+
+    /// Resolve the repo `.sondera` cascade from `dir` instead of from each
+    /// event's own path, so a scenario's pinned paths stay as authored while
+    /// its repo config comes from a temp directory.
+    pub fn anchor_repo_at(&mut self, dir: std::path::PathBuf) {
+        self.harness.wiring.anchor_at(dir);
+    }
+
     /// Explain `event` against the sandbox.
     ///
     /// `label` pins the sensitivity label the classifier would otherwise
@@ -264,25 +278,28 @@ impl ExplainSession {
         let mut capture = Capture::on();
         let request = harness.build_request_captured(event, &mut capture).await?;
         let entities = harness.store.entities(None).await?;
-        let response = harness
-            .authorizer
-            .is_authorized(&request, &harness.policy_set, &entities);
-        let adjudicated = harness.response_to_adjudicated(&response);
+        let decided = harness.decide(&request, &entities, capture.gathered.repo.as_ref());
+        let adjudicated = decided.adjudicated;
 
         let context = capture
             .context
             .context("request built without a captured context")?;
-        let determining: Vec<String> = response
-            .diagnostics()
-            .reason()
-            .map(ToString::to_string)
-            .collect();
-        let policies = per_policy(
+        let determining = decided.determining;
+        let mut policies = per_policy(
             &harness.authorizer,
             &harness.policy_set,
             &request,
             &entities,
         );
+        if let Some(overlay) = &decided.overlay {
+            policies.extend(per_policy(
+                &harness.authorizer,
+                overlay.policy_set(),
+                &request,
+                &entities,
+            ));
+            policies.sort_by(|a, b| a.id.cmp(&b.id));
+        }
         let event_json = serde_json::to_value(event)?;
 
         let stages = vec![
@@ -292,7 +309,7 @@ impl ExplainSession {
                 "Signature scan",
                 signature_stage(capture.signature.as_ref()),
             )?,
-            stage("matchers", "Matchers", MatchersStage::default())?,
+            stage("matchers", "Matchers", capture.gathered.stage())?,
             stage(
                 "label",
                 "Sensitivity label",
@@ -314,7 +331,7 @@ impl ExplainSession {
 
         Ok(Trace {
             event: event_json,
-            configs: Vec::new(),
+            configs: capture.gathered.configs(),
             stages,
             decision: adjudicated.decision,
             mode: format!("{:?}", harness.mode),

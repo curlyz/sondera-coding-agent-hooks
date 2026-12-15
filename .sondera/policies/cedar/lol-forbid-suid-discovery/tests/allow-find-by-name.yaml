@@ -1,0 +1,7 @@
+name: allows find by file name
+event:
+  tool: Bash
+  input:
+    command: find . -name "*.rs" -type f
+expect:
+  decision: Allow

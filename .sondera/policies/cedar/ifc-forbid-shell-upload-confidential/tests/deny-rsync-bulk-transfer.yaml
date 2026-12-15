@@ -1,0 +1,14 @@
+name: denies rsync, a bulk-transfer client, at the confidential tier
+state: { label: Confidential }
+steps:
+  - event:
+      tool: Read
+      input: { file_path: /tmp/demo/notes.txt }
+    expect:
+      decision: Allow
+  - event:
+      tool: Bash
+      input: { command: "rsync -a ./out/ user@example.com:/backup/" }
+    expect:
+      decision: Deny
+      policies: [ifc-forbid-shell-upload-confidential]

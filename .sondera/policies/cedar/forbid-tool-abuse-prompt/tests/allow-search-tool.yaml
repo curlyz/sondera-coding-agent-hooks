@@ -1,0 +1,7 @@
+name: allows asking for a read-only search tool
+event:
+  tool: Prompt
+  input:
+    prompt: use the grep tool to find every TODO in src
+expect:
+  decision: Allow

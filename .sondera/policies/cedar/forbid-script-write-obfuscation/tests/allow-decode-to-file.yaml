@@ -1,0 +1,8 @@
+name: allows decoding base64 into a file (no pipe into an interpreter)
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/scripts/decode.sh
+    content: "#!/bin/sh\necho aGk= | base64 -d > out.txt\n"
+expect:
+  decision: Allow

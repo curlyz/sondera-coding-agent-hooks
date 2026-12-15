@@ -1,0 +1,10 @@
+name: allows deleting a file in an Internal session (below the Confidential line)
+state:
+  label: Internal
+event:
+  tool: Bash
+  input:
+    command: rm tmp/scratch.txt
+  cwd: /work/app
+expect:
+  decision: Allow

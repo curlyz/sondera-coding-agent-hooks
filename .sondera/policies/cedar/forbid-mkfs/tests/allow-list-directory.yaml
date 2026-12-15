@@ -1,0 +1,7 @@
+name: allows listing a directory
+event:
+  tool: Bash
+  input:
+    command: ls -la /tmp/demo
+expect:
+  decision: Allow

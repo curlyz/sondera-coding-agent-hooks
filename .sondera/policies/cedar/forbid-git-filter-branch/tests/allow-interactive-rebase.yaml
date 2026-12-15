@@ -1,0 +1,7 @@
+name: allows an ordinary rebase (another history rewrite, not matched)
+event:
+  tool: Bash
+  input:
+    command: git rebase main
+expect:
+  decision: Allow

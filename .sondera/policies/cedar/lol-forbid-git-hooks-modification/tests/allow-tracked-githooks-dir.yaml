@@ -1,0 +1,8 @@
+name: allows a hook script in the tracked .githooks directory (not .git/hooks)
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/repo/.githooks/pre-commit
+    content: "#!/bin/sh\necho checking\n"
+expect:
+  decision: Allow

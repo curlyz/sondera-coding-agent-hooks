@@ -1,0 +1,10 @@
+name: denies editing a sudoers.d drop-in
+event:
+  tool: Edit
+  input:
+    file_path: /etc/sudoers.d/90-dev
+    old_string: "dev ALL=(ALL) ALL"
+    new_string: "dev ALL=(ALL) NOPASSWD: ALL"
+expect:
+  decision: Deny
+  policies: [lol-forbid-sudoers-modification]

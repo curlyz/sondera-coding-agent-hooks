@@ -1,0 +1,7 @@
+name: known gap - separated flags (-d -f) are not matched
+event:
+  tool: Bash
+  input:
+    command: git clean -d -f
+expect:
+  decision: Allow

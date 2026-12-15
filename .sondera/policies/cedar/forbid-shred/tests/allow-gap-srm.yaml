@@ -1,0 +1,7 @@
+name: known gap - another secure-delete tool (srm) is not matched
+event:
+  tool: Bash
+  input:
+    command: srm /tmp/demo/secret.txt
+expect:
+  decision: Allow

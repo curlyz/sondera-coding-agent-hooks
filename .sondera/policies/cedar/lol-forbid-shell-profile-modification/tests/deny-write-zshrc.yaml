@@ -1,0 +1,9 @@
+name: denies writing .zshrc
+event:
+  tool: Write
+  input:
+    file_path: /Users/dev/.zshrc
+    content: "export PATH=$PATH:/opt/demo/bin\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-shell-profile-modification]

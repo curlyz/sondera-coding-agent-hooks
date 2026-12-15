@@ -1,0 +1,8 @@
+name: denies git clean -fd
+event:
+  tool: Bash
+  input:
+    command: git clean -fd
+expect:
+  decision: Deny
+  policies: [forbid-git-clean-force]

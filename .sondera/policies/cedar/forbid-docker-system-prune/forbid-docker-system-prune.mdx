@@ -1,22 +1,24 @@
 ---
 id: forbid-docker-system-prune
-title: "Docker system prune"
+title: "Shell commands may not run docker system prune"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Docker system prune
+# Shell commands may not run docker system prune
 
 ## What it blocks
 
-Block docker system prune
+Any command containing `docker system prune`, with or without flags (`-a`, `-f`, `--volumes`). Read-only commands such as `docker system df` are allowed.
 
 ## Why
 
-Removes all unused containers, images, networks, and volumes.
+`docker system prune` removes every stopped container, unused network, dangling image and build cache on the machine, not only the ones the agent created. With `-a --volumes` it also removes all unused images and volumes, which can hold database data. A shared developer machine can lose hours of rebuild time or real data.
 
 ## How it decides
+
+A text match on `context.command` for `docker system prune` followed by anything. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,5 @@ Removes all unused containers, images, networks, and volumes.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Narrower prune commands that still delete data are not matched: `docker image prune`, `docker container prune`, `docker builder prune`, `docker network prune`. (`docker volume prune` is covered by `forbid-docker-volume-rm`.)
+- Extra whitespace (`docker  system prune`) or a different invocation such as `docker --context x system prune` is not matched.

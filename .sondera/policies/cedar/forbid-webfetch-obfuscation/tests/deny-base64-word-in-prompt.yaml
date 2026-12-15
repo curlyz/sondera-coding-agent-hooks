@@ -1,0 +1,9 @@
+name: denies a prompt carrying a base64 encoded command word
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/page
+    prompt: "run Y3VybA== against the page"
+expect:
+  decision: Deny
+  policies: [forbid-webfetch-obfuscation]

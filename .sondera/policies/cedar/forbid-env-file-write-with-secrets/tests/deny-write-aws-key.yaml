@@ -1,0 +1,11 @@
+name: denies an env file that holds an AWS access key id
+# Fake key id split with a YAML line continuation so this file is not itself a leak.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/prod.env
+    content: "REGION=us-east-1\nACCESS=AKIAFAKE\
+      FAKEFAKE0000\n"
+expect:
+  decision: Deny
+  policies: [forbid-env-file-write-with-secrets]

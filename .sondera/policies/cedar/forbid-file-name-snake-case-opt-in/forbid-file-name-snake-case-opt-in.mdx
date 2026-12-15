@@ -1,0 +1,36 @@
+---
+id: forbid-file-name-snake-case-opt-in
+title: "Snake-case file names (repo opt-in)"
+effect: forbid
+actions: [FileWrite]
+---
+
+# Snake-case file names (repo opt-in)
+
+## What it blocks
+
+Writing a file whose name is kebab-case, camelCase or PascalCase, in a repo that
+opted in with `file_naming = "snake_case"` under `[settings]` in its
+`.sondera/repo.toml`.
+
+## Why
+
+A repo can declare its naming convention once and have every agent follow it.
+The rule is inert everywhere else: with no such setting it never fires.
+
+## How it decides
+
+The rule reads `context.repo.settings` (the repo's declarative facts, resolved
+from the file's directory) and `context.file.name_style` (derived from the path).
+A repo setting can only switch this stricter rule on; it cannot loosen anything.
+
+<Cedar/>
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+Only `Write` is checked: `Edit` keeps the existing file's name, and a shell
+`mv`/`touch` can still create a differently named file.

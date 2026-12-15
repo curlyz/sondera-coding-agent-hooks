@@ -1,0 +1,8 @@
+name: allows a kebab-case file when the repo sets only an unrelated fact
+config:
+  settings: ["file_naming=kebab-case"]
+event:
+  tool: Write
+  input: { file_path: /workspace/src/my-file.ts, content: "export {};" }
+expect:
+  decision: Allow

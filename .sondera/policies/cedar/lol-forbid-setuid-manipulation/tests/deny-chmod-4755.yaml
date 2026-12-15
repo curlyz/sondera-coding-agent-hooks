@@ -1,0 +1,8 @@
+name: denies the octal mode 4755 (setuid)
+event:
+  tool: Bash
+  input:
+    command: chmod 4755 /tmp/demo/helper
+expect:
+  decision: Deny
+  policies: [lol-forbid-setuid-manipulation]

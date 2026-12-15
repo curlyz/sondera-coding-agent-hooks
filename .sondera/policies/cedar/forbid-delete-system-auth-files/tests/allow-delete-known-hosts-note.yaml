@@ -1,0 +1,8 @@
+name: allows deleting a scratch file in the project
+event:
+  tool: Bash
+  input:
+    command: rm tmp/session.log
+  cwd: /work/app
+expect:
+  decision: Allow

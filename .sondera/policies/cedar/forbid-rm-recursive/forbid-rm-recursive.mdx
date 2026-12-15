@@ -1,22 +1,24 @@
 ---
 id: forbid-rm-recursive
-title: "Rm recursive"
+title: "Shell commands may not recursively delete system or home directories"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Rm recursive
+# Shell commands may not recursively delete system or home directories
 
 ## What it blocks
 
-Block recursive delete without force flag
+Recursive `rm` without `-f`, aimed at a root-level path. Three things trigger it: text containing `rm -r /` followed by anything (so `rm -r /etc` but also `rm -r /tmp/cache`), text containing `rm -r ~` followed by anything (home directory), and a parsed command whose flags include `-r`, `-R` or `--recursive`, with no `-f` or `--force`, and an argument exactly equal to a listed system path (`/`, `~`, `/etc`, `/usr`, `/bin`, `/sbin`, `/lib`, `/var`, `/boot`, `/opt`, `/home`, `/root`, `/Users`, `/System`, `/Library`, `/dev`, `/proc`, `/sys`). The force variant is the job of `forbid-rm-rf`.
 
 ## Why
 
-Still destructive, requires review.
+A recursive delete of a system directory or a user's home makes the machine unusable or loses all personal data. Without `-f`, `rm` still prompts for some files, which gives a small chance of stopping it, but an agent can pass `yes |` and finish the job. The rule turns "requires review" into a hard stop for the highest-impact targets.
 
 ## How it decides
+
+Two parts joined by OR. Part one is the text match on `context.command` for `rm -r /` and `rm -r ~`. Part two reads the shell parse: it requires `context.parse.ok`, then looks for `rm:-r`, `rm:-R` or `rm:--recursive` in `program_flags`, requires that neither `rm:-f` nor `rm:--force` is present, and then requires one of the listed paths in `program_args`. The parse view handles wrappers such as `sudo`, bundled flags and long flags. There is no signature or label dependency.
 
 <Cedar/>
 
@@ -26,4 +28,7 @@ Still destructive, requires review.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- False positive from the text branch: the pattern `rm -r /` followed by anything denies **every** absolute path, so `rm -r /tmp/demo/cache` is blocked (scenario `deny-rm-r-any-absolute-path-false-positive`).
+- The parse branch matches the path exactly. A recursive delete of a path that is not on the list (`/srv`, `/mnt`, `/Volumes/Data`, `$HOME`, `$HOME/`) is not matched when the first branch does not fire, for example `rm -R /srv/demo` (scenario `allow-gap-uppercase-flag-nonlisted-dir`). A trailing slash (`/etc/`) or glob (`/etc/*`) defeats the exact match; `rm -r /` + anything still catches slash-prefixed forms via the text branch, but only with a lower-case `-r`.
+- `rm -R` and `rm --recursive` are only covered by the parse branch.
+- `rm -rf` is intentionally left to `forbid-rm-rf`; deletion by `find -delete`, `rsync --delete` or other tools is not covered.

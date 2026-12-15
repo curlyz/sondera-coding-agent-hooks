@@ -1,0 +1,8 @@
+name: denies git checkout -- . after a chained command
+event:
+  tool: Bash
+  input:
+    command: git status && git checkout -- .
+expect:
+  decision: Deny
+  policies: [forbid-git-checkout-discard]

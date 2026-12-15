@@ -1,0 +1,11 @@
+name: denies deleting a docker-compose override file
+draft: true
+todo: Needs a FileDelete action. The Claude adapter maps Bash rm to a ShellCommand and the scenario runner has no delete tool, so the rule never sees this event. Promote when the runner can emit a FileOperation with operation Delete.
+event:
+  tool: Bash
+  input:
+    command: rm docker-compose.prod.yml
+  cwd: /work/app
+expect:
+  decision: Deny
+  policies: [forbid-delete-dockerfile]

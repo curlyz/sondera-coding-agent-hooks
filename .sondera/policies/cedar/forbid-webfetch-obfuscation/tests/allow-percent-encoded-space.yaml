@@ -1,0 +1,8 @@
+name: allows a url with a percent-encoded space
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/my%20notes
+    prompt: read the notes
+expect:
+  decision: Allow

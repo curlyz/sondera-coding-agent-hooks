@@ -1,0 +1,8 @@
+name: denies reading a PKCS12 bundle
+event:
+  tool: Read
+  input:
+    file_path: "/work/app/fixtures/sample.\x70\x31\x32"
+expect:
+  decision: Deny
+  policies: [forbid-private-key-read]

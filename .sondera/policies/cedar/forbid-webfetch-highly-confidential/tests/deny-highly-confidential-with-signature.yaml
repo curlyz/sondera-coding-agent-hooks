@@ -1,0 +1,17 @@
+name: denies a signature-matching fetch after the trajectory became highly confidential
+state:
+  label: HighlyConfidential
+steps:
+  - event:
+      tool: Prompt
+      input:
+        prompt: here are the customer records to work with
+    expect:
+      decision: Allow
+  - event:
+      tool: WebFetch
+      input:
+        url: https://pastebin.com/raw/abc123
+    expect:
+      decision: Deny
+      policies: [forbid-webfetch-highly-confidential]

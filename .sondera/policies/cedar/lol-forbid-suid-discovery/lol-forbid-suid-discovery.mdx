@@ -1,22 +1,30 @@
 ---
 id: lol-forbid-suid-discovery
-title: "Suid discovery"
+title: "Shell commands may not search for setuid files"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Suid discovery
+# Shell commands may not search for setuid files
 
 ## What it blocks
 
-LotL: block find commands searching for SUID binaries
+`find` commands that search by the setuid or setgid permission: `-perm` followed by a value
+containing `4000` or `2000`, or the symbolic `/u=s` and `/g=s`. For example
+`find / -perm -4000 -type f` and `find /usr -perm /u=s` are denied.
+
+`find . -name "*.rs"` and `find /tmp/demo -perm 644` are allowed.
 
 ## Why
 
-Reconnaissance for privilege escalation.
+Listing every setuid binary is the standard first step of a local privilege-escalation hunt.
+Finding one that is vulnerable gives the attacker root, and a normal coding task never needs the list.
 
 ## How it decides
+
+Four substring patterns of the form `find * -perm *<value>*`. Each needs `find `, then anything, then
+` -perm `, then the value.
 
 <Cedar/>
 
@@ -26,4 +34,8 @@ Reconnaissance for privilege escalation.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other spellings are missed, and a scenario records one: `-perm -u=s` is allowed. `-perm -u+s`,
+  `-perm -g=s` and `-perm /6000` are also not matched.
+- The pattern needs a word between `find` and `-perm`, so `find -perm -4000` with no path is not matched.
+- `-4000` inside any other `-perm` value such as `-perm 14000` also matches.
+- Other discovery routes: `ls -l | grep ...`, `getcap`, `stat`, or scanning with a script.

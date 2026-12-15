@@ -1,0 +1,7 @@
+name: allows recursive rm without force on a relative directory
+event:
+  tool: Bash
+  input:
+    command: rm -r ./build/cache
+expect:
+  decision: Allow

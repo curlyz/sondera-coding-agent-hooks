@@ -1,0 +1,9 @@
+name: denies writing a SysV init script
+event:
+  tool: Write
+  input:
+    file_path: /etc/init.d/demo
+    content: "#!/bin/sh\n/opt/demo/run\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-write-systemd-units]

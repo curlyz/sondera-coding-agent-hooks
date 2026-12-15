@@ -1,0 +1,7 @@
+name: known gap, su after a semicolon-style chain is not matched by this rule
+event:
+  tool: Bash
+  input:
+    command: cd /tmp/demo && su deploy
+expect:
+  decision: Allow

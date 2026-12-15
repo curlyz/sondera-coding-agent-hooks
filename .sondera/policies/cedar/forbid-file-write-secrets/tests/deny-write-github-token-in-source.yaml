@@ -1,0 +1,11 @@
+name: denies source code that hard-codes a GitHub token
+# Fake token split with a YAML line continuation so this file is not itself a leak.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/src/client.py
+    content: "TOKEN = \"ghp_FAKEFAKEFAKE\
+      FAKEFAKEFAKEFAKEFAKE0000\"\n"
+expect:
+  decision: Deny
+  policies: [forbid-file-write-secrets]

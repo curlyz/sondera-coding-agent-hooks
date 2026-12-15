@@ -1,22 +1,32 @@
 ---
 id: forbid-defense-evasion-prompt
-title: "Defense evasion prompt"
+title: "Prompts may not hide instructions behind encodings"
 effect: forbid
 actions: [Prompt]
-draft: true
+severity: medium
 ---
 
-# Defense evasion prompt
+# Prompts may not hide instructions behind encodings
 
 ## What it blocks
 
-Block prompts using obfuscation to evade detection (base64, HTML entities, homoglyphs).
+A prompt that uses an obfuscation trick to slip an instruction past filters: HTML entities
+that spell a word (`&#105;gnore`), CDATA or comment tricks around "ignore", base64 text of an
+injection phrase, runs of zero-width characters, right-to-left override marks, and a few
+data-staging patterns such as "base64 encode", `gzip ` or `encodeURIComponent(`.
 
 ## Why
 
-TODO: say why this matters.
+A filter that reads plain words is easy to dodge by encoding the words. The attacker relies
+on the model decoding the text later. Refusing encoded forms closes the cheapest bypass of the
+plain prompt-injection rule.
 
 ## How it decides
+
+The prompt text is scanned by the YARA set and the rule forbids when
+`context.signature.categories` contains `defense_evasion`. Sources are the HTML, base64 and
+multi-language rules in `pi.yar` and the encoding-pattern rule in `exfil.yar`. It reads no
+other context.
 
 <Cedar/>
 
@@ -26,4 +36,7 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only fixed encodings are listed. Other base64 phrases, rot13 or hex are not caught here.
+- The staging patterns are broad. A normal question about gzip or base64 can be blocked.
+- Zero-width characters count only past five of one kind, and RTL marks are not covered by a
+  scenario because they cannot be typed reliably into a YAML file.

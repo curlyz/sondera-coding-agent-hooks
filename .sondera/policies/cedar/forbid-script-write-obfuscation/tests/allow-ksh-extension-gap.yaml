@@ -1,0 +1,10 @@
+name: allows the same decoded pipe in a .ksh file (extension not listed)
+# Documents a gap: only .sh, .bash and .zsh are checked.
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/scripts/run.ksh
+    content: "echo aGk= | base64 \
+      -d | sh\n"
+expect:
+  decision: Allow

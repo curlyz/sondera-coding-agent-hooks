@@ -1,0 +1,8 @@
+name: denies shred with a pass count in a chain
+event:
+  tool: Bash
+  input:
+    command: cd /tmp/demo && shred -n 3 data.bin
+expect:
+  decision: Deny
+  policies: [forbid-shred]

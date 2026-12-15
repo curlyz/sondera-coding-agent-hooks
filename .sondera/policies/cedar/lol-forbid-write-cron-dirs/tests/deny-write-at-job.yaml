@@ -1,0 +1,9 @@
+name: denies writing an at job under /var/at
+event:
+  tool: Write
+  input:
+    file_path: /var/at/jobs/job1
+    content: "echo hi\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-write-cron-dirs]

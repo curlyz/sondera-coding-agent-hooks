@@ -1,0 +1,8 @@
+name: allows a project doc about systemd
+event:
+  tool: Write
+  input:
+    file_path: /home/dev/project/docs/systemd-notes.md
+    content: "Units are managed by the platform team."
+expect:
+  decision: Allow

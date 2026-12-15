@@ -1,0 +1,9 @@
+name: denies writing a file under /etc/audit
+event:
+  tool: Write
+  input:
+    file_path: /etc/audit/auditd.conf
+    content: "log_file = /dev/null\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-audit-tampering]

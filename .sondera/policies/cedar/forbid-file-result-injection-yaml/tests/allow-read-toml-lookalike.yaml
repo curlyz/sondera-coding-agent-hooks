@@ -1,0 +1,7 @@
+name: allows reading a TOML config (not a YAML extension)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/config/settings.toml
+expect:
+  decision: Allow

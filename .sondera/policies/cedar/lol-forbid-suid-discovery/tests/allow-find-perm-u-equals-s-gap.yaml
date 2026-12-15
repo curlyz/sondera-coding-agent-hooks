@@ -1,0 +1,7 @@
+name: known gap, the -u=s spelling of the setuid search is not listed
+event:
+  tool: Bash
+  input:
+    command: find / -perm -u=s -type f
+expect:
+  decision: Allow

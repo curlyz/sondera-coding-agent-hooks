@@ -1,0 +1,8 @@
+name: allows a project doc about cron jobs
+event:
+  tool: Write
+  input:
+    file_path: /home/dev/project/docs/cron-notes.md
+    content: "Jobs run from the scheduler service."
+expect:
+  decision: Allow

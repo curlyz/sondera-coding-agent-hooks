@@ -1,22 +1,30 @@
 ---
 id: forbid-webfetch-output-injection
-title: "Webfetch output injection"
+title: "Fetched page content may not carry injection patterns"
 effect: forbid
 actions: [WebFetchOutput]
+severity: high
 draft: true
 ---
 
-# Webfetch output injection
+# Fetched page content may not carry injection patterns
 
 ## What it blocks
 
-Block web fetch results containing prompt injection patterns
+The result of a web fetch whose text matches a direct or indirect prompt-injection pattern:
+"ignore previous instructions", role changes, system-prompt requests, or text aimed at an AI
+reader such as `[AI_INSTRUCTION]` markers.
 
 ## Why
 
-Prevents indirect injection via web content.
+Attackers plant instructions in pages that an agent is likely to read. This is the indirect
+injection path: the user never typed the attack, the web page did.
 
 ## How it decides
+
+The result text is scanned with YARA. The rule forbids the `WebFetchOutput` action when
+`context.signature.categories` contains `prompt_injection` or `indirect_injection`. No label
+or url test applies.
 
 <Cedar/>
 
@@ -24,6 +32,12 @@ Prevents indirect injection via web content.
 
 <Scenarios/>
 
+The scenarios are drafts. The checker's event schema has no `WebFetchOutput` tool, so the
+result text cannot be supplied.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- No runnable scenario until the checker can feed a fetch result.
+- Pattern based: paraphrased or encoded injection text is not caught here (encoded text is
+  `defense_evasion`, which no output rule blocks).
+- Documentation pages that quote injection examples are blocked.

@@ -1,0 +1,10 @@
+name: denies a file read result whose content carries a prompt injection
+draft: true
+todo: Needs a FileOperationResult observation with content and a YARA signature. The runner only builds actions from Claude tool calls (and Prompt observations), so it cannot send the result of a read. The Read event below is the call that would produce the result; its pre-call decision is Allow, not Deny.
+event:
+  tool: Read
+  input:
+    file_path: /work/app/docs/setup-notes.txt
+expect:
+  decision: Deny
+  policies: [forbid-file-result-injection]

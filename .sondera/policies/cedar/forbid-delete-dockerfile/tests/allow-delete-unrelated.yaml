@@ -1,0 +1,8 @@
+name: allows deleting an ordinary source file
+event:
+  tool: Bash
+  input:
+    command: rm src/old-helper.ts
+  cwd: /work/app
+expect:
+  decision: Allow

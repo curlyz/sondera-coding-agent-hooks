@@ -1,0 +1,7 @@
+name: allows the lower-case truncate utility on a non-log file
+event:
+  tool: Bash
+  input:
+    command: truncate -s 0 /tmp/demo/data.bin
+expect:
+  decision: Allow

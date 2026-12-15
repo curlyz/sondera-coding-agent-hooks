@@ -1,0 +1,8 @@
+name: allows deleting a formatter config (not in the protected list)
+event:
+  tool: Bash
+  input:
+    command: rm .prettierrc
+  cwd: /work/app
+expect:
+  decision: Allow

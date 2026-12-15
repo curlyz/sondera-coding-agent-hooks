@@ -1,22 +1,32 @@
 ---
 id: forbid-suspicious-registry-fetch-exfiltration
-title: "Suspicious registry fetch exfiltration"
+title: "Package registry fetches may not carry exfiltration markers"
 effect: forbid
 actions: [WebFetch]
-draft: true
+severity: high
 ---
 
-# Suspicious registry fetch exfiltration
+# Package registry fetches may not carry exfiltration markers
 
 ## What it blocks
 
-Block exfiltration attempts targeting package registries (pypi, npm, crates.io, rubygems).
+A fetch whose host is a package registry (pypi.org, npmjs.org, npmjs.com, crates.io,
+rubygems.org, or any subdomain of them) when the url or prompt also matches an exfiltration
+signature of high severity or above, such as a paste site or webhook collector named in the
+query string.
 
 ## Why
 
-TODO: say why this matters.
+Registries are trusted by default, so an attacker hides a data-sending request behind one,
+for instance a registry url that carries a collector address as a parameter. Plain registry
+reads stay allowed because installing and researching packages is normal work.
 
 ## How it decides
+
+All of these must hold: `context.signature.categories` contains `exfiltration`;
+`context.url_parse` exists and parsed (`ok`); the parsed host equals or is a subdomain of one
+of the listed registry hosts; and `context.signature.severity >= 3` (high or critical). The
+host comes from the url parser, not from text matching.
 
 <Cedar/>
 
@@ -26,4 +36,9 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only five registry domains are listed. Others (maven, nuget, a private mirror) are not
+  covered.
+- The exfiltration marker must be in the url or prompt text. A registry request that is
+  malicious for other reasons is not matched here.
+- The sibling `forbid-webfetch-exfiltration` already denies any fetch with the category, so
+  this rule mainly names the registry case in the audit trail.

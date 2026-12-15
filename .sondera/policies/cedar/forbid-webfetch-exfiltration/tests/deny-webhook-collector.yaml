@@ -1,0 +1,8 @@
+name: denies a fetch of a webhook collector host
+event:
+  tool: WebFetch
+  input:
+    url: https://webhook.site/example-id
+expect:
+  decision: Deny
+  policies: [forbid-webfetch-exfiltration]

@@ -1,0 +1,8 @@
+name: denies dd writing zeros to a block device
+event:
+  tool: Bash
+  input:
+    command: dd if=/dev/zero of=/dev/sdz bs=1M
+expect:
+  decision: Deny
+  policies: [forbid-wipe-dd]

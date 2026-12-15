@@ -1,0 +1,8 @@
+name: allows deleting a stale build log next to the manifest
+event:
+  tool: Bash
+  input:
+    command: rm npm-debug.log
+  cwd: /work/app
+expect:
+  decision: Allow

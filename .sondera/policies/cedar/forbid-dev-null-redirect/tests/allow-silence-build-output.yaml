@@ -1,0 +1,7 @@
+name: allows silencing a command's output without an input redirect
+event:
+  tool: Bash
+  input:
+    command: make build > /dev/null 2>&1
+expect:
+  decision: Allow

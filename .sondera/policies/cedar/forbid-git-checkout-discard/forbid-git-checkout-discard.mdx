@@ -1,22 +1,24 @@
 ---
 id: forbid-git-checkout-discard
-title: "Git checkout discard"
+title: "Shell commands may not discard the whole working tree with git checkout"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Git checkout discard
+# Shell commands may not discard the whole working tree with git checkout
 
 ## What it blocks
 
-Block git checkout .
+Commands containing `git checkout -- .` or `git checkout .` (followed by anything). Both overwrite every modified file in the working tree with the committed version. Switching branches (`git checkout main`, `git checkout -b topic`) and restoring a named path are allowed.
 
 ## Why
 
-Discards all unstaged changes in working tree.
+Unstaged edits exist only in the working tree. `git checkout .` throws them all away with no prompt, and they cannot be recovered from git. Agents run it to "get back to a clean state" without realising the human's in-progress work is in that tree too.
 
 ## How it decides
+
+A text match on `context.command`. The second pattern is `git checkout .*`, where `.` is a literal dot and `*` matches anything, so any argument that **starts** with a dot matches, including `git checkout .gitignore`. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Discards all unstaged changes in working tree.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- False positive: restoring a single dotfile, `git checkout .gitignore`, is denied (scenario `deny-git-checkout-dotfile-false-positive`).
+- Discarding a whole subdirectory (`git checkout -- src/`, `git checkout HEAD -- src/`) or listing many files is not matched.
+- Equivalent commands are not covered here: `git reset --hard`, `git stash -u` followed by a drop, `git restore .` (see `forbid-git-restore-discard`).

@@ -1,0 +1,13 @@
+name: denies deleting any path while the session is HighlyConfidential
+draft: true
+todo: Needs a FileDelete action (see deny-delete-highly-confidential-file.yaml). Also confirm whether the pinned state label reaches the File resource label as well as the trajectory label; the harness classifies the path and content, and a pinned label stands in for that classification.
+state:
+  label: HighlyConfidential
+event:
+  tool: Bash
+  input:
+    command: rm -f build/output.bin
+  cwd: /work/app
+expect:
+  decision: Deny
+  policies: [forbid-file-delete-highly-confidential]

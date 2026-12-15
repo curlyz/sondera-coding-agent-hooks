@@ -1,0 +1,8 @@
+name: allows deleting a neighbouring dotfile that is not .gitignore
+event:
+  tool: Bash
+  input:
+    command: rm .prettierignore
+  cwd: /work/app
+expect:
+  decision: Allow

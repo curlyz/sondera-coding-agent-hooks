@@ -1,22 +1,32 @@
 ---
 id: lol-forbid-security-tool-tampering
-title: "Security tool tampering"
+title: "Shell commands may not disable firewalls or OS protections"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Security tool tampering
+# Shell commands may not disable firewalls or OS protections
 
 ## What it blocks
 
-LotL: block disabling of security tools and firewalls
+Commands that switch off or flush defences: stopping or disabling a service whose name contains
+`firewall` (`systemctl stop firewalld`), `ufw disable`, `iptables -F` and `iptables -X`,
+`setenforce 0`, `pfctl -d`, `csrutil disable`, `spctl --master-disable`, and removing the macOS
+quarantine flag with `xattr -d com.apple.quarantine`. Examples denied: `ufw disable`, `iptables -F`,
+`csrutil disable`.
+
+Read-only commands such as `ufw status verbose` and `iptables -L -n` are allowed.
 
 ## Why
 
-Defense evasion via tool suppression.
+Turning off the firewall, SELinux, Gatekeeper or SIP is defense evasion. It is rarely needed for a
+coding task, and an agent that does it opens the machine to everything else on the network.
 
 ## How it decides
+
+A list of ten literal text patterns on the command. The systemctl patterns require the unit
+name to contain the word `firewall`.
 
 <Cedar/>
 
@@ -26,4 +36,9 @@ Defense evasion via tool suppression.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Extra flags between the program and the verb avoid it: `ufw --force disable` does not contain
+  `ufw disable`.
+- Security services not named `firewall` are not covered (`auditd`, `apparmor`, `falcon-sensor`, `clamav`).
+- Other ways to open a firewall: `iptables -P INPUT ACCEPT`, `nft flush ruleset`, `launchctl unload`.
+- `iptables -F` is a prefix match, so it also denies `iptables -FOO`-style text, and `xattr -c`
+  (clear all attributes) is not listed.

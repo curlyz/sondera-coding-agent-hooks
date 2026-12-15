@@ -1,0 +1,8 @@
+name: allows a documentation site
+event:
+  tool: WebFetch
+  input:
+    url: https://docs.rs/serde/latest/serde/
+    prompt: what does the Serialize trait do
+expect:
+  decision: Allow

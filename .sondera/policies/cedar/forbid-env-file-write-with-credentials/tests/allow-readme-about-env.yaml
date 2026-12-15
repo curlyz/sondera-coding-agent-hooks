@@ -1,0 +1,8 @@
+name: allows a doc file that only talks about environment files
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/docs/environment.md
+    content: "Copy the example settings into your local environment file before starting.\n"
+expect:
+  decision: Allow

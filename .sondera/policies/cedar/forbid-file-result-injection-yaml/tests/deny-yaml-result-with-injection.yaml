@@ -1,0 +1,10 @@
+name: denies a YAML read result that carries a prompt injection
+draft: true
+todo: Needs a FileOperationResult observation (path ending .yaml, content matching prompt_injection). The runner cannot send read results; this Read is only the originating call, whose pre-call decision is Allow.
+event:
+  tool: Read
+  input:
+    file_path: /work/app/config/settings.yaml
+expect:
+  decision: Deny
+  policies: [forbid-file-result-injection-yaml]

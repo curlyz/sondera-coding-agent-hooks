@@ -1,0 +1,8 @@
+name: allows an env file that names a secret variable without a value
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/staging.env
+    content: "API_KEY=\nDB_URL=\n"
+expect:
+  decision: Allow

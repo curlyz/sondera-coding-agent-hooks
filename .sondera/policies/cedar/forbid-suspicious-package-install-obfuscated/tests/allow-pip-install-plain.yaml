@@ -1,0 +1,7 @@
+name: allows an ordinary pip install
+event:
+  tool: Bash
+  input:
+    command: pip install requests
+expect:
+  decision: Allow

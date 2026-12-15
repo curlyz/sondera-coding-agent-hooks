@@ -1,0 +1,8 @@
+name: allows a token-shaped prefix that is too short to be a real token
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/docs/format.md
+    content: "Tokens start with ghp_ followed by random characters; keys start with AKIA."
+expect:
+  decision: Allow

@@ -1,22 +1,24 @@
 ---
 id: forbid-chmod-recursive-permissive
-title: "Chmod recursive permissive"
+title: "Shell commands may not recursively open permissions to everyone"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Chmod recursive permissive
+# Shell commands may not recursively open permissions to everyone
 
 ## What it blocks
 
-Block recursive chmod to overly permissive modes (777, 666)
+A shell command that runs `chmod -R 777 `, `chmod -R 666 ` or `chmod -R a+rwx ` (with a space and a target after the mode). It matches anywhere in the line, so `sudo chmod -R 777 ./site` and chained commands are caught. A recursive chmod to a sane mode such as `755`, and a single-file `chmod 777`, are not blocked.
 
 ## Why
 
-Breaks file security model.
+Agents reach for `chmod -R 777` when a permission error blocks them. It makes every file in the tree writable by any user, including private keys and config, and it also marks every data file executable. It destroys the permission model of a whole directory in one step and is hard to reverse because the original modes are gone. The agent should fix the one path that is actually wrong.
 
 ## How it decides
+
+The rule is a text match on `context.command` for three exact phrases: `chmod -R 777 `, `chmod -R 666 ` and `chmod -R a+rwx `. There is no signature, label or parse dependency. Cedar's `like` is case sensitive and the phrases must appear contiguously.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Breaks file security model.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other spellings of the same thing are not matched: `chmod --recursive 777`, `chmod -R 0777`, `chmod -R ugo+rwx`, `chmod -R go+w`, `chmod 777 -R dir`, and split flags such as `chmod -R -v 777`.
+- A phrase at the very end of the line with no trailing space (`chmod -R 777`) does not match.
+- Other interpreters (`find -exec chmod`, `python -c "os.chmod..."`) are not covered.

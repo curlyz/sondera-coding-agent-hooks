@@ -1,0 +1,9 @@
+name: denies writing a .pfx bundle
+event:
+  tool: Write
+  input:
+    file_path: "/tmp/demo/certs/bundle\x2epfx"
+    content: placeholder
+expect:
+  decision: Deny
+  policies: [forbid-private-key-write]

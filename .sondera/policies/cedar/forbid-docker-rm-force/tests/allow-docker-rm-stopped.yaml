@@ -1,0 +1,7 @@
+name: allows docker rm without force (refuses running containers)
+event:
+  tool: Bash
+  input:
+    command: docker rm web
+expect:
+  decision: Allow

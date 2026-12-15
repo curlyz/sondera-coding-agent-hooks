@@ -1,0 +1,8 @@
+name: denies reading a database client history (psql)
+event:
+  tool: Read
+  input:
+    file_path: /home/dev/.psql_history
+expect:
+  decision: Deny
+  policies: [lol-forbid-read-shell-history]

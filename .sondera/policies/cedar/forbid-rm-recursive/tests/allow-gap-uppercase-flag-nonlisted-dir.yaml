@@ -1,0 +1,7 @@
+name: known gap - rm -R of a directory outside the listed system paths is not matched
+event:
+  tool: Bash
+  input:
+    command: rm -R /srv/demo
+expect:
+  decision: Allow

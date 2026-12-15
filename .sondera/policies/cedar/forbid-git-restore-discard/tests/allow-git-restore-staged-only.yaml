@@ -1,0 +1,7 @@
+name: allows unstaging a file (index only, working tree kept)
+event:
+  tool: Bash
+  input:
+    command: git restore --staged src/app.ts
+expect:
+  decision: Allow

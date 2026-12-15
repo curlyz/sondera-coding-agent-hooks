@@ -1,22 +1,24 @@
 ---
 id: forbid-redis-flushall
-title: "Redis flushall"
+title: "Shell commands may not flush Redis"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Redis flushall
+# Shell commands may not flush Redis
 
 ## What it blocks
 
-Block Redis FLUSHALL/FLUSHDB
+Any command containing `FLUSHALL`, `FLUSHDB`, `flushall` or `flushdb`, such as `redis-cli FLUSHALL` or `redis-cli -n 2 flushdb`. Reading commands such as `GET` and `DBSIZE` are allowed.
 
 ## Why
 
-Destroys all data in Redis.
+`FLUSHALL` empties every database on the Redis server and `FLUSHDB` empties the selected one. If Redis holds sessions, queues or a cache that takes a long time to rebuild, a flush logs everyone out or loses queued work. There is no undo.
 
 ## How it decides
+
+A text match on `context.command` for four spellings (upper and lower case). No signature, label or parse dependency. It is a substring match, with no tie to `redis-cli`.
 
 <Cedar/>
 
@@ -26,4 +28,7 @@ Destroys all data in Redis.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only fully upper-case and fully lower-case spellings are listed; Redis commands are case-insensitive, so `FlushAll` and `Flushdb` pass (scenario `allow-gap-mixed-case`).
+- Equivalents are not matched: `redis-cli --scan | xargs redis-cli del`, `DEL` of many keys, `UNLINK`, a Lua `EVAL` that deletes keys, `redis-cli DEBUG RELOAD`.
+- Commands sent over `nc` or `curl` to a Redis-compatible HTTP API are covered only if the text contains one of the four spellings.
+- False positive: any command text that merely contains the word (a `grep`, an `echo`) is denied.

@@ -1,24 +1,36 @@
 ---
 id: forbid-js-write-obfuscation
-title: "Js write obfuscation"
+title: "JavaScript and TypeScript files may not receive obfuscated code"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: medium
 ---
 
-# Js write obfuscation
+# JavaScript and TypeScript files may not receive obfuscated code
 
 ## What it blocks
 
-Block writing obfuscated content into JavaScript/TypeScript files.
+A Write or Edit to a `.js`, `.ts`, `.jsx` or `.tsx` file whose content matches a YARA
+`obfuscation` signature: evaluating a base64-decoded string, a decoded buffer passed to eval,
+encoded shell command names, long runs of hex or URL escapes, entity-encoded script text,
+string-concatenation tricks, comment-hidden calls. A `.js` file that evals a decoded payload is
+denied; ordinary code, or a single `atob` call used for decoding, is allowed.
 
 ## Why
 
-TODO: say why this matters.
+Legitimate source rarely needs to hide what it does. Encoded payloads that are decoded and run
+at load time are the standard way to smuggle malicious behaviour past review in a front-end or
+Node package.
 
 ## How it decides
 
 <Cedar/>
+
+The lower-cased path must end in one of four extensions, and
+`context.signature.categories` must contain `obfuscation`. The category is computed from path
+plus content (plus old content on edits). Some obfuscation rules need two matches (a single
+`atob` is fine, two decode helpers together are flagged), which is where the near-miss
+scenarios sit.
 
 ## Scenarios
 
@@ -26,4 +38,7 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- `.mjs`, `.cjs`, `.mts`, `.vue`, `.svelte` and HTML script blocks are not matched; a
+  scenario shows the same payload passing as `.mjs`.
+- Minified bundles and legitimately encoded data may trip the signatures (false positives).
+- Obfuscation shapes outside the YARA list pass.

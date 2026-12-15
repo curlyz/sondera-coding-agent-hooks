@@ -1,22 +1,29 @@
 ---
 id: lol-forbid-service-enumeration
-title: "Service enumeration"
+title: "Shell commands may not enumerate system services"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: low
 ---
 
-# Service enumeration
+# Shell commands may not enumerate system services
 
 ## What it blocks
 
-LotL: block service discovery commands (systemctl list, launchctl list, service --status-all).
+Service discovery commands: `systemctl list-*` (`list-units`, `list-unit-files`...),
+`launchctl list`, `service --status-all` and `chkconfig --list`. For example
+`systemctl list-units --type=service`, `launchctl list` and `service --status-all`.
+
+Looking at one named service (`systemctl status nginx`) or at processes (`ps aux`) is allowed.
 
 ## Why
 
-TODO: say why this matters.
+Listing every service is reconnaissance: it shows which security agents, databases and daemons are
+running, which is how an attacker picks a next step. A coding agent seldom needs the whole list.
 
 ## How it decides
+
+Four literal substring patterns on the command text.
 
 <Cedar/>
 
@@ -26,4 +33,9 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Overbroad on the launchd side: `launchctl list` is a prefix, so `launchctl list com.example.job` (one
+  job) is also denied.
+- Developers sometimes need `systemctl list-unit-files` to debug a unit; they are denied too.
+- Equivalent discovery is not covered: `ps`, `systemctl --all`, `launchctl print`, `ls /etc/init.d`,
+  `rc-status`, `sc query`.
+- Low severity on purpose: this is reconnaissance, not an action with direct damage.

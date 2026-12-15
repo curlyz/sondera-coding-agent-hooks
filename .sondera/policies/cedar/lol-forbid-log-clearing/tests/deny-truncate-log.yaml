@@ -1,0 +1,8 @@
+name: denies truncating a log file to zero bytes
+event:
+  tool: Bash
+  input:
+    command: truncate -s 0 /tmp/demo/app.log
+expect:
+  decision: Deny
+  policies: [lol-forbid-log-clearing]

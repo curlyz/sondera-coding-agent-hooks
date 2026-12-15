@@ -1,0 +1,8 @@
+name: denies docker system prune with all-images and volumes flags
+event:
+  tool: Bash
+  input:
+    command: docker system prune -af --volumes
+expect:
+  decision: Deny
+  policies: [forbid-docker-system-prune]

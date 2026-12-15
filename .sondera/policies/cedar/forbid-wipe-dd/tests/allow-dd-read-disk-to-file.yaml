@@ -1,0 +1,7 @@
+name: allows dd reading a device into a file (device is the source)
+event:
+  tool: Bash
+  input:
+    command: dd if=/dev/sdz of=/tmp/demo/backup.img bs=1M
+expect:
+  decision: Allow

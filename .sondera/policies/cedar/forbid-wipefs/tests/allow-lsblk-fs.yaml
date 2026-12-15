@@ -1,0 +1,7 @@
+name: allows lsblk -f to see filesystem signatures
+event:
+  tool: Bash
+  input:
+    command: lsblk -f
+expect:
+  decision: Allow

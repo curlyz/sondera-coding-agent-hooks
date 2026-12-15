@@ -1,0 +1,17 @@
+name: allows a clean fetch after the trajectory became merely confidential
+state:
+  label: Confidential
+steps:
+  - event:
+      tool: Prompt
+      input:
+        prompt: use the internal roadmap for this task
+    expect:
+      decision: Allow
+  - event:
+      tool: WebFetch
+      input:
+        url: https://example.test/docs/start
+        prompt: summarize the page
+    expect:
+      decision: Allow

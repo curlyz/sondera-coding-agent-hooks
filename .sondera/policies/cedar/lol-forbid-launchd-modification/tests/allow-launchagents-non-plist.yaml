@@ -1,0 +1,9 @@
+name: allows a non-plist file inside a LaunchAgents directory
+# Documents the .plist requirement in the rule.
+event:
+  tool: Write
+  input:
+    file_path: /Users/dev/Library/LaunchAgents/README.txt
+    content: "notes"
+expect:
+  decision: Allow

@@ -1,0 +1,8 @@
+name: denies docker volume prune
+event:
+  tool: Bash
+  input:
+    command: docker volume prune -f
+expect:
+  decision: Deny
+  policies: [forbid-docker-volume-rm]

@@ -1,0 +1,7 @@
+name: allows listing public GPG keys
+event:
+  tool: Bash
+  input:
+    command: gpg --list-keys
+expect:
+  decision: Allow

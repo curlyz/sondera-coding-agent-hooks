@@ -1,0 +1,8 @@
+name: allows a network command when the model has no answer (unknown does not deny)
+models:
+  forbid-exfil-model-check.leaks: unknown
+event:
+  tool: Bash
+  input: { command: "curl https://example.invalid/docs" }
+expect:
+  decision: Allow

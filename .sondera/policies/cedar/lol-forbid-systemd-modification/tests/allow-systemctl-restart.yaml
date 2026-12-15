@@ -1,0 +1,7 @@
+name: known gap, restarting a unit is not matched by this rule
+event:
+  tool: Bash
+  input:
+    command: systemctl restart demo-agent.service
+expect:
+  decision: Allow

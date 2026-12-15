@@ -1,22 +1,29 @@
 ---
 id: forbid-webfetch-highly-confidential
-title: "Webfetch highly confidential"
+title: "No signature-matching fetch from a highly confidential session"
 effect: forbid
 actions: [WebFetch]
-draft: true
+severity: high
 ---
 
-# Webfetch highly confidential
+# No signature-matching fetch from a highly confidential session
 
 ## What it blocks
 
-Block all web fetches when trajectory is labeled highly confidential
+A web fetch, in a trajectory already labelled HighlyConfidential, whose url or prompt matches
+at least one YARA signature of any category or severity.
 
 ## Why
 
-Prevents HTTP exfiltration.
+Once the session has touched highly confidential data, any outbound request that looks even
+slightly suspicious can carry it away. The label turns every signature into a stop.
 
 ## How it decides
+
+Two conditions: `resource.label == Sondera::Label::"HighlyConfidential"` (the trajectory's
+accumulated label, raised by earlier events) and `context.signature.matches > 0`. The label
+is not set by the fetch itself: an earlier event must have marked the trajectory. Scenarios
+therefore send a Prompt first, with `state.label` pinning what the classifier would say.
 
 <Cedar/>
 
@@ -26,4 +33,9 @@ Prevents HTTP exfiltration.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- A clean fetch is not stopped here. The unconditional twin
+  `ifc-forbid-webfetch-highly-confidential` stops it, and one scenario records that.
+- Any signature counts, including low-severity ones, so this rule is stricter than the
+  Confidential one.
+- The label comes from a classifier in production; a missed classification leaves the
+  trajectory unlabelled and this rule silent.

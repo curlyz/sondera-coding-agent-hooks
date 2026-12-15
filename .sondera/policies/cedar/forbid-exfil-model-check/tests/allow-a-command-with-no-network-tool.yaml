@@ -1,0 +1,8 @@
+name: allows a command with no network tool and never asks the model
+models:
+  forbid-exfil-model-check.leaks: yes
+event:
+  tool: Bash
+  input: { command: "ls -la /workspace" }
+expect:
+  decision: Allow

@@ -1,0 +1,38 @@
+---
+id: forbid-exfil-model-check
+title: "Exfiltration check (model-assisted)"
+effect: forbid
+actions: [ShellCommand]
+---
+
+# Exfiltration check (model-assisted)
+
+## What it blocks
+
+A network command (`curl`, `wget`, `scp`, a pipe into `nc`) that a model judges
+to ship local files or secrets to a remote host.
+
+## Why
+
+Whether `curl` is harmless or an exfiltration depends on what it sends, which a
+pattern cannot tell.
+
+## How it decides
+
+The glob matcher `network-tool` runs first; only when it matches does the model
+matcher `leaks` get asked (`only_if`). Cedar sees the answer as
+`forbid-exfil-model-check.leaks=yes|no|unknown` in `context.model.verdicts`. The
+rule denies on `yes` only. A model verdict can only tighten: it appears inside a
+`forbid`, never a `permit`, and a missing provider yields `unknown`, which does
+not deny.
+
+<Cedar/>
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+With guardrails off or the provider down the verdict is `unknown` and the rule
+does not fire; set `on_error: fail_closed` in `rule.yaml` to deny instead.

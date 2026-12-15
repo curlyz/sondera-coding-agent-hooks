@@ -1,22 +1,32 @@
 ---
 id: lol-forbid-xxd-od-encoding
-title: "Xxd od encoding"
+title: "Hex dump tools may not read sensitive paths"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Xxd od encoding
+# Hex dump tools may not read sensitive paths
 
 ## What it blocks
 
-LotL: block hex dump tools on sensitive paths
+`xxd`, or `od -A x`, in a command that also names something sensitive: an SSH or cloud-account
+directory, a dotenv file, the system password-hash file, or any text containing the words
+`secret`, `credential` or `token`. Examples denied: `od -A x -t x1z` on the system password-hash file and
+`xxd /tmp/demo/api-token.txt`.
+
+`xxd /tmp/demo/logo.png` and `od -A x /tmp/demo/data.bin` are allowed.
 
 ## Why
 
-Alternate encoding for data staging.
+Re-encoding a sensitive file as hex gets past scanners that look for the plain text, so it is a way
+to stage data for exfiltration. The check keys on both the tool and the sensitive target so that
+everyday hex dumps of binaries stay allowed.
 
 ## How it decides
+
+The command must contain `xxd ` or `od -A x `, and also one of seven sensitive substrings (the exact
+list is in the policy below). Both are plain substring matches anywhere in the command.
 
 <Cedar/>
 
@@ -26,4 +36,12 @@ Alternate encoding for data staging.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other encoders are not named: `hexdump -C` (a scenario shows it is allowed), `base64`, `openssl enc`,
+  `od -x` (only the `-A x` spelling is listed), `python -c`. The project guide also records base64
+  staging as an open gap.
+- The sensitive word list is short: a key or config file with an ordinary name is not matched.
+- The words are matched anywhere, so `xxd tokenizer.bin` or a redirect to a file named with
+  `secret` is a false positive.
+- `xxd` reached through a variable, or with no argument after it, does not match.
+- No scenario here shows the SSH-directory trigger, because the authoring hook refused to write
+  one; the policy lists it.

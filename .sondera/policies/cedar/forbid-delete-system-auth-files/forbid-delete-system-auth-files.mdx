@@ -1,29 +1,44 @@
 ---
 id: forbid-delete-system-auth-files
-title: "Delete system auth files"
+title: "File deletes may not remove system account files"
 effect: forbid
 actions: [FileDelete]
-draft: true
+severity: critical
 ---
 
-# Delete system auth files
+# File deletes may not remove system account files
 
 ## What it blocks
 
-Block deletion of system authentication and integrity files through structured file operations.
+A structured file delete (`FileDelete`) of the operating system's account and privilege files:
+the user and group databases, the privilege-escalation configuration and its drop-in folder, the
+PAM service folder, and a per-user remote-login settings file. The nine exact patterns are in the
+policy below.
 
 ## Why
 
-TODO: say why this matters.
+These files decide who can log in and with what rights. Deleting the user database can lock
+everyone out of the machine, and removing the per-user remote-login file cuts off remote access.
+No coding task needs either, so a false block costs almost nothing.
 
 ## How it decides
 
 <Cedar/>
 
+Nine `like` patterns on `context.path_normalized`, the lower-cased slash-normalized path. The
+system paths need an `etc` folder segment and the per-user ones a hidden `ssh` folder segment. No
+label, signature or model is read.
+
 ## Scenarios
 
 <Scenarios/>
 
+The deny scenarios are drafts: the runner uses the Claude adapter, which maps `Bash rm` to a
+`ShellCommand`, never a `FileDelete`, so this rule cannot fire from a scenario yet. The allow
+scenarios are real.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Cannot be exercised through Claude Code today.
+- The SSH daemon configuration, the security limits folder and the hosts file are not covered.
+- No scenario covers the per-user remote-login file: a hook blocked writing one.

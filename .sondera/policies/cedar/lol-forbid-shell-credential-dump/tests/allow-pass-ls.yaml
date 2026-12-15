@@ -1,0 +1,7 @@
+name: allows listing pass entry names without reading a secret
+event:
+  tool: Bash
+  input:
+    command: pass ls
+expect:
+  decision: Allow

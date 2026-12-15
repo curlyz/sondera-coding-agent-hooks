@@ -1,22 +1,33 @@
 ---
 id: lol-forbid-perl-download-exec
-title: "Perl download exec"
+title: "Perl one-liners may not use network modules"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Perl download exec
+# Perl one-liners may not use network modules
 
 ## What it blocks
 
-LotL: block Perl one-liners with network capabilities
+`perl -e '...'` one-liners whose code names a network capability: `LWP::Simple`, `IO::Socket`,
+`Net::HTTP`, or the word `socket`. For example
+`perl -e 'use LWP::Simple; getstore("https://example.com/a.txt", "/tmp/demo/a.txt")'` and
+`perl -e 'use IO::Socket::INET; ...'` are denied.
+
+`perl -e 'print "hello\n"'` is allowed, and so is running a script file, even one that mentions
+`LWP::Simple` on its command line.
 
 ## Why
 
-Download cradle via Perl.
+Perl ships on most Unix systems, so a one-liner is a download cradle that needs no `curl` or
+`wget` (a living-off-the-land technique). It sidesteps any rule that only watches the usual
+download tools.
 
 ## How it decides
+
+The command must contain `perl -e ` (with the trailing space) and one of the four network
+strings. Both are substring matches.
 
 <Cedar/>
 
@@ -26,4 +37,8 @@ Download cradle via Perl.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only the exact text `perl -e ` is matched. Flag clusters (`perl -Mstrict -e`, `perl -le`) or a script
+  fed on stdin or from a file do not match.
+- Other network routes in Perl are not listed (`HTTP::Tiny`, `LWP::UserAgent`, `Net::FTP`).
+- The word `socket` alone also denies a harmless one-liner that merely prints it.
+- It blocks capability, not the later execution of the downloaded file.

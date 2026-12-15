@@ -1,0 +1,8 @@
+name: denies pip install carrying a base64-encoded curl token
+event:
+  tool: Bash
+  input:
+    command: pip install foo && echo Y3VybA== | base64 -d
+expect:
+  decision: Deny
+  policies: [forbid-suspicious-package-install-obfuscated]

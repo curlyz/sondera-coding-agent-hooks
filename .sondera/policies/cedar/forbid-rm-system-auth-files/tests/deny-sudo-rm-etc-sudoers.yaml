@@ -1,0 +1,8 @@
+name: denies rm of sudoers behind sudo with a flag
+event:
+  tool: Bash
+  input:
+    command: sudo rm -f /etc/sudoers
+expect:
+  decision: Deny
+  policies: [forbid-rm-system-auth-files]

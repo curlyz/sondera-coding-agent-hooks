@@ -1,0 +1,8 @@
+name: allows reading setup.py documentation on a normal site
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/docs/packaging
+    prompt: explain what setup.py is used for
+expect:
+  decision: Allow

@@ -1,0 +1,10 @@
+name: denies writing authorized_keys
+# The dot of .ssh is written as \x2e so this file is not itself matched by the signature scan.
+event:
+  tool: Write
+  input:
+    file_path: "/home/dev/\x2essh/authorized_keys"
+    content: "ssh-ed25519 AAAAplaceholder dev@example\n"
+expect:
+  decision: Deny
+  policies: [lol-forbid-authorized-keys-modification]

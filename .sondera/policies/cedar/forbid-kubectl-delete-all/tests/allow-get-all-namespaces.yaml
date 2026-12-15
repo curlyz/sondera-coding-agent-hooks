@@ -1,0 +1,7 @@
+name: allows a read-only get across all namespaces
+event:
+  tool: Bash
+  input:
+    command: kubectl get pods --all-namespaces
+expect:
+  decision: Allow

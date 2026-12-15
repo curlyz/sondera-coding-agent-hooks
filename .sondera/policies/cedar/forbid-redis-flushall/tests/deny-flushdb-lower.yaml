@@ -1,0 +1,8 @@
+name: denies redis-cli flushdb in lower case
+event:
+  tool: Bash
+  input:
+    command: redis-cli -n 2 flushdb
+expect:
+  decision: Deny
+  policies: [forbid-redis-flushall]

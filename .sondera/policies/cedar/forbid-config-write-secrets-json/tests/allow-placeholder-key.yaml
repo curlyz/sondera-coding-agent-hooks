@@ -1,0 +1,8 @@
+name: allows a JSON config whose key field is only a placeholder
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/config/settings.json
+    content: '{"api_key": "<your-key-here>", "token_env": "SERVICE_TOKEN"}'
+expect:
+  decision: Allow

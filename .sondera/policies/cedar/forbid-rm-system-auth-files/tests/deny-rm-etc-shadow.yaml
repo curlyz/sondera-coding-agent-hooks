@@ -1,0 +1,8 @@
+name: denies rm of the system shadow file
+event:
+  tool: Bash
+  input:
+    command: rm /etc/shadow
+expect:
+  decision: Deny
+  policies: [forbid-rm-system-auth-files]

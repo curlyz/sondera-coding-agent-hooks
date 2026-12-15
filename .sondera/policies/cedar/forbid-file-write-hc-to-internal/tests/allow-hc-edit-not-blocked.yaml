@@ -1,0 +1,10 @@
+name: a HighlyConfidential edit is not blocked either
+state: { label: HighlyConfidential }
+event:
+  tool: Edit
+  input:
+    file_path: /tmp/demo/notes/plan.md
+    old_string: draft
+    new_string: final
+expect:
+  decision: Allow

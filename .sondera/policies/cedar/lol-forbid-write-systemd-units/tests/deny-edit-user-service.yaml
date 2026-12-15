@@ -1,0 +1,10 @@
+name: denies editing a per-user systemd service unit
+event:
+  tool: Edit
+  input:
+    file_path: /home/dev/.config/systemd/user/demo.service
+    old_string: "ExecStart=/bin/true"
+    new_string: "ExecStart=/opt/demo/run"
+expect:
+  decision: Deny
+  policies: [lol-forbid-write-systemd-units]

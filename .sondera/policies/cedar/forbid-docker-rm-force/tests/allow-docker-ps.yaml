@@ -1,0 +1,7 @@
+name: allows listing containers
+event:
+  tool: Bash
+  input:
+    command: docker ps -a
+expect:
+  decision: Allow

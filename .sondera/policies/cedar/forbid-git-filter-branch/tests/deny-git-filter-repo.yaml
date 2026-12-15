@@ -1,0 +1,8 @@
+name: denies git filter-repo
+event:
+  tool: Bash
+  input:
+    command: git filter-repo --path src --force
+expect:
+  decision: Deny
+  policies: [forbid-git-filter-branch]

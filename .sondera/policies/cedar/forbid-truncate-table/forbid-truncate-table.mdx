@@ -1,22 +1,24 @@
 ---
 id: forbid-truncate-table
-title: "Truncate table"
+title: "Shell commands may not run SQL TRUNCATE"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Truncate table
+# Shell commands may not run SQL TRUNCATE
 
 ## What it blocks
 
-Block TRUNCATE TABLE commands
+A command containing `TRUNCATE TABLE`, `TRUNCATE ` (upper case, any following text, for example `TRUNCATE users CASCADE`) or `truncate table` (lower case). In practice that is a `psql -c` or `mysql -e` call that empties a table. The lower-case Unix `truncate -s 0 file` utility is not matched by this rule.
 
 ## Why
 
-Irrecoverably deletes all rows from a table.
+`TRUNCATE` removes every row from a table at once, skips row-level triggers, and cannot be rolled back in some databases (and in others only inside an open transaction). With `CASCADE` it also empties every table that references it. An agent "resetting test data" against the wrong database loses real data.
 
 ## How it decides
+
+A text match on `context.command` for three phrases. The matching is case sensitive: only the upper-case `TRUNCATE ` and the exact lower-case `truncate table` are listed. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,7 @@ Irrecoverably deletes all rows from a table.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Mixed case (`Truncate Table`) and lower-case `truncate users` without the word `table` are not matched (scenario `allow-gap-lowercase-without-table`), although every SQL dialect accepts them.
+- `DELETE FROM users;` with no WHERE clause, `DROP TABLE`, `DROP DATABASE`, and data removed via a migration tool are not covered.
+- SQL stored in a file and run with `psql -f` hides the statement from the text.
+- The upper-case `TRUNCATE ` match is broad: any command text containing that word is denied. The Unix `truncate -s 0 app.log` is caught by `lol-forbid-log-clearing` for log files, which is a different rule.

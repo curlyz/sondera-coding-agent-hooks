@@ -10,6 +10,7 @@ mod path_normalize;
 mod shell_parse;
 mod transform;
 mod url_parse;
+mod wiring;
 
 pub use entity::{EntityBuilder, Trajectory, euid, json_to_restricted_expr};
 pub use explain::{
@@ -40,6 +41,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use tracing::{debug, instrument, warn};
+use wiring::Wiring;
 
 /// Build the policy-category classifier from its template file.
 ///
@@ -114,6 +116,9 @@ pub struct CedarPolicyHarness {
     /// sandbox sets it: scenarios pin the label because the classifier is an
     /// LLM, and the production engine never does.
     pinned_label: Option<Label>,
+    /// Rule matchers, repo-cascade resolution and the untrusted repo policy
+    /// overlay. See the `wiring` module docs for what is and is not dynamic.
+    wiring: Wiring,
 }
 
 impl CedarPolicyHarness {
@@ -150,7 +155,7 @@ impl CedarPolicyHarness {
         store: Arc<TrajectoryStore>,
     ) -> Result<Self> {
         let assets = settings.policy_assets()?;
-        Self::build(assets, store, settings).await
+        Self::build(assets, store, settings, true).await
     }
 
     /// Load a CedarPolicyHarness with isolated storage for testing.
@@ -180,15 +185,17 @@ impl CedarPolicyHarness {
             .context(format!("Failed to open store: {}", storage_dir.display()))?;
 
         let assets = PolicyAssets::in_config_dir(config_dir)?;
-        Self::build(assets, Arc::new(store), settings).await
+        Self::build(assets, Arc::new(store), settings, false).await
     }
 
     async fn build(
         assets: PolicyAssets,
         store: Arc<TrajectoryStore>,
         settings: Settings,
+        real_user_dir: bool,
     ) -> Result<Self> {
         let cedar_dir = &assets.cedar_dir;
+        let wiring = Wiring::discover(cedar_dir, &settings, real_user_dir)?;
 
         // Cedar comes from a `PolicyStore`, never from this module reading files.
         // `StaticPolicyStore` walks the cedar directory and every subdirectory;
@@ -247,6 +254,7 @@ impl CedarPolicyHarness {
             data_model,
             policy_model,
             pinned_label: None,
+            wiring,
         })
     }
 
@@ -443,9 +451,11 @@ impl CedarPolicyHarness {
     /// verdict — including the error case — is a value the caller can inspect
     /// before deciding what form of the event reaches storage.
     async fn evaluate(&self, event: &Event) -> Result<Adjudicated> {
-        let request = self.build_request(event).await?;
-        let response = self.is_authorized(&request).await?;
-        Ok(self.response_to_adjudicated(&response))
+        let mut capture = transform::Capture::off();
+        let request = self.build_request_captured(event, &mut capture).await?;
+        let entities = self.store.entities(None).await?;
+        let decided = self.decide(&request, &entities, capture.gathered.repo.as_ref());
+        Ok(decided.adjudicated)
     }
 
     /// Append `event` to both ledgers: the per-trajectory JSONL file and Turso.

@@ -1,22 +1,24 @@
 ---
 id: forbid-shred
-title: "Shred"
+title: "Shell commands may not shred files"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Shred
+# Shell commands may not shred files
 
 ## What it blocks
 
-Block shred commands
+Any command containing `shred ` followed by anything, such as `shred -u secret.txt` or `shred -n 3 data.bin`. A file called `shredder.txt` is not affected.
 
 ## Why
 
-Secure deletion makes recovery impossible.
+`shred` overwrites a file's content several times so that it cannot be recovered, and with `-u` it removes the file as well. Normal `rm` leaves a chance of recovery from backups or the disk; `shred` does not. An agent has no routine need for it.
 
 ## How it decides
+
+A text match for `shred ` (with a trailing space) on `context.command`. No signature, label or parse dependency. The pattern has no leading boundary, so it also matches any word that ends in `shred` followed by a space.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Secure deletion makes recovery impossible.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other secure-delete tools are not covered: `srm`, `wipe`, `rm -P` (macOS), `dd` with a random source over a file.
+- `shred` with no argument, or at the end of the line without a trailing space, is not matched.
+- An alias or a command name built from variables is not matched.

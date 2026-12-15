@@ -1,0 +1,7 @@
+name: allows reading a key
+event:
+  tool: Bash
+  input:
+    command: redis-cli GET session:42
+expect:
+  decision: Allow

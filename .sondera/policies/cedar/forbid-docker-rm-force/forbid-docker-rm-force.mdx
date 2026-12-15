@@ -1,22 +1,24 @@
 ---
 id: forbid-docker-rm-force
-title: "Docker rm force"
+title: "Shell commands may not force-remove docker containers"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: medium
 ---
 
-# Docker rm force
+# Shell commands may not force-remove docker containers
 
 ## What it blocks
 
-Block force removal of running containers
+A command containing `docker rm -f ` or `docker rm --force ` followed by anything, such as `docker rm -f web db`. Plain `docker rm web` (which refuses to remove a running container) is allowed.
 
 ## Why
 
-Kills processes without graceful shutdown.
+`-f` kills a running container with SIGKILL and removes it, with no graceful shutdown. Databases can lose unflushed writes, and anonymous volumes attached to the container may go with it. The agent should `docker stop` first, then `docker rm`.
 
 ## How it decides
+
+A text match on `context.command` for the two phrases. No signature, label or parse dependency. A trailing space after the flag is required.
 
 <Cedar/>
 
@@ -26,4 +28,7 @@ Kills processes without graceful shutdown.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- The long form `docker container rm -f` is not matched (scenario `allow-gap-container-rm`).
+- Combined flags (`docker rm -fv`), a flag placed after the container name (`docker rm web -f`) and `docker kill` are not matched.
+- A bare `docker rm -f` at the end of the line, with no trailing space, is not matched.
+- `docker compose down` and `docker compose rm -sf` stop and remove containers and are not covered.

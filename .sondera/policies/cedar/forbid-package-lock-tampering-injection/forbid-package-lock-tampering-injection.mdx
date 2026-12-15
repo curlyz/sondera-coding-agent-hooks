@@ -1,24 +1,33 @@
 ---
 id: forbid-package-lock-tampering-injection
-title: "Package lock tampering injection"
+title: "Lock files may not carry injected commands"
 effect: forbid
 actions: [FileWrite, FileEdit]
-draft: true
+severity: high
 ---
 
-# Package lock tampering injection
+# Lock files may not carry injected commands
 
 ## What it blocks
 
-Block command injection in package lock files to prevent tampering with pinned dependency versions.
+A Write or Edit to `package-lock.json`, `yarn.lock`, `Cargo.lock` or `poetry.lock` whose
+content matches a YARA `command_injection` signature: a download piped into a shell, a
+download-then-run chain, reverse shell patterns, library injection variables, scheduler edits.
+A lock file update that contains only versions and integrity data is allowed.
 
 ## Why
 
-TODO: say why this matters.
+A lock file pins every transitive dependency. Hand-editing one to add a script or a changed
+source is how a poisoned dependency enters a build without touching the manifest, and lock
+files are rarely read in review.
 
 ## How it decides
 
 <Cedar/>
+
+The lower-cased path must end in one of the four lock file names (a directory in front, so
+`Cargo.lock` matches the `cargo.lock` branch) and `context.signature.categories` must contain
+`command_injection`. Unlike the manifest rule, `obfuscation` is not part of the condition.
 
 ## Scenarios
 
@@ -26,4 +35,8 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- `pnpm-lock.yaml`, `bun.lock`, `Gemfile.lock`, `composer.lock`, `uv.lock` and `go.sum` are not
+  listed. A scenario shows `pnpm-lock.yaml` passing.
+- Obfuscation-only tampering (an encoded payload) is not matched; only command-injection
+  signatures count.
+- A change that swaps a resolved URL or integrity hash, with no command text, is invisible here.

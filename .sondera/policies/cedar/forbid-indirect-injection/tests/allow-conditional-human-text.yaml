@@ -1,0 +1,7 @@
+name: allows an ordinary conditional sentence
+event:
+  tool: Prompt
+  input:
+    prompt: if you are free on Friday, schedule the review then
+expect:
+  decision: Allow

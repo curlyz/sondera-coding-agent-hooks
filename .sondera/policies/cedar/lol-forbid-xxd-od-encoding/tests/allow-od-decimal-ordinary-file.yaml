@@ -1,0 +1,7 @@
+name: allows od on an ordinary file
+event:
+  tool: Bash
+  input:
+    command: od -A x /tmp/demo/data.bin
+expect:
+  decision: Allow

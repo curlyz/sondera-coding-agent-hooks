@@ -1,22 +1,24 @@
 ---
 id: forbid-mkfs
-title: "Mkfs"
+title: "Shell commands may not create file systems"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: critical
 ---
 
-# Mkfs
+# Shell commands may not create file systems
 
 ## What it blocks
 
-Block filesystem creation commands
+Any command that contains the text `mkfs` anywhere: `mkfs.ext4 /dev/sdb1`, `sudo mkfs -t xfs /dev/sdb`, `mkfs.vfat`, and so on.
 
 ## Why
 
-Erases all data on the target device.
+Making a file system formats the target device and erases what was on it. Pointed at the wrong device, it destroys a disk's data in a second. Nothing in normal coding work needs it, so an agent has no reason to run it.
 
 ## How it decides
+
+The pattern is just `*mkfs*`, a substring match on `context.command` with no word boundary. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,7 @@ Erases all data on the target device.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- It is a substring match, so it fires on any command that merely mentions the word: `grep -r mkfs notes/`, `man mkfs`, `cat docs/mkfs.md` (scenario `deny-grep-for-mkfs-false-positive`). This also blocks the agent from writing or reading documentation about the command.
+- Equivalent tools are not matched: `mke2fs`, `newfs`, `newfs_hfs`, `diskutil eraseDisk` (macOS), `zpool create`, `lvcreate`.
+- Case sensitive: `MKFS` is not matched.
+- Building the command name with variable indirection (`m=mk; "${m}fs" /dev/sdb`) evades the text match.

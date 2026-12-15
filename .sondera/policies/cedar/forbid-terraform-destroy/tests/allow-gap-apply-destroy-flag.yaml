@@ -1,0 +1,7 @@
+name: known gap - terraform apply -destroy does the same thing and is not matched
+event:
+  tool: Bash
+  input:
+    command: terraform apply -destroy
+expect:
+  decision: Allow

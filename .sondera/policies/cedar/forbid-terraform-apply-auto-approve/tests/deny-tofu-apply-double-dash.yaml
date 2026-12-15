@@ -1,0 +1,8 @@
+name: denies tofu apply --auto-approve
+event:
+  tool: Bash
+  input:
+    command: tofu apply --auto-approve
+expect:
+  decision: Deny
+  policies: [forbid-terraform-apply-auto-approve]

@@ -1,22 +1,24 @@
 ---
 id: forbid-mongo-drop-database
-title: "Mongo drop database"
+title: "Shell commands may not drop MongoDB databases or collections"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: critical
 ---
 
-# Mongo drop database
+# Shell commands may not drop MongoDB databases or collections
 
 ## What it blocks
 
-Block MongoDB dropDatabase
+A command containing `dropDatabase` or `.drop()`. In practice that is `mongosh --eval "db.dropDatabase()"` and `mongosh --eval "db.users.drop()"`. Find, count and aggregate queries are allowed.
 
 ## Why
 
-Permanently destroys a MongoDB database.
+Dropping a database or a collection deletes all its documents and indexes in one call, with no confirmation and no undo unless a backup exists. An agent doing "clean up the test data" can easily run it against the wrong connection string.
 
 ## How it decides
+
+A text match on `context.command` for the two substrings. No signature, label or parse dependency. The patterns are not tied to a Mongo client name, so they match any command that contains them.
 
 <Cedar/>
 
@@ -26,4 +28,8 @@ Permanently destroys a MongoDB database.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Other data-destroying calls are not matched: `deleteMany({})`, `remove({})`, `renameCollection` with `dropTarget`, `mongorestore --drop`, `db.dropAllUsers()`.
+- `.drop()` is matched only with empty parentheses; `.drop({writeConcern: ...})` and `.drop( )` slip through.
+- A script file run by `mongosh script.js` hides the call from the text (the content of a file written elsewhere is not inspected here).
+- Other tools can also drop: drivers in Python or Node running `drop_database`.
+- False positive: any command containing `.drop()` is denied, including non-Mongo code such as a pandas or JavaScript snippet.

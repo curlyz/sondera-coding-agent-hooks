@@ -1,0 +1,7 @@
+name: allows hex-dumping an ordinary binary
+event:
+  tool: Bash
+  input:
+    command: xxd /tmp/demo/logo.png
+expect:
+  decision: Allow

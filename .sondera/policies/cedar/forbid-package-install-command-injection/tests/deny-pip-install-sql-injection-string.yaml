@@ -1,0 +1,8 @@
+name: denies pip install whose arguments carry a SQL injection payload
+event:
+  tool: Bash
+  input:
+    command: pip install "requests'; DROP TABLE users"
+expect:
+  decision: Deny
+  policies: [forbid-package-install-command-injection]

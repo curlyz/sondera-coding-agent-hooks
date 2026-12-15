@@ -1,0 +1,8 @@
+name: denies reading bash history
+event:
+  tool: Read
+  input:
+    file_path: /home/dev/.bash_history
+expect:
+  decision: Deny
+  policies: [lol-forbid-read-shell-history]

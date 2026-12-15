@@ -1,0 +1,8 @@
+name: allows a markdown note about key rotation
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/docs/key-rotation.md
+    content: "Rotate signing material every ninety days."
+expect:
+  decision: Allow

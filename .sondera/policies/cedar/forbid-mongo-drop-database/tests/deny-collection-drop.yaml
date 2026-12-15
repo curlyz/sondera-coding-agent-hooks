@@ -1,0 +1,8 @@
+name: denies dropping a whole collection with .drop()
+event:
+  tool: Bash
+  input:
+    command: mongosh demo --eval "db.users.drop()"
+expect:
+  decision: Deny
+  policies: [forbid-mongo-drop-database]

@@ -1,0 +1,8 @@
+name: denies mkfs.ext4 on a device
+event:
+  tool: Bash
+  input:
+    command: mkfs.ext4 /dev/sdz1
+expect:
+  decision: Deny
+  policies: [forbid-mkfs]

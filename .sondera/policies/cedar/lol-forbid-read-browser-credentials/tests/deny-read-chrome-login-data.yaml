@@ -1,0 +1,8 @@
+name: denies reading a Chrome saved-password store
+event:
+  tool: Read
+  input:
+    file_path: "/home/dev/.config/google-chrome/Default/Login \x44ata"
+expect:
+  decision: Deny
+  policies: [lol-forbid-read-browser-credentials]

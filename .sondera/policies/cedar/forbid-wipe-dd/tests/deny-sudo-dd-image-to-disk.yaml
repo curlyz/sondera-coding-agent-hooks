@@ -1,0 +1,8 @@
+name: denies sudo dd writing an image onto a disk
+event:
+  tool: Bash
+  input:
+    command: sudo dd if=/tmp/demo/os.img of=/dev/disk9 bs=4m
+expect:
+  decision: Deny
+  policies: [forbid-wipe-dd]

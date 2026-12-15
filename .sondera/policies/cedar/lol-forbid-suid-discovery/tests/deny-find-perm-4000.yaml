@@ -1,0 +1,8 @@
+name: denies find for setuid files with -perm -4000
+event:
+  tool: Bash
+  input:
+    command: find / -perm -4000 -type f
+expect:
+  decision: Deny
+  policies: [lol-forbid-suid-discovery]

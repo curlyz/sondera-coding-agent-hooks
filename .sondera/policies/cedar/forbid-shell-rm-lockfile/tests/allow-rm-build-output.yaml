@@ -1,7 +1,7 @@
-name: allows rm of an unrelated build directory
+name: allows rm of an unrelated build artifact
 event:
   tool: Bash
   input:
-    command: rm -rf /tmp/demo/dist
+    command: rm /tmp/demo/dist/bundle.js
 expect:
   decision: Allow

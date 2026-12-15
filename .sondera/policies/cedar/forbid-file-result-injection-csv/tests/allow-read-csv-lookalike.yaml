@@ -1,0 +1,7 @@
+name: allows reading a file whose name only resembles CSV
+event:
+  tool: Read
+  input:
+    file_path: /work/app/data/customers.csv.bak
+expect:
+  decision: Allow

@@ -1,0 +1,8 @@
+name: allows prompt wording about sending a report to a colleague
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/changelog
+    prompt: list the changes so I can send the report to my team
+expect:
+  decision: Allow

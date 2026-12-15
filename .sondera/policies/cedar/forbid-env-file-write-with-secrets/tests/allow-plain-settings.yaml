@@ -1,0 +1,8 @@
+name: allows an env file that holds only non-secret settings
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/prod.env
+    content: "PORT=8080\nLOG_LEVEL=info\nREGION=us-east-1\n"
+expect:
+  decision: Allow

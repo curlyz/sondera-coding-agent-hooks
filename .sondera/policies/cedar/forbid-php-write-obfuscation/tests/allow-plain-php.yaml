@@ -1,0 +1,8 @@
+name: allows ordinary PHP
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/web/index.php
+    content: "<?php echo htmlspecialchars($name); ?>\n"
+expect:
+  decision: Allow

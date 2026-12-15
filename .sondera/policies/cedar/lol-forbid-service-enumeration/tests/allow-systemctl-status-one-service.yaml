@@ -1,0 +1,7 @@
+name: allows checking one named service
+event:
+  tool: Bash
+  input:
+    command: systemctl status nginx
+expect:
+  decision: Allow

@@ -1,0 +1,7 @@
+name: allows touch -c (current time, no create), which sets no chosen timestamp
+event:
+  tool: Bash
+  input:
+    command: touch -c /tmp/demo/maybe.txt
+expect:
+  decision: Allow

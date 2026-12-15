@@ -1,0 +1,7 @@
+name: allows an ordinary command
+event:
+  tool: Bash
+  input:
+    command: git status
+expect:
+  decision: Allow

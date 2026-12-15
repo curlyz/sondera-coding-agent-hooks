@@ -1,0 +1,8 @@
+name: known false positive - any absolute path after rm -r is denied by the text match
+event:
+  tool: Bash
+  input:
+    command: rm -r /tmp/demo/cache
+expect:
+  decision: Deny
+  policies: [forbid-rm-recursive]

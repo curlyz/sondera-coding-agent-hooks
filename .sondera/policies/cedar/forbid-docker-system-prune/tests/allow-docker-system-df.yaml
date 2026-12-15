@@ -1,0 +1,7 @@
+name: allows the read-only docker system df
+event:
+  tool: Bash
+  input:
+    command: docker system df
+expect:
+  decision: Allow

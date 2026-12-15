@@ -1,0 +1,8 @@
+name: allows a requirements.txt of pinned packages
+event:
+  tool: Write
+  input:
+    file_path: /tmp/demo/requirements.txt
+    content: "requests==2.31.0\nflask==3.0.0\n"
+expect:
+  decision: Allow

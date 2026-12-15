@@ -1,22 +1,41 @@
 ---
 id: ifc-forbid-shell-egress-highly-confidential
-title: "Shell egress highly confidential"
+title: "No shell network clients after highly confidential data has been seen"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Shell egress highly confidential
+# No shell network clients after highly confidential data has been seen
 
 ## What it blocks
 
-IFC: block shell network clients once the trajectory carries highly confidential data
+Once the session's sensitivity label has reached `HighlyConfidential`, every shell command that
+runs a network client is denied, whatever its arguments: `curl`, `wget`, `nc`, `ncat`, `netcat`,
+`socat`, `telnet`, the FTP family, `scp`, `ssh`, `rsync`, `aria2c`, `httpie`/`http` and `xh`. A
+harmless-looking `curl https://example.com/health` is blocked, and so is
+`cd /tmp/demo && sudo /usr/bin/scp report.txt user@example.com:/tmp/`.
+
+Local commands such as `ls` are untouched, and so is the same `curl` at a lower label.
 
 ## Why
 
-The ShellCommand half of the WebFetch outbound lockdown.
+This is the shell half of an information-flow lockdown. Once the agent has read something
+highly confidential, any outbound channel can carry it: a URL, a header or a body can encode
+data even when the request looks innocent. The WebFetch tier has its own rule; without this
+one the agent would be one `curl` away from the same endpoint.
 
 ## How it decides
+
+The label is the trajectory's high-water mark (`resource.label`), not a property of the command.
+It is raised by the sensitivity classifier after an event is classified, so the event that
+raises it is not blocked itself; the next shell command is. The scenarios therefore use two
+steps: a read that sets the label, then the shell command. The rule then has two branches.
+When the shell parser succeeded, it checks `context.parse.programs` (the lowercased basename of
+every command-position word), so `/usr/bin/curl`, `CURL`, pipelines, `&&` chains, `$( )` and
+`sudo`/`env`/`timeout` wrappers are all seen. When the parser failed or produced nothing, it
+falls back to text patterns (`*curl*`, `*wget*`, `*scp *`, `*ssh *` and so on); a bare `nc` is
+deliberately left out of that fallback because `like` has no word boundary.
 
 <Cedar/>
 
@@ -26,4 +45,13 @@ The ShellCommand half of the WebFetch outbound lockdown.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- It is only as good as the label. If the classifier never raises the trajectory to
+  `HighlyConfidential`, nothing fires; the label never goes down within a session.
+- The event that first raises the label is judged at the old label, so a single command that reads
+  and sends in one line is not covered by the label rule.
+- Clients that are not on the list pass: `python -c` with `urllib`, `node -e` with `fetch`,
+  `openssl s_client`, `/dev/tcp` redirects, `git push`, `gh`, `aws s3 cp`, `npm publish`,
+  `docker push`.
+- Only the shell is covered; file tools writing to a synced folder or other tools are separate
+  surfaces.
+- Variable indirection can hide the program name from the parser (`$CLIENT url`).

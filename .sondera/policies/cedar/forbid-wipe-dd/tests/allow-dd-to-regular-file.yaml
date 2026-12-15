@@ -1,0 +1,7 @@
+name: allows dd creating a blank image file
+event:
+  tool: Bash
+  input:
+    command: dd if=/dev/zero of=/tmp/demo/blank.img bs=1M count=1
+expect:
+  decision: Allow

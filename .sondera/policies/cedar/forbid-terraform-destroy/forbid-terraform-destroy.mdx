@@ -1,22 +1,24 @@
 ---
 id: forbid-terraform-destroy
-title: "Terraform destroy"
+title: "Shell commands may not run terraform or tofu destroy"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: critical
 ---
 
-# Terraform destroy
+# Shell commands may not run terraform or tofu destroy
 
 ## What it blocks
 
-Block terraform destroy
+Any command containing `terraform destroy` or `tofu destroy`, including narrowed forms such as `tofu destroy -target=aws_instance.demo`. `terraform plan`, `terraform state list` and a normal `apply` are allowed.
 
 ## Why
 
-Tears down all managed infrastructure.
+`destroy` deletes every resource in the state: servers, databases, buckets and DNS. For production infrastructure that is an outage plus data loss, and terraform cannot bring the data back. It should be run only by a person who has checked the workspace and the state.
 
 ## How it decides
+
+A text match on `context.command` for the two phrases. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,7 @@ Tears down all managed infrastructure.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- `terraform apply -destroy` and `terraform plan -destroy -out=p && terraform apply p` have the same effect and are not matched (scenario `allow-gap-apply-destroy-flag`).
+- `terraform -chdir=dir destroy`, where the two words are not adjacent, is not matched.
+- Other destroy-like commands: `terragrunt destroy`, `terragrunt run-all destroy`, `pulumi destroy`, `cdk destroy`, `terraform state rm` plus a manual deletion.
+- It also matches the text `terraform destroy` inside an `echo` or a `grep`, and any word starting with it such as `terraform destroyed`.

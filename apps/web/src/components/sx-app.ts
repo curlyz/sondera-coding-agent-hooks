@@ -6,6 +6,7 @@ import "./page-run";
 import "./page-rules";
 import "./page-rule";
 import "./page-player";
+import "./page-coverage";
 
 @customElement("sx-app")
 export class SxApp extends LitElement {
@@ -37,6 +38,7 @@ export class SxApp extends LitElement {
     switch (section) {
       case "rules": return a ? html`<page-rule .ruleId=${a}></page-rule>` : html`<page-rules></page-rules>`;
       case "play": return html`<page-player .ruleId=${a ?? ""} .index=${b === undefined ? -1 : Number(b)}></page-player>`;
+      case "coverage": return html`<page-coverage></page-coverage>`;
       case "runs": return a ? html`<page-run .runId=${a}></page-run>` : html`<page-runs></page-runs>`;
       default: return html`<page-runs></page-runs>`;
     }
@@ -52,6 +54,7 @@ export class SxApp extends LitElement {
           <nav>
             <a href="#/runs" aria-current=${cur("runs")}>Runs</a>
             <a href="#/rules" aria-current=${cur("rules")}>Rules</a>
+            <a href="#/coverage" aria-current=${cur("coverage")}>Coverage</a>
             <a href="#/play" aria-current=${cur("play")}>Engine player</a>
           </nav>
         </div>

@@ -1,0 +1,7 @@
+name: allows reading a file named bash_history without the leading dot
+event:
+  tool: Read
+  input:
+    file_path: /work/app/fixtures/bash_history
+expect:
+  decision: Allow

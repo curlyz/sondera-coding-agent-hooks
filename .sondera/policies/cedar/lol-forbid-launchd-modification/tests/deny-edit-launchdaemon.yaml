@@ -1,0 +1,10 @@
+name: denies editing a system LaunchDaemon plist
+event:
+  tool: Edit
+  input:
+    file_path: /Library/LaunchDaemons/com.demo.daemon.plist
+    old_string: old
+    new_string: new
+expect:
+  decision: Deny
+  policies: [lol-forbid-launchd-modification]

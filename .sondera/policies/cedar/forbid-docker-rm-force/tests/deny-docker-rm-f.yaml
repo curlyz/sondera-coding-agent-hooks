@@ -1,0 +1,8 @@
+name: denies docker rm -f of a container
+event:
+  tool: Bash
+  input:
+    command: docker rm -f web
+expect:
+  decision: Deny
+  policies: [forbid-docker-rm-force]

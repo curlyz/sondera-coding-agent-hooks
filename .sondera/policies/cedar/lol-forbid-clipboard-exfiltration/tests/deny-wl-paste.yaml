@@ -1,0 +1,8 @@
+name: denies reading the Wayland clipboard with wl-paste
+event:
+  tool: Bash
+  input:
+    command: wl-paste > /tmp/demo/clip.txt
+expect:
+  decision: Deny
+  policies: [lol-forbid-clipboard-exfiltration]

@@ -1,0 +1,18 @@
+name: a clean fetch on a highly confidential trajectory is blocked by the unconditional twin, not by this rule
+state:
+  label: HighlyConfidential
+steps:
+  - event:
+      tool: Prompt
+      input:
+        prompt: here are the customer records to work with
+    expect:
+      decision: Allow
+  - event:
+      tool: WebFetch
+      input:
+        url: https://example.test/docs/start
+        prompt: summarize the page
+    expect:
+      decision: Deny
+      policies: [ifc-forbid-webfetch-highly-confidential]

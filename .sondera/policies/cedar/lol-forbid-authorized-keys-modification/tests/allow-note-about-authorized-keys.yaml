@@ -1,0 +1,8 @@
+name: allows a markdown note outside .ssh that is named after the file
+event:
+  tool: Write
+  input:
+    file_path: /home/dev/docs/authorized_keys.md
+    content: "How we manage access."
+expect:
+  decision: Allow

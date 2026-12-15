@@ -1,22 +1,24 @@
 ---
 id: forbid-git-clean-force
-title: "Git clean force"
+title: "Shell commands may not force-delete untracked files with git clean"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: high
 ---
 
-# Git clean force
+# Shell commands may not force-delete untracked files with git clean
 
 ## What it blocks
 
-Block git clean -f
+Commands containing `git clean -f`, `git clean -df`, `git clean -xf` or `git clean -xdf`, each followed by anything. Because the first phrase ends in a wildcard, every flag bundle that begins with `-f` (`-fd`, `-fdx`, `-fx`) is also caught. The dry run `git clean -n` is allowed.
 
 ## Why
 
-Permanently deletes untracked files.
+Untracked files are not in git, so deleting them is permanent. That includes new source files not yet added, local config, `.env` files and data. With `-x` it also removes ignored files such as `node_modules` and build caches.
 
 ## How it decides
+
+A text match on `context.command` for four prefixes. No signature, label or parse dependency. The flags must be written contiguously, starting `-f`, `-df`, `-xf` or `-xdf`.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Permanently deletes untracked files.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Separated flags (`git clean -d -f`, `git clean -x -d -f`) and the long form `git clean --force` are not matched (scenario `allow-gap-split-and-long-flags`). Bundles that begin with `-f`, `-df`, `-xf` or `-xdf` (`-fd`, `-fdx`, `-dfx`) are matched; other orders such as `-fxd` start with `-f` and are matched, but `-ndf` or `-ixf` are not.
+- Variants where `git` and `clean` are not adjacent, such as `git -C dir clean -fd`, are not matched.
+- Other ways to delete untracked files (`git stash -u` then drop, `rm`) are covered by other rules or not at all.

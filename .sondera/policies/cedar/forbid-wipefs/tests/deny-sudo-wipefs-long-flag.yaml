@@ -1,0 +1,8 @@
+name: denies sudo wipefs --all on a partition
+event:
+  tool: Bash
+  input:
+    command: sudo wipefs --all /dev/sdz1
+expect:
+  decision: Deny
+  policies: [forbid-wipefs]

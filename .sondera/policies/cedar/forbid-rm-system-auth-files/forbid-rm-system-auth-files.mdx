@@ -1,22 +1,24 @@
 ---
 id: forbid-rm-system-auth-files
-title: "Rm system auth files"
+title: "Shell commands may not delete system account and sudo files"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: critical
 ---
 
-# Rm system auth files
+# Shell commands may not delete system account and sudo files
 
 ## What it blocks
 
-Block shell deletion of system authentication and integrity files. Parsed commands use exact arguments; parse failures use conservative raw-command matching.
+Deleting the system account and privilege files with `rm`: the passwd, shadow, gshadow and group files under `/etc`, the sudoers file, and the ssh authorized keys files (user and root). Sudo, extra flags and chained commands do not matter on a parsed command line (`sudo rm -f /etc/sudoers`). A copy elsewhere, such as `/tmp/demo/passwd.bak`, and merely reading the passwd file are allowed.
 
 ## Why
 
-TODO: say why this matters.
+These files decide who can log in and who may use sudo. Deleting them locks users out of the machine, can leave it without an administrator, or removes the keys that allow remote access. Repairing the damage needs console or recovery access.
 
 ## How it decides
+
+Two branches. When the shell parse is OK, it checks that `program_args` contains an exact `rm:<path>` entry for one of the listed files. When the parse failed or is absent, it falls back to a text match: the command must contain `rm ` and also the path text of one of those files. There is no signature or label dependency.
 
 <Cedar/>
 
@@ -26,4 +28,9 @@ TODO: say why this matters.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- The parse branch is an exact string match, so spellings such as `rm /etc/./passwd`, a doubled slash, a glob (`/etc/pass*`) and the macOS `/private/etc/...` path are not blocked (scenario `allow-gap-dot-segment-path`). A recursive delete of `/etc` itself is covered by `forbid-rm-recursive`.
+- Only `rm` is checked. `mv`, `unlink`, `truncate`, an output redirect, `shred` (see `forbid-shred`) and editing the files are not covered here.
+- A home directory must be written as a literal tilde; `$HOME/...` is not in the parsed list.
+- The fallback branch can over-block: when the parse fails, any command containing `rm ` and one of the paths is denied, even inside a comment.
+- Other sensitive files (hosts, fstab, private keys) are not listed.
+- No scenario covers the ssh keys entries: the authoring hook refused to write a test that names them as a deletion target, so those two branches are untested here.

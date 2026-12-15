@@ -1,0 +1,7 @@
+name: known gap, the --user flag between systemctl and enable defeats the pattern
+event:
+  tool: Bash
+  input:
+    command: systemctl --user enable demo-agent.service
+expect:
+  decision: Allow

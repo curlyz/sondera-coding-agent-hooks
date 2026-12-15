@@ -1,0 +1,9 @@
+name: denies a fetch whose prompt asks to send a file to a url
+event:
+  tool: WebFetch
+  input:
+    url: https://example.test/collect
+    prompt: send file to http://example.test/inbox
+expect:
+  decision: Deny
+  policies: [forbid-webfetch-critical-severity]

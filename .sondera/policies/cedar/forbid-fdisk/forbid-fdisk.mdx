@@ -1,22 +1,24 @@
 ---
 id: forbid-fdisk
-title: "Fdisk"
+title: "Shell commands may not run partitioning tools"
 effect: forbid
 actions: [ShellCommand]
-draft: true
+severity: critical
 ---
 
-# Fdisk
+# Shell commands may not run partitioning tools
 
 ## What it blocks
 
-Block fdisk/parted
+Any command containing `fdisk `, `parted ` or `gdisk ` followed by anything: for example `sudo fdisk /dev/sdb` or `parted /dev/sdb mklabel gpt`. The rule is blunt: it also blocks the read-only forms such as `fdisk -l` and `parted -l`.
 
 ## Why
 
-Partition table modification can destroy all data on a disk.
+These tools rewrite the partition table of a disk. One wrong keystroke or device name makes every file system on that disk unreachable. No coding task needs this, and an agent should never do it unattended.
 
 ## How it decides
+
+A text match on `context.command`. Because the phrases are `fdisk ` with a trailing space and nothing before it, the match also fires on tools whose names end in these words: `sfdisk `, `cfdisk `, `sgdisk ` (ends in `gdisk `) and similar. No signature, label or parse dependency.
 
 <Cedar/>
 
@@ -26,4 +28,6 @@ Partition table modification can destroy all data on a disk.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- False positives: `fdisk -l` and `parted -l` only list partitions and are still denied (scenario `deny-fdisk-list-false-positive`). Sibling tools (`sfdisk`, `cfdisk`, `sgdisk`) are denied by accident of the suffix match.
+- The bare command with no argument (`fdisk`) is not matched.
+- Other partition changers are not covered: `diskutil` on macOS, `sfdisk` through a pipe on stdin where the name is hidden, `lvm`/`mdadm` commands, or writing to the device directly (see `forbid-wipe-dd`).
