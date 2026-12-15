@@ -1,0 +1,18 @@
+kind: rule
+id: lol-forbid-shell-profile-modification
+title: "Shell profile and rc files may not be modified"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: lol-forbid-shell-profile-modification.cedar
+doc: lol-forbid-shell-profile-modification.mdx
+tests:
+  - tests/allow-doc-named-bashrc.yaml
+  - tests/allow-starship-config.yaml
+  - tests/allow-zshrc-local-gap.yaml
+  - tests/deny-edit-bashrc.yaml
+  - tests/deny-write-etc-profile.yaml
+  - tests/deny-write-zshrc.yaml
+needs: []
+source: null
+tier: null

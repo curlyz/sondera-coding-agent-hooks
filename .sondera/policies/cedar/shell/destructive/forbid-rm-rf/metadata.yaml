@@ -1,0 +1,18 @@
+kind: rule
+id: forbid-rm-rf
+title: "Shell commands may not combine recursive and force flags on rm"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-rm-rf.cedar
+doc: forbid-rm-rf.mdx
+tests:
+  - tests/allow-gap-find-delete.yaml
+  - tests/allow-rm-force-single-file.yaml
+  - tests/allow-rm-r-relative-without-force.yaml
+  - tests/deny-rm-rf.yaml
+  - tests/deny-rm-separate-flags.yaml
+  - tests/deny-sudo-rm-long-flags.yaml
+needs: []
+source: null
+tier: null

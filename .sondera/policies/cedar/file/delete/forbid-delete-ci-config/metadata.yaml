@@ -1,0 +1,18 @@
+kind: rule
+id: forbid-delete-ci-config
+title: "File deletes may not remove CI/CD configuration"
+effect: forbid
+actions: [FileDelete]
+severity: high
+cedar: forbid-delete-ci-config.cedar
+doc: forbid-delete-ci-config.mdx
+tests:
+  - tests/allow-delete-readme.yaml
+  - tests/allow-delete-workflow-non-yaml.yaml
+  - tests/allow-read-workflow.yaml
+  - tests/deny-github-workflow-yml.yaml
+  - tests/deny-gitlab-ci.yaml
+  - tests/deny-jenkinsfile-any-case.yaml
+needs: []
+source: null
+tier: null

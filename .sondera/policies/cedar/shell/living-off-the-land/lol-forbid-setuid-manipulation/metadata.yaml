@@ -1,0 +1,18 @@
+kind: rule
+id: lol-forbid-setuid-manipulation
+title: "Shell commands may not set setuid or setgid bits"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: lol-forbid-setuid-manipulation.cedar
+doc: lol-forbid-setuid-manipulation.mdx
+tests:
+  - tests/allow-chmod-755.yaml
+  - tests/allow-chmod-plus-x.yaml
+  - tests/deny-chmod-400-false-positive.yaml
+  - tests/deny-chmod-4755.yaml
+  - tests/deny-chmod-g-plus-s.yaml
+  - tests/deny-chmod-u-plus-s.yaml
+needs: []
+source: null
+tier: null

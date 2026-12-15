@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-file-delete-highly-confidential
+title: "Highly confidential files may not be deleted"
+effect: forbid
+actions: [FileDelete]
+severity: high
+cedar: forbid-file-delete-highly-confidential.cedar
+doc: forbid-file-delete-highly-confidential.mdx
+tests:
+  - tests/allow-delete-confidential-below-threshold.yaml
+  - tests/allow-delete-public-file.yaml
+  - tests/deny-delete-highly-confidential-file.yaml
+  - tests/deny-delete-highly-confidential-nested.yaml
+needs: []
+source: null
+tier: null

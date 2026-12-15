@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-service-enumeration
+title: "Shell commands may not enumerate system services"
+effect: forbid
+actions: [ShellCommand]
+severity: low
+cedar: lol-forbid-service-enumeration.cedar
+doc: lol-forbid-service-enumeration.mdx
+tests:
+  - tests/allow-ps-processes.yaml
+  - tests/allow-systemctl-status-one-service.yaml
+  - tests/deny-launchctl-list.yaml
+  - tests/deny-service-status-all.yaml
+  - tests/deny-systemctl-list-units.yaml
+needs: []
+source: null
+tier: null

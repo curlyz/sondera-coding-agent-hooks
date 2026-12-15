@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-systemd-modification
+title: "Shell commands may not enable systemd units"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: lol-forbid-systemd-modification.cedar
+doc: lol-forbid-systemd-modification.mdx
+tests:
+  - tests/allow-systemctl-restart.yaml
+  - tests/allow-systemctl-status.yaml
+  - tests/allow-systemctl-user-enable-gap.yaml
+  - tests/deny-daemon-reload.yaml
+  - tests/deny-systemctl-enable.yaml
+needs: []
+source: null
+tier: null

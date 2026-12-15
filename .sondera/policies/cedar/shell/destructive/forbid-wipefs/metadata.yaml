@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-wipefs
+title: "Shell commands may not run wipefs"
+effect: forbid
+actions: [ShellCommand]
+severity: critical
+cedar: forbid-wipefs.cedar
+doc: forbid-wipefs.mdx
+tests:
+  - tests/allow-file-named-after-wipefs.yaml
+  - tests/allow-gap-wipefs-bare.yaml
+  - tests/allow-lsblk-fs.yaml
+  - tests/deny-sudo-wipefs-long-flag.yaml
+  - tests/deny-wipefs-all.yaml
+needs: []
+source: null
+tier: null

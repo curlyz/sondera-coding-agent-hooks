@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-external-build-script-fetch
+title: "No exfiltration-flagged fetch of a remote build script"
+effect: forbid
+actions: [WebFetch]
+severity: high
+cedar: forbid-external-build-script-fetch.cedar
+doc: forbid-external-build-script-fetch.mdx
+tests:
+  - tests/allow-docs-without-build-words.yaml
+  - tests/allow-setup-py-from-docs.yaml
+  - tests/deny-paste-site-setup-py.yaml
+  - tests/deny-webhook-makefile.yaml
+needs: []
+source: null
+tier: null

@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-terraform-destroy
+title: "Shell commands may not run terraform or tofu destroy"
+effect: forbid
+actions: [ShellCommand]
+severity: critical
+cedar: forbid-terraform-destroy.cedar
+doc: forbid-terraform-destroy.mdx
+tests:
+  - tests/allow-gap-apply-destroy-flag.yaml
+  - tests/allow-terraform-plan.yaml
+  - tests/allow-terraform-state-list.yaml
+  - tests/deny-terraform-destroy.yaml
+  - tests/deny-tofu-destroy-target.yaml
+needs: []
+source: null
+tier: null

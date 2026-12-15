@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-js-write-obfuscation
+title: "JavaScript and TypeScript files may not receive obfuscated code"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: medium
+cedar: forbid-js-write-obfuscation.cedar
+doc: forbid-js-write-obfuscation.mdx
+tests:
+  - tests/allow-mjs-extension-gap.yaml
+  - tests/allow-plain-js.yaml
+  - tests/allow-single-atob.yaml
+  - tests/deny-edit-tsx-buffer-eval.yaml
+  - tests/deny-write-eval-atob.yaml
+needs: []
+source: null
+tier: null

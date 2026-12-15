@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-todo-without-issue
+title: "TODO or FIXME without an issue"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: medium
+cedar: forbid-todo-without-issue.cedar
+doc: forbid-todo-without-issue.mdx
+tests:
+  - tests/allow-bare-todo-in-a-rust-test-file.yaml
+  - tests/allow-todo-with-issue.yaml
+  - tests/deny-bare-fixme-in-python.yaml
+  - tests/deny-bare-todo-in-a-python-test-file.yaml
+  - tests/deny-bare-todo.yaml
+needs: []
+source: null
+tier: null

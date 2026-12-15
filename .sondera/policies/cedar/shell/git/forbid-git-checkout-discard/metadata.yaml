@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-git-checkout-discard
+title: "Shell commands may not discard the whole working tree with git checkout"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-git-checkout-discard.cedar
+doc: forbid-git-checkout-discard.mdx
+tests:
+  - tests/allow-gap-checkout-subdir.yaml
+  - tests/allow-git-checkout-branch.yaml
+  - tests/deny-git-checkout-dashdash-dot.yaml
+  - tests/deny-git-checkout-dot.yaml
+  - tests/deny-git-checkout-dotfile-false-positive.yaml
+needs: []
+source: null
+tier: null

@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-webfetch-highly-confidential
+title: "No signature-matching fetch from a highly confidential session"
+effect: forbid
+actions: [WebFetch]
+severity: high
+cedar: forbid-webfetch-highly-confidential.cedar
+doc: forbid-webfetch-highly-confidential.mdx
+tests:
+  - tests/allow-confidential-clean-fetch.yaml
+  - tests/allow-unlabeled-clean-fetch.yaml
+  - tests/deny-clean-fetch-caught-by-ifc-twin.yaml
+  - tests/deny-highly-confidential-injection-prompt.yaml
+  - tests/deny-highly-confidential-with-signature.yaml
+needs: []
+source: null
+tier: null

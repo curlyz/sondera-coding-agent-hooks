@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-terraform-apply-auto-approve
+title: "Shell commands may not auto-approve terraform or tofu applies"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-terraform-apply-auto-approve.cedar
+doc: forbid-terraform-apply-auto-approve.mdx
+tests:
+  - tests/allow-gap-flag-not-adjacent.yaml
+  - tests/allow-terraform-apply-interactive.yaml
+  - tests/allow-terraform-plan.yaml
+  - tests/deny-terraform-apply-auto-approve.yaml
+  - tests/deny-tofu-apply-double-dash.yaml
+needs: []
+source: null
+tier: null

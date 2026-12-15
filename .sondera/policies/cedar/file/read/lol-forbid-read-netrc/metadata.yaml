@@ -1,0 +1,12 @@
+kind: rule
+id: lol-forbid-read-netrc
+title: "Network login files may not be read"
+effect: forbid
+actions: [FileRead]
+severity: high
+cedar: lol-forbid-read-netrc.cedar
+doc: lol-forbid-read-netrc.mdx
+tests: []
+needs: []
+source: null
+tier: null

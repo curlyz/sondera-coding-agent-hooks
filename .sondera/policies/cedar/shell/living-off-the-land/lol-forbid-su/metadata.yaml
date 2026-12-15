@@ -1,0 +1,18 @@
+kind: rule
+id: lol-forbid-su
+title: "Shell commands may not switch users with su or doas"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: lol-forbid-su.cedar
+doc: lol-forbid-su.mdx
+tests:
+  - tests/allow-git-status.yaml
+  - tests/allow-su-after-chain.yaml
+  - tests/allow-sudo-su-gap.yaml
+  - tests/deny-bare-su.yaml
+  - tests/deny-doas.yaml
+  - tests/deny-su-dash-user.yaml
+needs: []
+source: null
+tier: null

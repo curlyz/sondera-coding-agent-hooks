@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-audit-tampering
+title: "Audit and logging configuration may not be modified"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: lol-forbid-audit-tampering.cedar
+doc: lol-forbid-audit-tampering.mdx
+tests:
+  - tests/allow-doc-about-audit.yaml
+  - tests/allow-etc-auditing-dir.yaml
+  - tests/deny-edit-rsyslog-conf.yaml
+  - tests/deny-write-auditd-conf.yaml
+  - tests/deny-write-logrotate-d.yaml
+needs: []
+source: null
+tier: null

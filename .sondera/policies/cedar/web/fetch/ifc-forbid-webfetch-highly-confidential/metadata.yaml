@@ -1,0 +1,16 @@
+kind: rule
+id: ifc-forbid-webfetch-highly-confidential
+title: "No web fetch once the session is highly confidential"
+effect: forbid
+actions: [WebFetch]
+severity: critical
+cedar: ifc-forbid-webfetch-highly-confidential.cedar
+doc: ifc-forbid-webfetch-highly-confidential.mdx
+tests:
+  - tests/allow-confidential-fetch.yaml
+  - tests/allow-unlabeled-fetch.yaml
+  - tests/deny-any-fetch-highly-confidential.yaml
+  - tests/deny-highly-confidential-bare-url.yaml
+needs: []
+source: null
+tier: null

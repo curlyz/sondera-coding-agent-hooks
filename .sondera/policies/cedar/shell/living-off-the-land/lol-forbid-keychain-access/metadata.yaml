@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-keychain-access
+title: "Shell commands may not read the macOS keychain"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: lol-forbid-keychain-access.cedar
+doc: lol-forbid-keychain-access.mdx
+tests:
+  - tests/allow-list-keychains.yaml
+  - tests/allow-security-audit-text.yaml
+  - tests/deny-dump-keychain.yaml
+  - tests/deny-export-items.yaml
+  - tests/deny-find-generic-password.yaml
+needs: []
+source: null
+tier: null

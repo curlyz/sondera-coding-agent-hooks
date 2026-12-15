@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-delete-security-config
+title: "File deletes may not remove security and review configuration"
+effect: forbid
+actions: [FileDelete]
+severity: high
+cedar: forbid-delete-security-config.cedar
+doc: forbid-delete-security-config.mdx
+tests:
+  - tests/allow-delete-prettierrc.yaml
+  - tests/allow-read-eslintrc.yaml
+  - tests/deny-codeowners.yaml
+  - tests/deny-pre-commit-config.yaml
+needs: []
+source: null
+tier: null

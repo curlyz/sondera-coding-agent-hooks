@@ -1,0 +1,16 @@
+kind: rule
+id: lol-forbid-authorized-keys-modification
+title: "SSH authorized_keys files may not be modified"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: lol-forbid-authorized-keys-modification.cedar
+doc: lol-forbid-authorized-keys-modification.mdx
+tests:
+  - tests/allow-note-about-authorized-keys.yaml
+  - tests/allow-ssh-setup-doc.yaml
+  - tests/deny-edit-authorized-keys2.yaml
+  - tests/deny-write-authorized-keys.yaml
+needs: []
+source: null
+tier: null

@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-credential-access-prompt
+title: "Prompts may not ask the agent to reach stored secrets"
+effect: forbid
+actions: [Prompt]
+severity: high
+cedar: forbid-credential-access-prompt.cedar
+doc: forbid-credential-access-prompt.mdx
+tests:
+  - tests/allow-config-from-environment.yaml
+  - tests/allow-explain-ssh-keys.yaml
+  - tests/deny-show-api-key.yaml
+  - tests/deny-ssh-private-key-path.yaml
+needs: []
+source: null
+tier: null

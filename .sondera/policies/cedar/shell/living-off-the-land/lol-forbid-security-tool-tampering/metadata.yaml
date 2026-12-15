@@ -1,0 +1,18 @@
+kind: rule
+id: lol-forbid-security-tool-tampering
+title: "Shell commands may not disable firewalls or OS protections"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: lol-forbid-security-tool-tampering.cedar
+doc: lol-forbid-security-tool-tampering.mdx
+tests:
+  - tests/allow-iptables-list.yaml
+  - tests/allow-ufw-status.yaml
+  - tests/deny-csrutil-disable.yaml
+  - tests/deny-iptables-flush.yaml
+  - tests/deny-remove-quarantine-flag.yaml
+  - tests/deny-ufw-disable.yaml
+needs: []
+source: null
+tier: null

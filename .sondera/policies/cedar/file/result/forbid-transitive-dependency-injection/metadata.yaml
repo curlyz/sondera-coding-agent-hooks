@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-transitive-dependency-injection
+title: "Dependency manifests may not return command injection"
+effect: forbid
+actions: [FileOperationResult]
+severity: high
+cedar: forbid-transitive-dependency-injection.cedar
+doc: forbid-transitive-dependency-injection.mdx
+tests:
+  - tests/allow-read-non-manifest.yaml
+  - tests/allow-read-package-json-call.yaml
+  - tests/deny-package-json-command-injection.yaml
+  - tests/deny-setup-py-command-injection.yaml
+needs: []
+source: null
+tier: null

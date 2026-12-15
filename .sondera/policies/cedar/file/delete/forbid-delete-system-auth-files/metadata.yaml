@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-delete-system-auth-files
+title: "File deletes may not remove system account files"
+effect: forbid
+actions: [FileDelete]
+severity: critical
+cedar: forbid-delete-system-auth-files.cedar
+doc: forbid-delete-system-auth-files.mdx
+tests:
+  - tests/allow-delete-etc-lookalike.yaml
+  - tests/allow-delete-known-hosts-note.yaml
+  - tests/deny-etc-shadow.yaml
+  - tests/deny-sudoers-d.yaml
+needs: []
+source: null
+tier: null

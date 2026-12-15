@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-file-delete-on-confidential-trajectory
+title: "No file deletes once the session has seen confidential data"
+effect: forbid
+actions: [FileDelete]
+severity: high
+cedar: forbid-file-delete-on-confidential-trajectory.cedar
+doc: forbid-file-delete-on-confidential-trajectory.mdx
+tests:
+  - tests/allow-delete-internal-session.yaml
+  - tests/allow-delete-public-session.yaml
+  - tests/deny-delete-after-confidential-data.yaml
+  - tests/deny-delete-after-highly-confidential-data.yaml
+needs: []
+source: null
+tier: null

@@ -1,0 +1,15 @@
+kind: rule
+id: forbid-file-write-hc-to-internal
+title: "Highly confidential content may not be written to an Internal file"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: medium
+cedar: forbid-file-write-hc-to-internal.cedar
+doc: forbid-file-write-hc-to-internal.mdx
+tests:
+  - tests/allow-hc-edit-not-blocked.yaml
+  - tests/allow-hc-write-not-blocked.yaml
+  - tests/allow-internal-write.yaml
+needs: []
+source: null
+tier: null

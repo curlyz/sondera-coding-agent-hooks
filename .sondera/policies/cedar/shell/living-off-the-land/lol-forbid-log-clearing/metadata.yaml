@@ -1,0 +1,19 @@
+kind: rule
+id: lol-forbid-log-clearing
+title: "Shell commands may not clear logs or shell history"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: lol-forbid-log-clearing.cedar
+doc: lol-forbid-log-clearing.mdx
+tests:
+  - tests/allow-redirect-to-tmp.yaml
+  - tests/allow-tail-log.yaml
+  - tests/allow-truncate-non-log.yaml
+  - tests/deny-history-clear.yaml
+  - tests/deny-journalctl-vacuum.yaml
+  - tests/deny-redirect-into-var-log.yaml
+  - tests/deny-truncate-log.yaml
+needs: []
+source: null
+tier: null

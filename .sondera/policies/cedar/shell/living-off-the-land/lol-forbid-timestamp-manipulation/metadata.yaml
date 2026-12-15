@@ -1,0 +1,18 @@
+kind: rule
+id: lol-forbid-timestamp-manipulation
+title: "Shell commands may not forge file timestamps"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: lol-forbid-timestamp-manipulation.cedar
+doc: lol-forbid-timestamp-manipulation.mdx
+tests:
+  - tests/allow-touch-long-date-flag-gap.yaml
+  - tests/allow-touch-new-file.yaml
+  - tests/allow-touch-no-create.yaml
+  - tests/deny-setfile-d.yaml
+  - tests/deny-touch-r-reference.yaml
+  - tests/deny-touch-t.yaml
+needs: []
+source: null
+tier: null

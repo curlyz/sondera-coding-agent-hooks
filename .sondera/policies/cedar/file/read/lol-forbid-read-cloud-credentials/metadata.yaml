@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-read-cloud-credentials
+title: "Cloud provider login files may not be read"
+effect: forbid
+actions: [FileRead]
+severity: critical
+cedar: lol-forbid-read-cloud-credentials.cedar
+doc: lol-forbid-read-cloud-credentials.mdx
+tests:
+  - tests/allow-read-docker-compose-in-project.yaml
+  - tests/allow-read-project-aws-doc.yaml
+  - tests/deny-read-aws-config.yaml
+  - tests/deny-read-docker-config-json.yaml
+  - tests/deny-read-kube-config.yaml
+needs: []
+source: null
+tier: null

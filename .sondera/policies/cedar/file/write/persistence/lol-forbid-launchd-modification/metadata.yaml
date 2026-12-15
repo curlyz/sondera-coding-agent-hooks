@@ -1,0 +1,16 @@
+kind: rule
+id: lol-forbid-launchd-modification
+title: "macOS LaunchAgent and LaunchDaemon plists may not be written"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: lol-forbid-launchd-modification.cedar
+doc: lol-forbid-launchd-modification.mdx
+tests:
+  - tests/allow-launchagents-non-plist.yaml
+  - tests/allow-preferences-plist.yaml
+  - tests/deny-edit-launchdaemon.yaml
+  - tests/deny-write-launchagent.yaml
+needs: []
+source: null
+tier: null

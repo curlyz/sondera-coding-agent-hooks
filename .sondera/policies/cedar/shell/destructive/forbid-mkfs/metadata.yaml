@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-mkfs
+title: "Shell commands may not create file systems"
+effect: forbid
+actions: [ShellCommand]
+severity: critical
+cedar: forbid-mkfs.cedar
+doc: forbid-mkfs.mdx
+tests:
+  - tests/allow-df-disk-usage.yaml
+  - tests/allow-list-directory.yaml
+  - tests/deny-grep-for-mkfs-false-positive.yaml
+  - tests/deny-mkfs-ext4.yaml
+  - tests/deny-sudo-mkfs-type-flag.yaml
+needs: []
+source: null
+tier: null

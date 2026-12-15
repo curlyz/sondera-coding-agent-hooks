@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-chown-recursive-root
+title: "Shell commands may not recursively hand files to root"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: forbid-chown-recursive-root.cedar
+doc: forbid-chown-recursive-root.mdx
+tests:
+  - tests/allow-chown-r-regular-user.yaml
+  - tests/allow-chown-single-file-root.yaml
+  - tests/allow-gap-owner-group-form.yaml
+  - tests/deny-chown-r-root.yaml
+  - tests/deny-sudo-chown-r-root-chained.yaml
+needs: []
+source: null
+tier: null

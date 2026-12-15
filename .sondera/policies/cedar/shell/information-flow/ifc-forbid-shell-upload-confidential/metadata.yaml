@@ -1,0 +1,17 @@
+kind: rule
+id: ifc-forbid-shell-upload-confidential
+title: "No shell uploads after confidential data has been seen"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: ifc-forbid-shell-upload-confidential.cedar
+doc: ifc-forbid-shell-upload-confidential.mdx
+tests:
+  - tests/allow-curl-plain-get.yaml
+  - tests/allow-upload-when-label-low.yaml
+  - tests/deny-curl-data-flag.yaml
+  - tests/deny-egress-rule-owns-highly-confidential.yaml
+  - tests/deny-rsync-bulk-transfer.yaml
+needs: []
+source: null
+tier: null

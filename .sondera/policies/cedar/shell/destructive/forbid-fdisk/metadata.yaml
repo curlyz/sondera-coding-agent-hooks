@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-fdisk
+title: "Shell commands may not run partitioning tools"
+effect: forbid
+actions: [ShellCommand]
+severity: critical
+cedar: forbid-fdisk.cedar
+doc: forbid-fdisk.mdx
+tests:
+  - tests/allow-file-named-after-fdisk.yaml
+  - tests/allow-lsblk.yaml
+  - tests/deny-fdisk-device.yaml
+  - tests/deny-fdisk-list-false-positive.yaml
+  - tests/deny-parted-mklabel.yaml
+needs: []
+source: null
+tier: null

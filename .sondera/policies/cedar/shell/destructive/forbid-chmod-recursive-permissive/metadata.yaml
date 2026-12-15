@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-chmod-recursive-permissive
+title: "Shell commands may not recursively open permissions to everyone"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: forbid-chmod-recursive-permissive.cedar
+doc: forbid-chmod-recursive-permissive.mdx
+tests:
+  - tests/allow-chmod-r-755.yaml
+  - tests/allow-chmod-single-file.yaml
+  - tests/allow-gap-long-flag-form.yaml
+  - tests/deny-chmod-r-777.yaml
+  - tests/deny-chmod-r-a-rwx.yaml
+needs: []
+source: null
+tier: null

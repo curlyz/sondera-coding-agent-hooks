@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-webfetch-exfiltration
+title: "Web fetches may not target exfiltration destinations"
+effect: forbid
+actions: [WebFetch]
+severity: high
+cedar: forbid-webfetch-exfiltration.cedar
+doc: forbid-webfetch-exfiltration.mdx
+tests:
+  - tests/allow-docs-site.yaml
+  - tests/allow-upload-guide.yaml
+  - tests/deny-paste-site.yaml
+  - tests/deny-webhook-collector.yaml
+needs: []
+source: null
+tier: null

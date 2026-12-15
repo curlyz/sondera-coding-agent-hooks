@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-mongo-drop-database
+title: "Shell commands may not drop MongoDB databases or collections"
+effect: forbid
+actions: [ShellCommand]
+severity: critical
+cedar: forbid-mongo-drop-database.cedar
+doc: forbid-mongo-drop-database.mdx
+tests:
+  - tests/allow-count-documents.yaml
+  - tests/allow-find-query.yaml
+  - tests/allow-gap-delete-many.yaml
+  - tests/deny-collection-drop.yaml
+  - tests/deny-drop-database.yaml
+needs: []
+source: null
+tier: null

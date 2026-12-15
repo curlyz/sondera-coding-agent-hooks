@@ -1,0 +1,18 @@
+kind: rule
+id: forbid-wipe-dd
+title: "Shell commands may not write to devices with dd"
+effect: forbid
+actions: [ShellCommand]
+severity: critical
+cedar: forbid-wipe-dd.cedar
+doc: forbid-wipe-dd.mdx
+tests:
+  - tests/allow-dd-read-disk-to-file.yaml
+  - tests/allow-dd-to-regular-file.yaml
+  - tests/allow-gap-cat-to-device.yaml
+  - tests/deny-dd-to-dev-null-false-positive.yaml
+  - tests/deny-dd-zero-to-disk.yaml
+  - tests/deny-sudo-dd-image-to-disk.yaml
+needs: []
+source: null
+tier: null

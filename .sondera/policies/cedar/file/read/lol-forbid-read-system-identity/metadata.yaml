@@ -1,0 +1,12 @@
+kind: rule
+id: lol-forbid-read-system-identity
+title: "Read system identity"
+effect: forbid
+actions: [FileRead]
+severity: medium
+cedar: lol-forbid-read-system-identity.cedar
+doc: lol-forbid-read-system-identity.mdx
+tests: []
+needs: []
+source: null
+tier: null

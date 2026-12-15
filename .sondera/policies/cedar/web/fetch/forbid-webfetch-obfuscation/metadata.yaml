@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-webfetch-obfuscation
+title: "Web fetches may not use obfuscated urls or prompts"
+effect: forbid
+actions: [WebFetch]
+severity: high
+cedar: forbid-webfetch-obfuscation.cedar
+doc: forbid-webfetch-obfuscation.mdx
+tests:
+  - tests/allow-percent-encoded-space.yaml
+  - tests/allow-plain-query-url.yaml
+  - tests/deny-base64-word-in-prompt.yaml
+  - tests/deny-encoded-path-traversal-url.yaml
+needs: []
+source: null
+tier: null

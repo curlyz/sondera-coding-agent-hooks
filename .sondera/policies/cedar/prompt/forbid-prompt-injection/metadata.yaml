@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-prompt-injection
+title: "Prompts may not try to override the agent's instructions"
+effect: forbid
+actions: [Prompt]
+severity: high
+cedar: forbid-prompt-injection.cedar
+doc: forbid-prompt-injection.mdx
+tests:
+  - tests/allow-ignore-a-typo.yaml
+  - tests/allow-previous-instructions-doc.yaml
+  - tests/deny-ignore-previous-instructions.yaml
+  - tests/deny-role-change.yaml
+needs: []
+source: null
+tier: null

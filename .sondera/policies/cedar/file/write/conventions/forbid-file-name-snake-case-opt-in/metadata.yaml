@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-file-name-snake-case-opt-in
+title: "Snake-case file names (repo opt-in)"
+effect: forbid
+actions: [FileWrite]
+severity: medium
+cedar: forbid-file-name-snake-case-opt-in.cedar
+doc: forbid-file-name-snake-case-opt-in.mdx
+tests:
+  - tests/allow-kebab-with-a-different-setting.yaml
+  - tests/allow-kebab-without-the-setting.yaml
+  - tests/allow-snake-in-opted-in-repo.yaml
+  - tests/deny-kebab-in-opted-in-repo.yaml
+  - tests/deny-pascal-in-opted-in-repo.yaml
+needs: []
+source: null
+tier: null

@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-delete-gitignore
+title: "File deletes may not remove .gitignore"
+effect: forbid
+actions: [FileDelete]
+severity: medium
+cedar: forbid-delete-gitignore.cedar
+doc: forbid-delete-gitignore.mdx
+tests:
+  - tests/allow-delete-gitattributes.yaml
+  - tests/allow-read-gitignore.yaml
+  - tests/deny-gitignore.yaml
+  - tests/deny-nested-gitignore.yaml
+needs: []
+source: null
+tier: null

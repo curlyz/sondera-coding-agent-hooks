@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-dev-null-redirect
+title: "Shell commands may not empty files through /dev/null"
+effect: forbid
+actions: [ShellCommand]
+severity: low
+cedar: forbid-dev-null-redirect.cedar
+doc: forbid-dev-null-redirect.mdx
+tests:
+  - tests/allow-cat-regular-file.yaml
+  - tests/allow-gap-colon-truncate.yaml
+  - tests/allow-silence-build-output.yaml
+  - tests/deny-cat-dev-null-truncate.yaml
+  - tests/deny-silenced-output-with-stdin-file.yaml
+needs: []
+source: null
+tier: null

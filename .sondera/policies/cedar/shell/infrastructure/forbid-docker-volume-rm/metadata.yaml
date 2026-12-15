@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-docker-volume-rm
+title: "Shell commands may not delete docker volumes"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-docker-volume-rm.cedar
+doc: forbid-docker-volume-rm.mdx
+tests:
+  - tests/allow-docker-volume-inspect.yaml
+  - tests/allow-docker-volume-ls.yaml
+  - tests/deny-docker-volume-prune.yaml
+  - tests/deny-docker-volume-rm.yaml
+needs: []
+source: null
+tier: null

@@ -1,0 +1,4 @@
+kind: root
+schema: cedar/base.cedarschema
+base: cedar/base.cedar
+suites: []

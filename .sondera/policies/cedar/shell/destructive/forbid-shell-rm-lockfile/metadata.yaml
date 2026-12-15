@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-shell-rm-lockfile
+title: "Shell commands may not delete lock files"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: forbid-shell-rm-lockfile.cedar
+doc: forbid-shell-rm-lockfile.mdx
+tests:
+  - tests/allow-read-lockfile.yaml
+  - tests/allow-rm-build-output.yaml
+  - tests/deny-chained-rm-force-yarn-lock.yaml
+  - tests/deny-rm-package-lock.yaml
+needs: []
+source: null
+tier: null

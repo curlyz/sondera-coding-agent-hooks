@@ -1,0 +1,17 @@
+kind: rule
+id: ifc-forbid-shell-egress-highly-confidential
+title: "No shell network clients after highly confidential data has been seen"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: ifc-forbid-shell-egress-highly-confidential.cedar
+doc: ifc-forbid-shell-egress-highly-confidential.mdx
+tests:
+  - tests/allow-curl-on-clean-trajectory.yaml
+  - tests/allow-curl-when-confidential-only.yaml
+  - tests/allow-local-command-when-highly-confidential.yaml
+  - tests/deny-curl-after-highly-confidential.yaml
+  - tests/deny-wrapped-scp-in-pipeline.yaml
+needs: []
+source: null
+tier: null

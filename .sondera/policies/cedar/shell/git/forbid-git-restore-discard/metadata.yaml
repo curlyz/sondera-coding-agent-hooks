@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-git-restore-discard
+title: "Shell commands may not discard the whole working tree with git restore"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-git-restore-discard.cedar
+doc: forbid-git-restore-discard.mdx
+tests:
+  - tests/allow-gap-worktree-dot.yaml
+  - tests/allow-git-restore-one-file.yaml
+  - tests/allow-git-restore-staged-only.yaml
+  - tests/deny-git-restore-dot.yaml
+  - tests/deny-git-restore-staged-worktree.yaml
+needs: []
+source: null
+tier: null

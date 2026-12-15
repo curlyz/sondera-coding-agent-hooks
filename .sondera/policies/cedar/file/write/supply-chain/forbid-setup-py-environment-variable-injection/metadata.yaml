@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-setup-py-environment-variable-injection
+title: "setup.py may not carry injected commands or library-injection variables"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: forbid-setup-py-environment-variable-injection.cedar
+doc: forbid-setup-py-environment-variable-injection.mdx
+tests:
+  - tests/allow-lookalike-filename.yaml
+  - tests/allow-plain-setup.yaml
+  - tests/deny-edit-download-pipe.yaml
+  - tests/deny-write-ld-preload.yaml
+needs: []
+source: null
+tier: null

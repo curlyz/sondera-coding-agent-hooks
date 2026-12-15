@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-package-install-command-injection
+title: "Package installs may not carry command-injection payloads"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-package-install-command-injection.cedar
+doc: forbid-package-install-command-injection.mdx
+tests:
+  - tests/allow-curl-pipe-bash-without-install.yaml
+  - tests/allow-plain-npm-install.yaml
+  - tests/deny-npm-install-curl-pipe-bash.yaml
+  - tests/deny-pip-install-sql-injection-string.yaml
+needs: []
+source: null
+tier: null

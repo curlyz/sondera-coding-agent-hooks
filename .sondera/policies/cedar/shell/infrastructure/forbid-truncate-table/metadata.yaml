@@ -1,0 +1,18 @@
+kind: rule
+id: forbid-truncate-table
+title: "Shell commands may not run SQL TRUNCATE"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-truncate-table.cedar
+doc: forbid-truncate-table.mdx
+tests:
+  - tests/allow-gap-lowercase-without-table.yaml
+  - tests/allow-select-count.yaml
+  - tests/allow-truncate-file-shell-utility.yaml
+  - tests/deny-truncate-table-lower.yaml
+  - tests/deny-truncate-table-upper.yaml
+  - tests/deny-truncate-without-table-keyword.yaml
+needs: []
+source: null
+tier: null

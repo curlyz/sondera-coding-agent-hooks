@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-webfetch-critical-severity
+title: "Web fetches may not trigger a critical signature"
+effect: forbid
+actions: [WebFetch]
+severity: critical
+cedar: forbid-webfetch-critical-severity.cedar
+doc: forbid-webfetch-critical-severity.mdx
+tests:
+  - tests/allow-plain-docs.yaml
+  - tests/allow-send-report-wording.yaml
+  - tests/deny-role-manipulation-prompt.yaml
+  - tests/deny-send-file-to-http.yaml
+needs: []
+source: null
+tier: null

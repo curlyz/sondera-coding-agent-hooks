@@ -1,0 +1,16 @@
+kind: rule
+id: ifc-forbid-webfetch-confidential-with-signatures
+title: "Confidential sessions may not fetch with high-severity signatures"
+effect: forbid
+actions: [WebFetch]
+severity: high
+cedar: ifc-forbid-webfetch-confidential-with-signatures.cedar
+doc: ifc-forbid-webfetch-confidential-with-signatures.mdx
+tests:
+  - tests/allow-confidential-clean-fetch.yaml
+  - tests/allow-confidential-medium-signature.yaml
+  - tests/deny-confidential-critical-signature.yaml
+  - tests/deny-confidential-high-signature.yaml
+needs: []
+source: null
+tier: null

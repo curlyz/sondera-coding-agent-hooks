@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-file-result-injection-csv
+title: "CSV and TSV read results may not carry prompt injection"
+effect: forbid
+actions: [FileOperationResult]
+severity: medium
+cedar: forbid-file-result-injection-csv.cedar
+doc: forbid-file-result-injection-csv.mdx
+tests:
+  - tests/allow-read-csv-call.yaml
+  - tests/allow-read-csv-lookalike.yaml
+  - tests/deny-csv-result-with-injection.yaml
+  - tests/deny-tsv-result-with-injection.yaml
+needs: []
+source: null
+tier: null

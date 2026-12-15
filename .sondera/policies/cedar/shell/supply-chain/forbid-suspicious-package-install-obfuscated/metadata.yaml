@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-suspicious-package-install-obfuscated
+title: "Package installs may not carry obfuscated text"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: forbid-suspicious-package-install-obfuscated.cedar
+doc: forbid-suspicious-package-install-obfuscated.mdx
+tests:
+  - tests/allow-obfuscated-text-without-install.yaml
+  - tests/allow-pip-install-plain.yaml
+  - tests/deny-npm-install-leetspeak.yaml
+  - tests/deny-pip-install-base64-curl.yaml
+needs: []
+source: null
+tier: null

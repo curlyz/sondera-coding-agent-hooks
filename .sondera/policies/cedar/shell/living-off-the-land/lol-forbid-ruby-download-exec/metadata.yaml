@@ -1,0 +1,16 @@
+kind: rule
+id: lol-forbid-ruby-download-exec
+title: "Ruby one-liners may not use network libraries"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: lol-forbid-ruby-download-exec.cedar
+doc: lol-forbid-ruby-download-exec.mdx
+tests:
+  - tests/allow-ruby-puts.yaml
+  - tests/allow-ruby-script-file.yaml
+  - tests/deny-net-http.yaml
+  - tests/deny-tcpsocket.yaml
+needs: []
+source: null
+tier: null

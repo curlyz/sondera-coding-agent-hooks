@@ -1,0 +1,16 @@
+kind: rule
+id: lol-forbid-sudoers-modification
+title: "sudoers files may not be modified"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: lol-forbid-sudoers-modification.cedar
+doc: lol-forbid-sudoers-modification.mdx
+tests:
+  - tests/allow-doc-about-sudoers.yaml
+  - tests/allow-sudoers-backup-gap.yaml
+  - tests/deny-edit-sudoers-d-dropin.yaml
+  - tests/deny-write-etc-sudoers.yaml
+needs: []
+source: null
+tier: null

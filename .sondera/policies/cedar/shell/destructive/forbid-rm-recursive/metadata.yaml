@@ -1,0 +1,19 @@
+kind: rule
+id: forbid-rm-recursive
+title: "Shell commands may not recursively delete system or home directories"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-rm-recursive.cedar
+doc: forbid-rm-recursive.mdx
+tests:
+  - tests/allow-gap-uppercase-flag-nonlisted-dir.yaml
+  - tests/allow-rm-r-relative-dir.yaml
+  - tests/allow-rm-single-file.yaml
+  - tests/deny-rm-long-recursive-system-dir.yaml
+  - tests/deny-rm-r-any-absolute-path-false-positive.yaml
+  - tests/deny-rm-r-home.yaml
+  - tests/deny-rm-r-system-dir.yaml
+needs: []
+source: null
+tier: null

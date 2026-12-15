@@ -1,0 +1,15 @@
+kind: rule
+id: forbid-file-write-hc-to-public
+title: "Highly confidential content may not be written to a Public file"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: medium
+cedar: forbid-file-write-hc-to-public.cedar
+doc: forbid-file-write-hc-to-public.mdx
+tests:
+  - tests/allow-hc-edit-not-blocked.yaml
+  - tests/allow-hc-write-not-blocked.yaml
+  - tests/allow-public-write.yaml
+needs: []
+source: null
+tier: null

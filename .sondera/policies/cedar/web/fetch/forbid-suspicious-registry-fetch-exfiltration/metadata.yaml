@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-suspicious-registry-fetch-exfiltration
+title: "Package registry fetches may not carry exfiltration markers"
+effect: forbid
+actions: [WebFetch]
+severity: high
+cedar: forbid-suspicious-registry-fetch-exfiltration.cedar
+doc: forbid-suspicious-registry-fetch-exfiltration.mdx
+tests:
+  - tests/allow-crates-io-page.yaml
+  - tests/allow-plain-pypi-page.yaml
+  - tests/deny-npm-subdomain-with-webhook.yaml
+  - tests/deny-pypi-with-paste-site.yaml
+needs: []
+source: null
+tier: null

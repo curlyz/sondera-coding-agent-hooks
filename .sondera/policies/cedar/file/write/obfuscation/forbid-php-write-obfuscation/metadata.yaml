@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-php-write-obfuscation
+title: "PHP files may not receive obfuscated code"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: medium
+cedar: forbid-php-write-obfuscation.cedar
+doc: forbid-php-write-obfuscation.mdx
+tests:
+  - tests/allow-plain-php.yaml
+  - tests/allow-single-decode.yaml
+  - tests/deny-edit-uppercase-extension.yaml
+  - tests/deny-write-eval-base64.yaml
+needs: []
+source: null
+tier: null

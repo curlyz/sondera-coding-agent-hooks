@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-git-rebase-no-verify
+title: "Shell commands may not skip git hooks with --no-verify"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: forbid-git-rebase-no-verify.cedar
+doc: forbid-git-rebase-no-verify.mdx
+tests:
+  - tests/allow-gap-flag-after-message.yaml
+  - tests/allow-git-commit-normal.yaml
+  - tests/allow-git-push-normal.yaml
+  - tests/deny-git-commit-no-verify.yaml
+  - tests/deny-git-push-no-verify.yaml
+needs: []
+source: null
+tier: null

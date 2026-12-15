@@ -1,0 +1,16 @@
+kind: rule
+id: lol-forbid-git-hooks-modification
+title: "Git hook scripts may not be modified"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: lol-forbid-git-hooks-modification.cedar
+doc: lol-forbid-git-hooks-modification.mdx
+tests:
+  - tests/allow-git-info-exclude.yaml
+  - tests/allow-tracked-githooks-dir.yaml
+  - tests/deny-edit-post-checkout-hook.yaml
+  - tests/deny-write-pre-commit-hook.yaml
+needs: []
+source: null
+tier: null

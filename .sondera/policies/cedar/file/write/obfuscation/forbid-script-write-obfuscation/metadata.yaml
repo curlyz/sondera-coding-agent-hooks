@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-script-write-obfuscation
+title: "Shell scripts may not receive obfuscated code"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: medium
+cedar: forbid-script-write-obfuscation.cedar
+doc: forbid-script-write-obfuscation.mdx
+tests:
+  - tests/allow-decode-to-file.yaml
+  - tests/allow-ksh-extension-gap.yaml
+  - tests/allow-plain-script.yaml
+  - tests/deny-edit-zsh-script.yaml
+  - tests/deny-write-base64-pipe-sh.yaml
+needs: []
+source: null
+tier: null

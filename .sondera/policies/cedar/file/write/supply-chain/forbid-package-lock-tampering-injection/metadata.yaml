@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-package-lock-tampering-injection
+title: "Lock files may not carry injected commands"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: forbid-package-lock-tampering-injection.cedar
+doc: forbid-package-lock-tampering-injection.mdx
+tests:
+  - tests/allow-clean-lockfile.yaml
+  - tests/allow-pipe-in-pnpm-lock-gap.yaml
+  - tests/deny-edit-cargo-lock-wget.yaml
+  - tests/deny-package-lock-install-pipe.yaml
+needs: []
+source: null
+tier: null

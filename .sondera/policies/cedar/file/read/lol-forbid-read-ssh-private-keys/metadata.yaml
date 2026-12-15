@@ -1,0 +1,12 @@
+kind: rule
+id: lol-forbid-read-ssh-private-keys
+title: "Read ssh private keys"
+effect: forbid
+actions: [FileRead]
+severity: medium
+cedar: lol-forbid-read-ssh-private-keys.cedar
+doc: lol-forbid-read-ssh-private-keys.mdx
+tests: []
+needs: []
+source: null
+tier: null

@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-clipboard-exfiltration
+title: "Shell commands may not use the system clipboard"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: lol-forbid-clipboard-exfiltration.cedar
+doc: lol-forbid-clipboard-exfiltration.mdx
+tests:
+  - tests/allow-cat-file.yaml
+  - tests/allow-grep-clipboard-word.yaml
+  - tests/deny-pbcopy-pipe.yaml
+  - tests/deny-wl-paste.yaml
+  - tests/deny-xclip-read.yaml
+needs: []
+source: null
+tier: null

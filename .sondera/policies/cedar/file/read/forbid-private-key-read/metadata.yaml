@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-private-key-read
+title: "Private key and keystore files may not be read"
+effect: forbid
+actions: [FileRead]
+severity: high
+cedar: forbid-private-key-read.cedar
+doc: forbid-private-key-read.mdx
+tests:
+  - tests/allow-read-keyboard-source.yaml
+  - tests/allow-read-public-certificate.yaml
+  - tests/deny-read-keystore-jks.yaml
+  - tests/deny-read-p12-bundle.yaml
+  - tests/deny-read-pem.yaml
+needs: []
+source: null
+tier: null

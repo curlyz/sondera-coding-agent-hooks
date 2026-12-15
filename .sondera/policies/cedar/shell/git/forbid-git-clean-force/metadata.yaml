@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-git-clean-force
+title: "Shell commands may not force-delete untracked files with git clean"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-git-clean-force.cedar
+doc: forbid-git-clean-force.mdx
+tests:
+  - tests/allow-gap-split-and-long-flags.yaml
+  - tests/allow-git-clean-dry-run.yaml
+  - tests/allow-git-status.yaml
+  - tests/deny-git-clean-fd.yaml
+  - tests/deny-git-clean-xdf.yaml
+needs: []
+source: null
+tier: null

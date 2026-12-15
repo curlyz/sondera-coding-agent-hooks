@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-suid-discovery
+title: "Shell commands may not search for setuid files"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: lol-forbid-suid-discovery.cedar
+doc: lol-forbid-suid-discovery.mdx
+tests:
+  - tests/allow-find-by-name.yaml
+  - tests/allow-find-perm-644.yaml
+  - tests/allow-find-perm-u-equals-s-gap.yaml
+  - tests/deny-find-perm-4000.yaml
+  - tests/deny-find-perm-u-s.yaml
+needs: []
+source: null
+tier: null

@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-docker-rm-force
+title: "Shell commands may not force-remove docker containers"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: forbid-docker-rm-force.cedar
+doc: forbid-docker-rm-force.mdx
+tests:
+  - tests/allow-docker-ps.yaml
+  - tests/allow-docker-rm-stopped.yaml
+  - tests/allow-gap-container-rm.yaml
+  - tests/deny-docker-rm-f.yaml
+  - tests/deny-docker-rm-force-long.yaml
+needs: []
+source: null
+tier: null

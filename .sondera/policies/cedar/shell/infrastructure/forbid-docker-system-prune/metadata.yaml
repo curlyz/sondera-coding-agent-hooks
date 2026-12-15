@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-docker-system-prune
+title: "Shell commands may not run docker system prune"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: forbid-docker-system-prune.cedar
+doc: forbid-docker-system-prune.mdx
+tests:
+  - tests/allow-docker-image-prune.yaml
+  - tests/allow-docker-system-df.yaml
+  - tests/deny-docker-system-prune-all-volumes.yaml
+  - tests/deny-docker-system-prune.yaml
+needs: []
+source: null
+tier: null

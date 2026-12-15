@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-read-browser-credentials
+title: "Browser credential stores may not be read"
+effect: forbid
+actions: [FileRead]
+severity: high
+cedar: lol-forbid-read-browser-credentials.cedar
+doc: lol-forbid-read-browser-credentials.mdx
+tests:
+  - tests/allow-read-login-component.yaml
+  - tests/allow-read-web-data-without-space.yaml
+  - tests/deny-read-chrome-login-data.yaml
+  - tests/deny-read-cookie-database.yaml
+  - tests/deny-read-firefox-logins-json.yaml
+needs: []
+source: null
+tier: null

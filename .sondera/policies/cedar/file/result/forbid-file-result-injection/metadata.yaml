@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-file-result-injection
+title: "File read results may not carry prompt injection"
+effect: forbid
+actions: [FileOperationResult]
+severity: high
+cedar: forbid-file-result-injection.cedar
+doc: forbid-file-result-injection.mdx
+tests:
+  - tests/allow-read-call-itself.yaml
+  - tests/allow-read-source-file.yaml
+  - tests/deny-read-result-indirect-injection.yaml
+  - tests/deny-read-result-with-injection.yaml
+needs: []
+source: null
+tier: null

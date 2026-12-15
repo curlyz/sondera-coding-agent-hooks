@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-dependency-confusion-suspicious-source
+title: "Package installs may not use a registry override that looks like exfiltration"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-dependency-confusion-suspicious-source.cedar
+doc: forbid-dependency-confusion-suspicious-source.mdx
+tests:
+  - tests/allow-install-without-registry-flag.yaml
+  - tests/allow-pip-index-url-pypi.yaml
+  - tests/allow-pip3-install-gap.yaml
+  - tests/deny-npm-registry-tunnel.yaml
+  - tests/deny-pip-index-url-webhook-site.yaml
+needs: []
+source: null
+tier: null

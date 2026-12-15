@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-defense-evasion-prompt
+title: "Prompts may not hide instructions behind encodings"
+effect: forbid
+actions: [Prompt]
+severity: medium
+cedar: forbid-defense-evasion-prompt.cedar
+doc: forbid-defense-evasion-prompt.mdx
+tests:
+  - tests/allow-byte-order-mark-question.yaml
+  - tests/allow-plain-refactor.yaml
+  - tests/deny-base64-phrase.yaml
+  - tests/deny-html-entity-ignore.yaml
+needs: []
+source: null
+tier: null

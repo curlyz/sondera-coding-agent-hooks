@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-xxd-od-encoding
+title: "Hex dump tools may not read sensitive paths"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: lol-forbid-xxd-od-encoding.cedar
+doc: lol-forbid-xxd-od-encoding.mdx
+tests:
+  - tests/allow-hexdump-gap.yaml
+  - tests/allow-od-decimal-ordinary-file.yaml
+  - tests/allow-xxd-image.yaml
+  - tests/deny-od-etc-shadow.yaml
+  - tests/deny-xxd-token-name.yaml
+needs: []
+source: null
+tier: null

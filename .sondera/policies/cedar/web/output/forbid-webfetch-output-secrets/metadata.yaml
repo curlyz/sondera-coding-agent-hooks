@@ -1,0 +1,14 @@
+kind: rule
+id: forbid-webfetch-output-secrets
+title: "Fetched page content may not contain detected secrets"
+effect: forbid
+actions: [WebFetchOutput]
+severity: high
+cedar: forbid-webfetch-output-secrets.cedar
+doc: forbid-webfetch-output-secrets.mdx
+tests:
+  - tests/draft-allow-clean-output.yaml
+  - tests/draft-deny-secret-in-output.yaml
+needs: []
+source: null
+tier: null

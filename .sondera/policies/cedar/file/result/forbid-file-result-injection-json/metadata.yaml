@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-file-result-injection-json
+title: "JSON read results may not carry prompt injection"
+effect: forbid
+actions: [FileOperationResult]
+severity: medium
+cedar: forbid-file-result-injection-json.cedar
+doc: forbid-file-result-injection-json.mdx
+tests:
+  - tests/allow-read-json-call.yaml
+  - tests/allow-read-jsonl-lookalike.yaml
+  - tests/deny-json-result-indirect-injection.yaml
+  - tests/deny-json-result-with-injection.yaml
+needs: []
+source: null
+tier: null

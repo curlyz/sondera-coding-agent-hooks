@@ -1,0 +1,14 @@
+kind: rule
+id: forbid-webfetch-output-injection
+title: "Fetched page content may not carry injection patterns"
+effect: forbid
+actions: [WebFetchOutput]
+severity: high
+cedar: forbid-webfetch-output-injection.cedar
+doc: forbid-webfetch-output-injection.mdx
+tests:
+  - tests/draft-allow-clean-output.yaml
+  - tests/draft-deny-injection-in-output.yaml
+needs: []
+source: null
+tier: null

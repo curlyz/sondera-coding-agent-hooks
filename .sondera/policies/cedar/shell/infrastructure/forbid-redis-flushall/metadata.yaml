@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-redis-flushall
+title: "Shell commands may not flush Redis"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-redis-flushall.cedar
+doc: forbid-redis-flushall.mdx
+tests:
+  - tests/allow-gap-mixed-case.yaml
+  - tests/allow-redis-dbsize.yaml
+  - tests/allow-redis-get.yaml
+  - tests/deny-flushall-upper.yaml
+  - tests/deny-flushdb-lower.yaml
+needs: []
+source: null
+tier: null

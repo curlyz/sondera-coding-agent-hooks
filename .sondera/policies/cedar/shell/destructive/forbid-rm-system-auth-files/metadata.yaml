@@ -1,0 +1,18 @@
+kind: rule
+id: forbid-rm-system-auth-files
+title: "Shell commands may not delete system account and sudo files"
+effect: forbid
+actions: [ShellCommand]
+severity: critical
+cedar: forbid-rm-system-auth-files.cedar
+doc: forbid-rm-system-auth-files.mdx
+tests:
+  - tests/allow-cat-etc-passwd.yaml
+  - tests/allow-gap-dot-segment-path.yaml
+  - tests/allow-rm-similar-name-in-tmp.yaml
+  - tests/deny-rm-etc-group.yaml
+  - tests/deny-rm-etc-shadow.yaml
+  - tests/deny-sudo-rm-etc-sudoers.yaml
+needs: []
+source: null
+tier: null

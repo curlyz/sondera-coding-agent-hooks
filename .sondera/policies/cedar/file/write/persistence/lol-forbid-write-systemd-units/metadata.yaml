@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-write-systemd-units
+title: "systemd service units and init scripts may not be written"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: lol-forbid-write-systemd-units.cedar
+doc: lol-forbid-write-systemd-units.mdx
+tests:
+  - tests/allow-timer-unit-gap.yaml
+  - tests/allow-unit-doc.yaml
+  - tests/deny-edit-user-service.yaml
+  - tests/deny-write-init-d-script.yaml
+  - tests/deny-write-system-service.yaml
+needs: []
+source: null
+tier: null

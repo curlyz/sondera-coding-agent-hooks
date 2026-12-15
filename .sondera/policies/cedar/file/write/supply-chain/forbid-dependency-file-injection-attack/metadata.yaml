@@ -1,0 +1,18 @@
+kind: rule
+id: forbid-dependency-file-injection-attack
+title: "Dependency manifests may not carry injected commands"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: forbid-dependency-file-injection-attack.cedar
+doc: forbid-dependency-file-injection-attack.mdx
+tests:
+  - tests/allow-clean-package-json.yaml
+  - tests/allow-pipe-in-unlisted-file-gap.yaml
+  - tests/allow-requirements-pins.yaml
+  - tests/deny-build-rs-pipe.yaml
+  - tests/deny-edit-cargo-toml-obfuscation.yaml
+  - tests/deny-package-json-postinstall-pipe.yaml
+needs: []
+source: null
+tier: null

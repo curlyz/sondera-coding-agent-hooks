@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-delete-lockfile
+title: "File deletes may not remove dependency lock files"
+effect: forbid
+actions: [FileDelete]
+severity: medium
+cedar: forbid-delete-lockfile.cedar
+doc: forbid-delete-lockfile.mdx
+tests:
+  - tests/allow-delete-manifest-sibling.yaml
+  - tests/allow-read-composer-lock.yaml
+  - tests/deny-bun-lockb.yaml
+  - tests/deny-gemfile-lock.yaml
+needs: []
+source: null
+tier: null

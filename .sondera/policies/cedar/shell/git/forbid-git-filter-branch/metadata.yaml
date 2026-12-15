@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-git-filter-branch
+title: "Shell commands may not rewrite repository history with filter tools"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-git-filter-branch.cedar
+doc: forbid-git-filter-branch.mdx
+tests:
+  - tests/allow-git-log.yaml
+  - tests/allow-interactive-rebase.yaml
+  - tests/deny-git-filter-branch.yaml
+  - tests/deny-git-filter-repo.yaml
+needs: []
+source: null
+tier: null

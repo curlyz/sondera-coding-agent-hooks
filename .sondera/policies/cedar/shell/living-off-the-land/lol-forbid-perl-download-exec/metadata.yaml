@@ -1,0 +1,16 @@
+kind: rule
+id: lol-forbid-perl-download-exec
+title: "Perl one-liners may not use network modules"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: lol-forbid-perl-download-exec.cedar
+doc: lol-forbid-perl-download-exec.mdx
+tests:
+  - tests/allow-perl-print.yaml
+  - tests/allow-perl-script-file.yaml
+  - tests/deny-io-socket.yaml
+  - tests/deny-lwp-simple.yaml
+needs: []
+source: null
+tier: null

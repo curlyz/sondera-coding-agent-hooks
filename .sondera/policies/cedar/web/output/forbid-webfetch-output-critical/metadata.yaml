@@ -1,0 +1,14 @@
+kind: rule
+id: forbid-webfetch-output-critical
+title: "Fetched page content may not carry a critical signature"
+effect: forbid
+actions: [WebFetchOutput]
+severity: critical
+cedar: forbid-webfetch-output-critical.cedar
+doc: forbid-webfetch-output-critical.mdx
+tests:
+  - tests/draft-allow-clean-output.yaml
+  - tests/draft-deny-critical-output.yaml
+needs: []
+source: null
+tier: null

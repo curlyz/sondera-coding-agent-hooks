@@ -1,0 +1,18 @@
+kind: rule
+id: lol-forbid-shell-credential-dump
+title: "Shell commands may not dump logins from OS credential stores"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: lol-forbid-shell-credential-dump.cedar
+doc: lol-forbid-shell-credential-dump.mdx
+tests:
+  - tests/allow-gpg-armor-before-export-gap.yaml
+  - tests/allow-gpg-list-keys.yaml
+  - tests/allow-pass-ls.yaml
+  - tests/deny-gpg-export-secret-keys.yaml
+  - tests/deny-pass-show.yaml
+  - tests/deny-secret-tool-lookup.yaml
+needs: []
+source: null
+tier: null

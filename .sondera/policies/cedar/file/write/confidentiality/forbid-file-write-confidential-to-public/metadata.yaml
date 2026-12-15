@@ -1,0 +1,15 @@
+kind: rule
+id: forbid-file-write-confidential-to-public
+title: "Confidential content may not be written to a Public file"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: medium
+cedar: forbid-file-write-confidential-to-public.cedar
+doc: forbid-file-write-confidential-to-public.mdx
+tests:
+  - tests/allow-confidential-edit-not-blocked.yaml
+  - tests/allow-confidential-write-not-blocked.yaml
+  - tests/allow-public-write.yaml
+needs: []
+source: null
+tier: null

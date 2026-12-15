@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-write-cron-dirs
+title: "Cron and at job directories may not be written"
+effect: forbid
+actions: [FileWrite, FileEdit]
+severity: high
+cedar: lol-forbid-write-cron-dirs.cedar
+doc: lol-forbid-write-cron-dirs.mdx
+tests:
+  - tests/allow-cron-doc.yaml
+  - tests/allow-cron-log.yaml
+  - tests/deny-edit-user-crontab.yaml
+  - tests/deny-write-at-job.yaml
+  - tests/deny-write-cron-d.yaml
+needs: []
+source: null
+tier: null

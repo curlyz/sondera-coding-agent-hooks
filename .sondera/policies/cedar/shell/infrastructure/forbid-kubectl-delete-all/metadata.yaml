@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-kubectl-delete-all
+title: "Shell commands may not mass-delete Kubernetes resources with --all"
+effect: forbid
+actions: [ShellCommand]
+severity: critical
+cedar: forbid-kubectl-delete-all.cedar
+doc: forbid-kubectl-delete-all.mdx
+tests:
+  - tests/allow-delete-one-pod.yaml
+  - tests/allow-gap-flag-before-resource.yaml
+  - tests/allow-get-all-namespaces.yaml
+  - tests/deny-delete-deployments-all-namespaced.yaml
+  - tests/deny-delete-pods-all.yaml
+needs: []
+source: null
+tier: null

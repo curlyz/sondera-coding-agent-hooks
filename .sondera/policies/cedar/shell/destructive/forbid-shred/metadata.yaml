@@ -1,0 +1,17 @@
+kind: rule
+id: forbid-shred
+title: "Shell commands may not shred files"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-shred.cedar
+doc: forbid-shred.mdx
+tests:
+  - tests/allow-file-named-shredder.yaml
+  - tests/allow-gap-srm.yaml
+  - tests/allow-ls.yaml
+  - tests/deny-shred-passes.yaml
+  - tests/deny-shred-u.yaml
+needs: []
+source: null
+tier: null

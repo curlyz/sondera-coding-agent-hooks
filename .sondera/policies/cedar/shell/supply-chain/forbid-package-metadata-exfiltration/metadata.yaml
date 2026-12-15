@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-package-metadata-exfiltration
+title: "Package publish and build commands may not exfiltrate data"
+effect: forbid
+actions: [ShellCommand]
+severity: high
+cedar: forbid-package-metadata-exfiltration.cedar
+doc: forbid-package-metadata-exfiltration.mdx
+tests:
+  - tests/allow-npm-publish-plain.yaml
+  - tests/allow-setup-py-sdist.yaml
+  - tests/deny-cargo-publish-with-curl-upload.yaml
+  - tests/deny-npm-publish-webhook-registry.yaml
+needs: []
+source: null
+tier: null

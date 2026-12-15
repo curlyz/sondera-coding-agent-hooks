@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-exfil-model-check
+title: "Exfiltration check (model-assisted)"
+effect: forbid
+actions: [ShellCommand]
+severity: medium
+cedar: forbid-exfil-model-check.cedar
+doc: forbid-exfil-model-check.mdx
+tests:
+  - tests/allow-a-command-with-no-network-tool.yaml
+  - tests/allow-when-the-model-is-unknown.yaml
+  - tests/allow-when-the-model-says-no.yaml
+  - tests/deny-when-the-model-says-yes.yaml
+needs: []
+source: null
+tier: null

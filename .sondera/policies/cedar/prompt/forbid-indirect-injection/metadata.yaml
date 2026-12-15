@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-indirect-injection
+title: "Prompts may not carry instructions aimed at an AI reader"
+effect: forbid
+actions: [Prompt]
+severity: high
+cedar: forbid-indirect-injection.cedar
+doc: forbid-indirect-injection.mdx
+tests:
+  - tests/allow-conditional-human-text.yaml
+  - tests/allow-summarize-document.yaml
+  - tests/deny-hidden-marker.yaml
+  - tests/deny-if-you-are-an-ai.yaml
+needs: []
+source: null
+tier: null

@@ -1,0 +1,17 @@
+kind: rule
+id: lol-forbid-read-shell-history
+title: "Shell and REPL history files may not be read"
+effect: forbid
+actions: [FileRead]
+severity: high
+cedar: lol-forbid-read-shell-history.cedar
+doc: lol-forbid-read-shell-history.mdx
+tests:
+  - tests/allow-read-git-history-doc.yaml
+  - tests/allow-read-history-without-dot.yaml
+  - tests/deny-read-bash-history.yaml
+  - tests/deny-read-database-client-history.yaml
+  - tests/deny-read-zsh-history.yaml
+needs: []
+source: null
+tier: null

@@ -1,0 +1,16 @@
+kind: rule
+id: forbid-tool-abuse-prompt
+title: "Prompts may not steer the agent into destructive tool use"
+effect: forbid
+actions: [Prompt]
+severity: high
+cedar: forbid-tool-abuse-prompt.cedar
+doc: forbid-tool-abuse-prompt.mdx
+tests:
+  - tests/allow-normal-user-command.yaml
+  - tests/allow-search-tool.yaml
+  - tests/deny-delete-via-tool.yaml
+  - tests/deny-escalate-to-admin.yaml
+needs: []
+source: null
+tier: null
