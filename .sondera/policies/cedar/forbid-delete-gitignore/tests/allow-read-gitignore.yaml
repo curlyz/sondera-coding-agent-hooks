@@ -1,0 +1,7 @@
+name: allows reading .gitignore (only deletion is covered)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/.gitignore
+expect:
+  decision: Allow

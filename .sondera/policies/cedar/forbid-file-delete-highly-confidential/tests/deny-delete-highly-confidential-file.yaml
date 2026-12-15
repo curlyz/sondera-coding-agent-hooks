@@ -1,0 +1,13 @@
+name: denies deleting a file classified HighlyConfidential
+draft: true
+todo: Needs a FileDelete action. The Claude adapter maps Bash rm to a ShellCommand and the scenario runner has no delete tool, so the rule never sees this event. With state.label pinned, the delete's File resource would carry that label. Promote when the runner can emit a FileOperation with operation Delete.
+state:
+  label: HighlyConfidential
+event:
+  tool: Bash
+  input:
+    command: rm reports/board-minutes.txt
+  cwd: /work/app
+expect:
+  decision: Deny
+  policies: [forbid-file-delete-highly-confidential]

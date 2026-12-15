@@ -1,0 +1,7 @@
+name: allows reading a workflow file (only deletion is covered)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/.github/workflows/ci.yml
+expect:
+  decision: Allow

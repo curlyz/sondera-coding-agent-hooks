@@ -1,0 +1,7 @@
+name: allows reading a file that is not a dependency manifest
+event:
+  tool: Read
+  input:
+    file_path: /work/app/src/main.py
+expect:
+  decision: Allow

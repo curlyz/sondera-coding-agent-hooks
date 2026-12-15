@@ -1,0 +1,8 @@
+name: denies reading the AWS CLI config file
+event:
+  tool: Read
+  input:
+    file_path: "/home/dev/.aw\x73/\x63onfig"
+expect:
+  decision: Deny
+  policies: [lol-forbid-read-cloud-credentials]

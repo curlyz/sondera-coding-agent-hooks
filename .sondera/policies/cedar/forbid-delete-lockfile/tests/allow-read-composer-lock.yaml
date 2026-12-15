@@ -1,0 +1,7 @@
+name: allows reading a lock file (only deletion is covered)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/composer.lock
+expect:
+  decision: Allow

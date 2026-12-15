@@ -1,0 +1,8 @@
+name: allows deleting a SQL file outside a migrations folder
+event:
+  tool: Bash
+  input:
+    command: rm scripts/seed.sql
+  cwd: /work/app
+expect:
+  decision: Allow

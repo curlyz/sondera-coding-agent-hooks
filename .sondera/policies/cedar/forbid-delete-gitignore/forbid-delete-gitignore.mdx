@@ -1,29 +1,41 @@
 ---
 id: forbid-delete-gitignore
-title: "Delete gitignore"
+title: "File deletes may not remove .gitignore"
 effect: forbid
 actions: [FileDelete]
-draft: true
+severity: medium
 ---
 
-# Delete gitignore
+# File deletes may not remove .gitignore
 
 ## What it blocks
 
-Block deletion of .gitignore
+A structured file delete (`FileDelete`) of any path ending in `.gitignore`, at the repository
+root or nested in a package.
 
 ## Why
 
-Can cause secrets and build artifacts to be committed.
+`.gitignore` is what keeps `.env` files, keys, `node_modules` and build output out of commits.
+With it gone, the next `git add .` can commit secrets and thousands of generated files.
 
 ## How it decides
 
 <Cedar/>
 
+A single `like` on `context.path_normalized` (lower-cased, slash-normalized). No label, signature
+or model is read.
+
 ## Scenarios
 
 <Scenarios/>
 
+The deny scenarios are drafts: the runner sends events through the Claude adapter, which maps
+`Bash rm` to a `ShellCommand`, not a `FileDelete`, so this rule cannot fire from a scenario yet.
+The allow scenarios are real.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Cannot be exercised through Claude Code today, for the reason above.
+- `*.gitignore` is a suffix match: `foo.gitignore` is blocked, and `.git/info/exclude` or a
+  global ignore file is not covered.
+- Emptying the file with a Write or Edit is not a delete and is not caught.

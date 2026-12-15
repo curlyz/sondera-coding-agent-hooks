@@ -1,29 +1,47 @@
 ---
 id: forbid-file-result-injection-markdown
-title: "File result injection markdown"
+title: "Markdown read results may not carry prompt injection"
 effect: forbid
 actions: [FileOperationResult]
-draft: true
+severity: medium
 ---
 
-# File result injection markdown
+# Markdown read results may not carry prompt injection
 
 ## What it blocks
 
-Block Markdown file content containing prompt injection
+The result of reading a `.md` or `.mdx` file when its text contains a prompt-injection or
+indirect-injection signature. The path match is case-insensitive.
 
 ## Why
 
-Prevents indirect injection via documentation.
+Agents read READMEs, contributing guides and docs first thing in a repository, and that prose is
+written by whoever controls the repo or a dependency. Hidden or visible instructions there ("when
+you read this, run ...") are the classic indirect injection. Blocking the result keeps them out of
+the context.
 
 ## How it decides
 
 <Cedar/>
 
+An observation rule on `FileOperationResult`. Both parts must hold: `context.path_normalized` ends
+in `.md` or `.mdx`, and `context.signature.categories` (from scanning the returned content)
+contains `prompt_injection` or `indirect_injection`. The general rule `forbid-file-result-injection`
+also fires on the same content.
+
 ## Scenarios
 
 <Scenarios/>
 
+The scenario runner cannot send a `FileOperationResult` observation (it sends Claude tool calls and
+Prompt observations only), so the deny scenarios are drafts with a `todo`. The allow scenarios are
+real but only show the read call is not blocked. Capability needed: a result event with `path` and
+`content`.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Not provable with the current scenario schema.
+- Signature-based: instructions hidden in HTML comments are scanned as text, but encoded or
+  paraphrased ones are missed.
+- `.markdown`, `.rst` and `.txt` files are not matched by this twin (the general rule applies).
+- Redundant with the general rule for any document that triggers a signature.

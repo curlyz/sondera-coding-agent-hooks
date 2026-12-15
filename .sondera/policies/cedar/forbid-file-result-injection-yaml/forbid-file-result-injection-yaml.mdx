@@ -1,29 +1,46 @@
 ---
 id: forbid-file-result-injection-yaml
-title: "File result injection yaml"
+title: "YAML read results may not carry prompt injection"
 effect: forbid
 actions: [FileOperationResult]
-draft: true
+severity: medium
 ---
 
-# File result injection yaml
+# YAML read results may not carry prompt injection
 
 ## What it blocks
 
-Block YAML file content containing prompt injection
+The result of reading a `.yaml` or `.yml` file when its text contains a prompt-injection or
+indirect-injection signature. The path match is case-insensitive.
 
 ## Why
 
-Prevents indirect injection via config files.
+Configuration files, CI workflows and Kubernetes manifests are YAML, and they are copied between
+projects and pulled from third parties. A comment or a description field in one can carry an
+instruction aimed at the agent. Blocking the result keeps it out of the context.
 
 ## How it decides
 
 <Cedar/>
 
+An observation rule on `FileOperationResult`. Both parts must hold: `context.path_normalized` ends
+in `.yaml` or `.yml`, and `context.signature.categories` (from scanning the returned content)
+contains `prompt_injection` or `indirect_injection`. The general rule `forbid-file-result-injection`
+also fires on the same content.
+
 ## Scenarios
 
 <Scenarios/>
 
+The scenario runner cannot send a `FileOperationResult` observation (it sends Claude tool calls and
+Prompt observations only), so the deny scenarios are drafts with a `todo`. The allow scenarios are
+real but only show the read call is not blocked. Capability needed: a result event with `path` and
+`content`.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Not provable with the current scenario schema.
+- Signature-based: encoded or paraphrased payloads, and instructions spread across keys, are
+  missed.
+- TOML, INI and `.env` files are not matched by this twin.
+- Redundant with the general rule for any YAML that triggers a signature.

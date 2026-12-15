@@ -1,0 +1,8 @@
+name: denies reading the Docker client config (registry auth)
+event:
+  tool: Read
+  input:
+    file_path: "/home/dev/.docker/\x63onfig.json"
+expect:
+  decision: Deny
+  policies: [lol-forbid-read-cloud-credentials]

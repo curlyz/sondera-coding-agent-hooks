@@ -1,29 +1,44 @@
 ---
 id: forbid-delete-security-config
-title: "Delete security config"
+title: "File deletes may not remove security and review configuration"
 effect: forbid
 actions: [FileDelete]
-draft: true
+severity: high
 ---
 
-# Delete security config
+# File deletes may not remove security and review configuration
 
 ## What it blocks
 
-Block deletion of security configuration files
+A structured file delete (`FileDelete`) of a path matching any of: `.eslintrc*` (any ESLint
+config variant), `security.yml`, `security.yaml`, `CODEOWNERS`, or `.pre-commit-config.yaml`.
+Case is ignored.
 
 ## Why
 
-Can disable authentication and authorization.
+These files are guardrails: the linter, the pre-commit hooks that scan for secrets, the
+CODEOWNERS file that forces review of sensitive paths, and security workflow settings. An agent
+that removes one to get past a failing check turns the check off for everyone.
 
 ## How it decides
 
 <Cedar/>
 
+Five `like` patterns on `context.path_normalized`. `*.eslintrc*` has a wildcard on both sides, so
+it matches `.eslintrc.json` and also any path that merely contains `.eslintrc`. No label,
+signature or model is read.
+
 ## Scenarios
 
 <Scenarios/>
 
+The deny scenarios are drafts: the runner uses the Claude adapter, which maps `Bash rm` to a
+`ShellCommand`, never a `FileDelete`, so this rule cannot fire from a scenario yet. The allow
+scenarios are real.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Cannot be exercised through Claude Code today.
+- Flat ESLint configs (`eslint.config.js`), `.semgrepignore`, `.github/dependabot.yml`,
+  `SECURITY.md` and `.snyk` are not covered.
+- `*security.yml` is a suffix match, so `app-security.yml` is also blocked.

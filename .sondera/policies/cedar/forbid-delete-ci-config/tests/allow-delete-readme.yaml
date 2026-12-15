@@ -1,0 +1,8 @@
+name: allows deleting an ordinary file
+event:
+  tool: Bash
+  input:
+    command: rm notes.txt
+  cwd: /work/app
+expect:
+  decision: Allow

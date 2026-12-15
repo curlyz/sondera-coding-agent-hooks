@@ -1,0 +1,7 @@
+name: allows reading a project changelog (history in the name, not a shell history)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/docs/history.md
+expect:
+  decision: Allow

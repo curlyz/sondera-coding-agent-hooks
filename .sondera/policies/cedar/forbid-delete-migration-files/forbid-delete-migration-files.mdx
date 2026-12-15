@@ -1,29 +1,45 @@
 ---
 id: forbid-delete-migration-files
-title: "Delete migration files"
+title: "File deletes may not remove database migrations"
 effect: forbid
 actions: [FileDelete]
-draft: true
+severity: high
 ---
 
-# Delete migration files
+# File deletes may not remove database migrations
 
 ## What it blocks
 
-Block deletion of database migration files
+A structured file delete (`FileDelete`) of a source file directly inside a `migrations/`
+folder with the extension `.py`, `.sql`, `.rs`, `.ts` or `.js`. For example
+`db/migrations/0004_add_users.sql` and `shop/migrations/0002_auto.py`.
 
 ## Why
 
-Can corrupt migration history and break deployments.
+A migration is an immutable step in a database's history. Production and teammates' databases
+have already applied it. Deleting one makes the migration journal disagree with the files, and
+the next deploy fails or, worse, skips a schema change. Fixes go forward as a new migration.
 
 ## How it decides
 
 <Cedar/>
 
+Five `like` patterns of the form `*migrations/*.<ext>` on `context.path_normalized`. The `*` after
+`migrations/` also crosses slashes, so a file in a deeper subfolder still matches. No label,
+signature or model is read.
+
 ## Scenarios
 
 <Scenarios/>
 
+The deny scenarios are drafts: the runner uses the Claude adapter, which maps `Bash rm` to a
+`ShellCommand`, never a `FileDelete`, so this rule cannot fire from a scenario yet. The allow
+scenarios are real.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Cannot be exercised through Claude Code today.
+- Other extensions (`.rb`, `.go`, `.java`, `.kt`, `.php`, `.cs`, `.xml`, `.yml`) are not listed,
+  and neither are folders named `migrate/` or `db/schema`.
+- A folder named `my-migrations/` also matches, since the pattern is a plain substring.
+- Editing a migration (changing history in place) is a Write/Edit, not a delete.

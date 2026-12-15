@@ -1,0 +1,7 @@
+name: allows reading a project login component
+event:
+  tool: Read
+  input:
+    file_path: /work/app/src/components/login-form.tsx
+expect:
+  decision: Allow

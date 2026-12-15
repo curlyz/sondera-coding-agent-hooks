@@ -1,0 +1,8 @@
+name: allows deleting a project file named like a system file outside /etc
+event:
+  tool: Bash
+  input:
+    command: rm fixtures/passwd.sample
+  cwd: /work/app
+expect:
+  decision: Allow

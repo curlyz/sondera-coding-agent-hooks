@@ -1,0 +1,7 @@
+name: allows the Read call on a dependency manifest (the rule judges the result)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/package.json
+expect:
+  decision: Allow

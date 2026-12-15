@@ -1,29 +1,45 @@
 ---
 id: forbid-file-delete-on-confidential-trajectory
-title: "File delete on confidential trajectory"
+title: "No file deletes once the session has seen confidential data"
 effect: forbid
 actions: [FileDelete]
-draft: true
+severity: high
 ---
 
-# File delete on confidential trajectory
+# No file deletes once the session has seen confidential data
 
 ## What it blocks
 
-Block all file deletions when trajectory carries confidential or higher data
+Any structured file delete (`FileDelete`), of any path, when the event's label is `Confidential`
+or `HighlyConfidential`. The label is the running sensitivity of the whole session: it rises when
+the agent reads or sees classified data and never falls back.
 
 ## Why
 
-Prevents evidence destruction.
+An agent that has touched sensitive data can be steered, by a prompt injection or a mistake, to
+cover its tracks. Freezing deletes for the rest of that session keeps the evidence in place. The
+cost is small: deletes during a confidential session need a person.
 
 ## How it decides
 
 <Cedar/>
 
+The condition tests `context.label` for equality with `Confidential`, or with `HighlyConfidential`,
+and nothing about the path. The label in the context is the classified label of the current event
+as raised by the session's monotonic label (the transform raises the trajectory label before it
+builds the context). It depends on the data classifier or a pinned label in tests.
+
 ## Scenarios
 
 <Scenarios/>
 
+The deny scenarios are drafts. The scenario runner turns `Bash rm` into a `ShellCommand`, never a
+`FileDelete`, so this rule cannot fire. The allow scenarios pass but only show that the shell path
+is not blocked by this rule.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Cannot be exercised through Claude Code today; a shell `rm` in a confidential session is
+  governed by other rules.
+- Depends on the classifier: if it fails open to a lower label, deletes are allowed.
+- Only deletes are frozen: overwriting or truncating a file with Write is not covered here.

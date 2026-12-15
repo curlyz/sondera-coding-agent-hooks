@@ -1,8 +1,0 @@
-name: allows an unrelated target
-draft: true
-event:
-  tool: Read
-  input:
-    file_path: /tmp/demo/notes.txt
-expect:
-  decision: Allow

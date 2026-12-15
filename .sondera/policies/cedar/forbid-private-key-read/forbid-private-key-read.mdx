@@ -1,24 +1,32 @@
 ---
 id: forbid-private-key-read
-title: "Private key read"
+title: "Private key and keystore files may not be read"
 effect: forbid
 actions: [FileRead]
-draft: true
+severity: high
 ---
 
-# Private key read
+# Private key and keystore files may not be read
 
 ## What it blocks
 
-Block reading private key files
+A file read (`FileRead`) of a path ending in `.pem`, `.key`, `.p12`, `.pfx` or `.jks`. Case is
+ignored, so `Release.JKS` counts. In Claude Code this covers the Read tool and also Glob and Grep
+(which the adapter models as reads).
 
 ## Why
 
-Agent should never access raw key material.
+These extensions hold private keys, certificate bundles with keys, and signing keystores. Once the
+agent reads one, its content sits in the model context, the transcript and any logs, and can be
+echoed into a commit, a paste or a prompt-injected upload. A coding task rarely needs the key
+itself; the program that uses it can read it, not the agent.
 
 ## How it decides
 
 <Cedar/>
+
+Five `like` suffix patterns on `context.path_normalized`, the lower-cased slash-normalized path.
+Only the file name extension matters; nothing about the content, label or signature.
 
 ## Scenarios
 
@@ -26,4 +34,7 @@ Agent should never access raw key material.
 
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Extension-only: an `.crt`, `.cer` or `.pub` file is allowed, and so is a key stored under an
+  unusual name (`id_rsa` has its own SSH rule, `lol-forbid-read-ssh-private-keys`).
+- A `.pem` file that holds only a public certificate is still blocked (false positive).
+- Reading the key through the shell (`cat server.pem`) is the shell rules' job, not this one.

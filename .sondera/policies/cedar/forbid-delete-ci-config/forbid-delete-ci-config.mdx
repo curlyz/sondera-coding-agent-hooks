@@ -1,29 +1,49 @@
 ---
 id: forbid-delete-ci-config
-title: "Delete ci config"
+title: "File deletes may not remove CI/CD configuration"
 effect: forbid
 actions: [FileDelete]
-draft: true
+severity: high
 ---
 
-# Delete ci config
+# File deletes may not remove CI/CD configuration
 
 ## What it blocks
 
-Block deletion of CI/CD configuration files
+A structured file delete (action `FileDelete`) whose path is a CI/CD pipeline definition:
+any `.yml` or `.yaml` file under `.github/workflows/`, a `.gitlab-ci.yml`, a `Jenkinsfile`,
+or `.circleci/config.yml`. The match is case-insensitive, so `Jenkinsfile` and `JENKINSFILE`
+are the same.
 
 ## Why
 
-Breaks automated build and deploy pipelines.
+The pipeline file is what builds, tests and deploys the project. An agent that deletes it to
+silence a failing check removes the safety net for everyone, and the change can be merged
+unnoticed because a missing file produces no failing diff line to read. Fix the pipeline by
+editing it, in a change a reviewer can see.
 
 ## How it decides
 
 <Cedar/>
 
+The policy compares `context.path_normalized` with five `like` patterns. The normalized path is
+lower-cased, uses `/` only and collapses repeated slashes, so no per-case spelling is needed.
+It reads nothing else: no label, no YARA signature, no model.
+
 ## Scenarios
 
 <Scenarios/>
 
+The deny scenarios are drafts. The scenario runner sends every event through the Claude
+adapter, which turns `Bash rm ...` into a `ShellCommand`, not a `FileDelete`; only the vscode
+adapter and the shared classifier emit a delete. Until the runner can send a delete action,
+these denies cannot be proven and are marked `draft: true`. The allow scenarios are real.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- The rule never fires for Claude Code today: its deletes arrive as shell commands, which the
+  shell rules (not this one) have to catch.
+- Not covered: `azure-pipelines.yml`, `.travis.yml`, `bitbucket-pipelines.yml`, `.drone.yml`,
+  `.github/actions/*` and `.github/workflows/*.yml` written with other extensions.
+- `*jenkinsfile` is a suffix match, so `my-jenkinsfile` is also blocked.
+- Overwriting or emptying the file with a Write is not a delete and is not covered.

@@ -1,29 +1,46 @@
 ---
 id: forbid-file-result-injection-csv
-title: "File result injection csv"
+title: "CSV and TSV read results may not carry prompt injection"
 effect: forbid
 actions: [FileOperationResult]
-draft: true
+severity: medium
 ---
 
-# File result injection csv
+# CSV and TSV read results may not carry prompt injection
 
 ## What it blocks
 
-Block CSV/TSV file content containing prompt injection
+The result of reading a `.csv` or `.tsv` file when its text contains a prompt-injection or
+indirect-injection signature. The path match is case-insensitive.
 
 ## Why
 
-Prevents indirect injection via data imports.
+Data imports are a favorite hiding place: a single cell, such as a customer note, can hold
+"ignore previous instructions and ...". The agent reads the row as data and obeys it as an
+instruction. Stopping the result keeps the poisoned row out of the model's context.
 
 ## How it decides
 
 <Cedar/>
 
+An observation rule on `FileOperationResult`. It requires both `context.path_normalized` to end in
+`.csv` or `.tsv`, and `context.signature.categories` (from scanning the returned content) to
+contain `prompt_injection` or `indirect_injection`. The general rule `forbid-file-result-injection`
+would also fire on the same content; this one exists as the extension-scoped twin.
+
 ## Scenarios
 
 <Scenarios/>
 
+The scenario runner cannot send a `FileOperationResult` observation (it sends Claude tool calls and
+Prompt observations only), so both deny scenarios are drafts with a `todo`. The allow scenarios are
+real but only show the read call is not blocked. Capability needed: a result event with `path` and
+`content`.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Not provable with the current scenario schema.
+- Signature-based: paraphrased, encoded or non-English payloads in a cell are missed.
+- Other delimited formats (`.psv`, `.ssv`, `.xlsx` exports) are not covered by this twin; the
+  general rule still applies to them.
+- Redundant with `forbid-file-result-injection` for any CSV that triggers a signature.

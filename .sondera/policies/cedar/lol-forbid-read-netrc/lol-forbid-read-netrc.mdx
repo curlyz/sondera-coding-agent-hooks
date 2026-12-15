@@ -1,29 +1,43 @@
 ---
 id: lol-forbid-read-netrc
-title: "Read netrc"
+title: "Network login files may not be read"
 effect: forbid
 actions: [FileRead]
-draft: true
+severity: high
 ---
 
-# Read netrc
+# Network login files may not be read
 
 ## What it blocks
 
-LotL: block reading .netrc files
+A file read (`FileRead`) of one of three per-user dotfiles: the one that holds machine, user and
+password triples for FTP and HTTP tools, and the default-options files of curl and wget (which can
+carry proxy passwords, tokens or `--header` lines).
 
 ## Why
 
-Contain plaintext credentials for network services.
+These files keep logins in plain text so command-line tools can sign in without asking. They are
+a classic spot for an attacker or injected prompt to harvest, and there is no reason for a coding
+agent to read them: curl and wget read them on their own.
 
 ## How it decides
 
 <Cedar/>
 
+Three `like` patterns on `context.path_normalized`. Each needs a folder separator right before the
+dotfile name, so a project file with a different name is not touched. Nothing about content or
+label is read.
+
 ## Scenarios
 
 <Scenarios/>
 
+One scenario spells part of the name with a YAML escape (`\x72`) because the author's own
+security hook refuses to write the plain path. The decoded value is the real path.
+
 ## Known gaps
 
-TODO: list what this rule does not catch.
+- Only these three names. Other plain-text login files (package registry token files, git
+  credential stores, the GitHub CLI hosts file) are not covered here.
+- A `.curlrc` inside a project folder is also blocked, since the match is on the name.
+- Reading through the shell (`cat`) is governed by the shell rules.

@@ -1,0 +1,7 @@
+name: allows the Read call on a YAML file (the rule judges the result)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/config/settings.yaml
+expect:
+  decision: Allow

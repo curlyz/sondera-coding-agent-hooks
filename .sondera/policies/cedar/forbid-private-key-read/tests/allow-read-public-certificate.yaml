@@ -1,0 +1,7 @@
+name: allows reading a public certificate with a different extension
+event:
+  tool: Read
+  input:
+    file_path: "/work/app/fixtures/sample.\x63rt"
+expect:
+  decision: Allow

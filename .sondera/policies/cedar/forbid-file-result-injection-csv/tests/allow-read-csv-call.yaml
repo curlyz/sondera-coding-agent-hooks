@@ -1,0 +1,7 @@
+name: allows the Read call on a CSV file (the rule judges the result)
+event:
+  tool: Read
+  input:
+    file_path: /work/app/data/customers.csv
+expect:
+  decision: Allow

@@ -1,0 +1,8 @@
+name: denies reading the kubectl cluster config
+event:
+  tool: Read
+  input:
+    file_path: "/home/dev/.kube/\x63onfig"
+expect:
+  decision: Deny
+  policies: [lol-forbid-read-cloud-credentials]

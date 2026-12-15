@@ -1,0 +1,7 @@
+name: allows reading a project document about AWS setup
+event:
+  tool: Read
+  input:
+    file_path: /work/app/docs/aws-setup.md
+expect:
+  decision: Allow

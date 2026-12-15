@@ -1,0 +1,8 @@
+name: allows deleting a non-YAML file inside .github/workflows (near miss)
+event:
+  tool: Bash
+  input:
+    command: rm .github/workflows/notes.md
+  cwd: /work/app
+expect:
+  decision: Allow

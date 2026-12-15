@@ -1,0 +1,10 @@
+name: denies a file read result with an indirect-injection signature, any extension
+draft: true
+todo: Needs a FileOperationResult observation whose content matches the indirect_injection category. The runner cannot send an observation of a read result, so this event stands in for the originating call only.
+event:
+  tool: Read
+  input:
+    file_path: /work/app/vendor/readme.rst
+expect:
+  decision: Deny
+  policies: [forbid-file-result-injection]
