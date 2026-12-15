@@ -173,6 +173,40 @@ export const RunEventsSubscription = graphql(`
   }
 `);
 
+export const ProjectEventsSubscription = graphql(`
+  subscription ProjectEvents($projectPath: String) {
+    events(projectPath: $projectPath) {
+      id
+    }
+  }
+`);
+
+export const ActivityQuery = graphql(`
+  query Activity($projectPath: String) {
+    events(first: 80, projectPath: $projectPath) {
+      edges {
+        node {
+          id
+          timestamp
+          agent
+          type
+          category
+          data
+          projectPath
+          decision {
+            decision
+            mode
+            policies {
+              id
+              description
+            }
+          }
+        }
+      }
+    }
+  }
+`);
+
 export const ProjectsQuery = graphql(`
   query Projects($search: String) {
     projects(search: $search) {
@@ -276,6 +310,67 @@ export const IncidentStatsQuery = graphql(`
         perDay {
           day
           count
+        }
+      }
+    }
+  }
+`);
+
+export const RuleIncidentCountsQuery = graphql(`
+  query RuleIncidentCounts($project: ID) {
+    rules {
+      id
+      incidentStats(project: $project) {
+        total
+        perDay {
+          day
+          count
+        }
+      }
+    }
+  }
+`);
+
+export const ProjectIncidentsQuery = graphql(`
+  query ProjectIncidents($path: String!, $project: ID!) {
+    project(path: $path) {
+      path
+      name
+      kind
+      runs
+      denies
+    }
+    incidents(project: $project, first: 100) {
+      totalCount
+      edges {
+        node {
+          id
+          at
+          rule {
+            id
+            title
+          }
+          ruleIds
+          decision {
+            decision
+            mode
+          }
+          mode
+          project {
+            path
+            name
+          }
+          cwd
+          agent
+          sessionId
+          action
+          reason
+          conversation {
+            role
+            text
+          }
+          outcome
+          falsePositive
         }
       }
     }

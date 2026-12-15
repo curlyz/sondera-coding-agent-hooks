@@ -1,5 +1,4 @@
 import { LockIcon } from "@hugeicons/core-free-icons";
-import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { RuleMode } from "@/gql/graphql";
@@ -24,32 +23,7 @@ type State = {
 
 export function RuleModeCell({ project, state }: { project: string; state: State }) {
   const set = useSetRuleMode(project);
-  const change = (mode: RuleMode | null) => {
-    const before = state;
-    set.mutate(
-      { ruleId: state.ruleId, mode },
-      {
-        onSuccess: (r) => {
-          const saved = r.setProjectRuleMode.savedIn ?? "~/.sondera/projects.toml";
-          toast(
-            mode ? `${state.ruleId}: ${mode.toLowerCase()}` : `${state.ruleId}: back to default`,
-            {
-              description: `Saved in ${saved}`,
-              action: {
-                label: "Undo",
-                onClick: () =>
-                  set.mutate({
-                    ruleId: state.ruleId,
-                    mode: before.source === "PROJECT" ? before.mode : null,
-                  }),
-              },
-            },
-          );
-        },
-        onError: (e) => toast.error(e.message),
-      },
-    );
-  };
+  const change = (mode: RuleMode | null) => set.mutate({ ruleId: state.ruleId, mode });
   return (
     <div className="flex items-center gap-2">
       <div

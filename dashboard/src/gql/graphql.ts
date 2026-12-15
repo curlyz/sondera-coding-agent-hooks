@@ -192,6 +192,37 @@ export type RunEventsSubscriptionVariables = Exact<{
 
 export type RunEventsSubscription = { events: { id: string } };
 
+export type ProjectEventsSubscriptionVariables = Exact<{
+  projectPath?: string | null | undefined;
+}>;
+
+export type ProjectEventsSubscription = { events: { id: string } };
+
+export type ActivityQueryVariables = Exact<{
+  projectPath?: string | null | undefined;
+}>;
+
+export type ActivityQuery = {
+  events: {
+    edges: Array<{
+      node: {
+        id: string;
+        timestamp: string;
+        agent: string | null;
+        type: string;
+        category: string;
+        data: unknown;
+        projectPath: string | null;
+        decision: {
+          decision: Verdict;
+          mode: string | null;
+          policies: Array<{ id: string; description: string }>;
+        } | null;
+      };
+    }>;
+  };
+};
+
 export type ProjectsQueryVariables = Exact<{
   search?: string | null | undefined;
 }>;
@@ -296,6 +327,48 @@ export type IncidentStatsQueryVariables = Exact<{
 
 export type IncidentStatsQuery = {
   rule: { incidentStats: { total: number; perDay: Array<{ day: string; count: number }> } } | null;
+};
+
+export type RuleIncidentCountsQueryVariables = Exact<{
+  project?: string | number | null | undefined;
+}>;
+
+export type RuleIncidentCountsQuery = {
+  rules: Array<{
+    id: string;
+    incidentStats: { total: number; perDay: Array<{ day: string; count: number }> };
+  }>;
+};
+
+export type ProjectIncidentsQueryVariables = Exact<{
+  path: string;
+  project: string | number;
+}>;
+
+export type ProjectIncidentsQuery = {
+  project: { path: string; name: string; kind: string; runs: number; denies: number } | null;
+  incidents: {
+    totalCount: number;
+    edges: Array<{
+      node: {
+        id: string;
+        at: string;
+        ruleIds: Array<string>;
+        mode: string;
+        cwd: string | null;
+        agent: string;
+        sessionId: string;
+        action: unknown;
+        reason: string;
+        outcome: IncidentOutcome;
+        falsePositive: boolean;
+        rule: { id: string; title: string };
+        decision: { decision: Verdict; mode: string | null };
+        project: { path: string; name: string } | null;
+        conversation: Array<{ role: string; text: string }>;
+      };
+    }>;
+  };
 };
 
 export type MarkFalsePositiveMutationVariables = Exact<{
@@ -787,6 +860,136 @@ export const RunEventsDocument = {
     },
   ],
 } as unknown as DocumentNode<RunEventsSubscription, RunEventsSubscriptionVariables>;
+export const ProjectEventsDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "subscription",
+      name: { kind: "Name", value: "ProjectEvents" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "projectPath" } },
+          type: { kind: "NamedType", name: { kind: "Name", value: "String" } },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "events" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "projectPath" },
+                value: { kind: "Variable", name: { kind: "Name", value: "projectPath" } },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [{ kind: "Field", name: { kind: "Name", value: "id" } }],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<ProjectEventsSubscription, ProjectEventsSubscriptionVariables>;
+export const ActivityDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "query",
+      name: { kind: "Name", value: "Activity" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "projectPath" } },
+          type: { kind: "NamedType", name: { kind: "Name", value: "String" } },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "events" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "first" },
+                value: { kind: "IntValue", value: "80" },
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "projectPath" },
+                value: { kind: "Variable", name: { kind: "Name", value: "projectPath" } },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "edges" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "node" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            { kind: "Field", name: { kind: "Name", value: "id" } },
+                            { kind: "Field", name: { kind: "Name", value: "timestamp" } },
+                            { kind: "Field", name: { kind: "Name", value: "agent" } },
+                            { kind: "Field", name: { kind: "Name", value: "type" } },
+                            { kind: "Field", name: { kind: "Name", value: "category" } },
+                            { kind: "Field", name: { kind: "Name", value: "data" } },
+                            { kind: "Field", name: { kind: "Name", value: "projectPath" } },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "decision" },
+                              selectionSet: {
+                                kind: "SelectionSet",
+                                selections: [
+                                  { kind: "Field", name: { kind: "Name", value: "decision" } },
+                                  { kind: "Field", name: { kind: "Name", value: "mode" } },
+                                  {
+                                    kind: "Field",
+                                    name: { kind: "Name", value: "policies" },
+                                    selectionSet: {
+                                      kind: "SelectionSet",
+                                      selections: [
+                                        { kind: "Field", name: { kind: "Name", value: "id" } },
+                                        {
+                                          kind: "Field",
+                                          name: { kind: "Name", value: "description" },
+                                        },
+                                      ],
+                                    },
+                                  },
+                                ],
+                              },
+                            },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<ActivityQuery, ActivityQueryVariables>;
 export const ProjectsDocument = {
   kind: "Document",
   definitions: [
@@ -1240,6 +1443,215 @@ export const IncidentStatsDocument = {
     },
   ],
 } as unknown as DocumentNode<IncidentStatsQuery, IncidentStatsQueryVariables>;
+export const RuleIncidentCountsDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "query",
+      name: { kind: "Name", value: "RuleIncidentCounts" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "project" } },
+          type: { kind: "NamedType", name: { kind: "Name", value: "ID" } },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "rules" },
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                { kind: "Field", name: { kind: "Name", value: "id" } },
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "incidentStats" },
+                  arguments: [
+                    {
+                      kind: "Argument",
+                      name: { kind: "Name", value: "project" },
+                      value: { kind: "Variable", name: { kind: "Name", value: "project" } },
+                    },
+                  ],
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      { kind: "Field", name: { kind: "Name", value: "total" } },
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "perDay" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            { kind: "Field", name: { kind: "Name", value: "day" } },
+                            { kind: "Field", name: { kind: "Name", value: "count" } },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<RuleIncidentCountsQuery, RuleIncidentCountsQueryVariables>;
+export const ProjectIncidentsDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "query",
+      name: { kind: "Name", value: "ProjectIncidents" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "path" } },
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "String" } },
+          },
+        },
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "project" } },
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "ID" } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "project" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "path" },
+                value: { kind: "Variable", name: { kind: "Name", value: "path" } },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                { kind: "Field", name: { kind: "Name", value: "path" } },
+                { kind: "Field", name: { kind: "Name", value: "name" } },
+                { kind: "Field", name: { kind: "Name", value: "kind" } },
+                { kind: "Field", name: { kind: "Name", value: "runs" } },
+                { kind: "Field", name: { kind: "Name", value: "denies" } },
+              ],
+            },
+          },
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "incidents" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "project" },
+                value: { kind: "Variable", name: { kind: "Name", value: "project" } },
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "first" },
+                value: { kind: "IntValue", value: "100" },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                { kind: "Field", name: { kind: "Name", value: "totalCount" } },
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "edges" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "node" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            { kind: "Field", name: { kind: "Name", value: "id" } },
+                            { kind: "Field", name: { kind: "Name", value: "at" } },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "rule" },
+                              selectionSet: {
+                                kind: "SelectionSet",
+                                selections: [
+                                  { kind: "Field", name: { kind: "Name", value: "id" } },
+                                  { kind: "Field", name: { kind: "Name", value: "title" } },
+                                ],
+                              },
+                            },
+                            { kind: "Field", name: { kind: "Name", value: "ruleIds" } },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "decision" },
+                              selectionSet: {
+                                kind: "SelectionSet",
+                                selections: [
+                                  { kind: "Field", name: { kind: "Name", value: "decision" } },
+                                  { kind: "Field", name: { kind: "Name", value: "mode" } },
+                                ],
+                              },
+                            },
+                            { kind: "Field", name: { kind: "Name", value: "mode" } },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "project" },
+                              selectionSet: {
+                                kind: "SelectionSet",
+                                selections: [
+                                  { kind: "Field", name: { kind: "Name", value: "path" } },
+                                  { kind: "Field", name: { kind: "Name", value: "name" } },
+                                ],
+                              },
+                            },
+                            { kind: "Field", name: { kind: "Name", value: "cwd" } },
+                            { kind: "Field", name: { kind: "Name", value: "agent" } },
+                            { kind: "Field", name: { kind: "Name", value: "sessionId" } },
+                            { kind: "Field", name: { kind: "Name", value: "action" } },
+                            { kind: "Field", name: { kind: "Name", value: "reason" } },
+                            {
+                              kind: "Field",
+                              name: { kind: "Name", value: "conversation" },
+                              selectionSet: {
+                                kind: "SelectionSet",
+                                selections: [
+                                  { kind: "Field", name: { kind: "Name", value: "role" } },
+                                  { kind: "Field", name: { kind: "Name", value: "text" } },
+                                ],
+                              },
+                            },
+                            { kind: "Field", name: { kind: "Name", value: "outcome" } },
+                            { kind: "Field", name: { kind: "Name", value: "falsePositive" } },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<ProjectIncidentsQuery, ProjectIncidentsQueryVariables>;
 export const MarkFalsePositiveDocument = {
   kind: "Document",
   definitions: [

@@ -33,7 +33,7 @@ function chip(i: Incident) {
   );
 }
 
-function IncidentCard({
+export function IncidentCard({
   i,
   ruleId,
   project,

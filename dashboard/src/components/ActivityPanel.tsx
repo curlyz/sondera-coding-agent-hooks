@@ -9,37 +9,34 @@ import { fmtClock } from "@/format";
 import { describeItem } from "@/lib/transcript";
 import { ruleHref } from "@/lib/router";
 import { cn } from "@/lib/utils";
-import { RunEventsSubscription, RunQuery, RunsQuery } from "@/queries/documents";
+import { useProjects } from "@/queries";
+import { ActivityQuery, ProjectEventsSubscription } from "@/queries/documents";
 import { queryKeys } from "@/queries/keys";
 import { useActivityStore } from "@/stores/activity-store";
+import { useProjectStore } from "@/stores/project-store";
 import { Icon } from "./Icon";
 
-/** The newest run, refreshed by the events subscription and, if that fails, by short polling. */
-function useLiveRun(paused: boolean) {
+/** Decided events of the selected project (all projects when none): refreshed by the subscription, else by short polling. */
+function useLiveEvents(project: string | null, paused: boolean) {
   const client = useQueryClient();
   const [live, setLive] = useState(false);
-  const runs = useQuery({
-    queryKey: queryKeys.runs(),
-    queryFn: async () => (await gql(RunsQuery)).runs.edges.map((e) => e.node),
-    refetchInterval: paused ? false : 5000,
-  });
-  const id = runs.data?.[0]?.id;
-  const run = useQuery({
-    queryKey: queryKeys.run(id ?? ""),
-    enabled: !!id,
-    queryFn: async () => (await gql(RunQuery, { id: id! })).run,
-    refetchInterval: paused || live ? false : 2000,
+  const key = queryKeys.activity(project);
+  const query = useQuery({
+    queryKey: key,
+    queryFn: async () =>
+      (await gql(ActivityQuery, { projectPath: project })).events.edges.map((e) => e.node),
+    refetchInterval: paused || live ? false : 2500,
   });
   useEffect(() => {
-    if (!id || paused) return;
+    if (paused) return;
     return subscribe(
-      RunEventsSubscription,
-      { runId: id },
-      () => void client.invalidateQueries({ queryKey: queryKeys.run(id) }),
+      ProjectEventsSubscription,
+      { projectPath: project },
+      () => void client.invalidateQueries({ queryKey: key }),
       setLive,
     );
-  }, [id, paused, client]);
-  return { run: run.data, live };
+  }, [project, paused, client]);
+  return { items: query.data ?? [], live, error: query.error };
 }
 
 export function ActivityPanel() {
@@ -49,22 +46,26 @@ export function ActivityPanel() {
   const setDeniedOnly = useActivityStore((s) => s.setDeniedOnly);
   const paused = useActivityStore((s) => s.paused);
   const setPaused = useActivityStore((s) => s.setPaused);
-  const { run, live } = useLiveRun(paused);
+  const project = useProjectStore((s) => s.path);
+  const projects = useProjects("");
+  const name = project
+    ? (projects.data?.find((p) => p.path === project)?.name ?? project)
+    : "All projects";
+  const { items, live, error } = useLiveEvents(project, paused);
   const [clearedAt, setClearedAt] = useState("");
 
-  const rows = useMemo(
-    () =>
-      (run?.items ?? [])
-        .filter((it) => it.decision && it.timestamp > clearedAt)
-        .filter((it) => !deniedOnly || it.decision!.decision !== "Allow")
-        .reverse(),
-    [run, deniedOnly, clearedAt],
+  const all = useMemo(
+    () => items.filter((it) => it.decision && it.timestamp > clearedAt),
+    [items, clearedAt],
   );
-  const all = (run?.items ?? []).filter((it) => it.decision && it.timestamp > clearedAt);
+  const rows = useMemo(
+    () => (deniedOnly ? all.filter((it) => it.decision!.decision !== "Allow") : all),
+    [all, deniedOnly],
+  );
   const denied = all.filter((it) => it.decision!.decision === "Deny").length;
   const span =
     all.length > 1
-      ? (Date.parse(all.at(-1)!.timestamp) - Date.parse(all[0]!.timestamp)) / 60000
+      ? (Date.parse(all[0]!.timestamp) - Date.parse(all.at(-1)!.timestamp)) / 60000
       : 0;
   const perMinute = span > 0 ? (all.length / span).toFixed(1) : String(all.length);
 
@@ -84,7 +85,8 @@ export function ActivityPanel() {
   return (
     <aside className="flex w-80 shrink-0 flex-col border-l bg-card" aria-label="Activity">
       <div className="flex items-center gap-1 border-b bg-band px-3 py-2">
-        <h2 className="text-sm font-semibold">Activity</h2>
+        <h2 className="min-w-0 truncate text-sm font-semibold">Activity</h2>
+        <span className="min-w-0 truncate text-xs text-muted-foreground">{name}</span>
         {live && <Badge variant="allow">live</Badge>}
         <span className="flex-1" />
         <Button
@@ -99,7 +101,7 @@ export function ActivityPanel() {
           variant="ghost"
           size="icon"
           aria-label="Clear"
-          onClick={() => setClearedAt(run?.items.at(-1)?.timestamp ?? "")}
+          onClick={() => setClearedAt(items[0]?.timestamp ?? "")}
         >
           <Icon icon={Cancel01Icon} size={15} />
         </Button>
@@ -127,11 +129,13 @@ export function ActivityPanel() {
         </Button>
       </div>
       <ScrollArea className="min-h-0 flex-1">
-        {rows.length === 0 && (
-          <p className="p-4 text-sm text-muted-foreground">No decisions yet in the newest run.</p>
+        {error && <p className="p-4 text-sm text-deny">Could not load activity: {error.message}</p>}
+        {rows.length === 0 && !error && (
+          <p className="p-4 text-sm text-muted-foreground">No decisions yet for {name}.</p>
         )}
         {rows.map((it) => {
           const d = it.decision!;
+          const line = describeItem(it).text;
           return (
             <div
               key={it.id}
@@ -144,12 +148,12 @@ export function ActivityPanel() {
                 <span className="font-mono text-xs text-muted-foreground">
                   {fmtClock(it.timestamp)}
                 </span>
-                <span className="text-xs text-muted-foreground">{run?.agent?.platform}</span>
+                <span className="text-xs text-muted-foreground">{it.agent}</span>
                 <span className="flex-1" />
                 <Badge variant={decisionTone(d.decision)}>{d.decision}</Badge>
               </div>
-              <div className="mt-1 truncate font-mono text-xs" title={describeItem(it).text}>
-                {describeItem(it).text}
+              <div className="mt-1 truncate font-mono text-xs" title={line}>
+                {line}
               </div>
               {d.policies.length > 0 && (
                 <div className="mt-0.5 truncate text-xs">

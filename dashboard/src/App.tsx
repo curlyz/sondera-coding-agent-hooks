@@ -11,6 +11,9 @@ import { ActivityPanel } from "@/components/ActivityPanel";
 import { CoveragePage } from "@/components/CoveragePage";
 import { Icon } from "@/components/Icon";
 import { PlayPage } from "@/components/PlayPage";
+import { ProjectPage } from "@/components/ProjectPage";
+import { projectHref } from "@/lib/router";
+import { useProjectStore } from "@/stores/project-store";
 import { RulePage } from "@/components/RulePage";
 import { RulesIndex } from "@/components/RulesIndex";
 import { RuleTree } from "@/components/RuleTree";
@@ -30,7 +33,8 @@ const NAV = [
   { page: "play", href: "#/play", label: "Engine player", icon: PlayIcon },
 ] as const;
 
-const section = (r: Route) => (r.page === "rule" ? "rules" : r.page === "run" ? "runs" : r.page);
+const section = (r: Route) =>
+  r.page === "rule" || r.page === "project" ? "rules" : r.page === "run" ? "runs" : r.page;
 
 function Page({ route }: { route: Route }) {
   switch (route.page) {
@@ -44,6 +48,8 @@ function Page({ route }: { route: Route }) {
       return <RunsPage />;
     case "run":
       return <RunPage id={route.id} />;
+    case "project":
+      return <ProjectPage key={route.path} path={route.path} />;
     case "play":
       return <PlayPage ruleId={route.ruleId} index={route.index} />;
   }
@@ -52,6 +58,7 @@ function Page({ route }: { route: Route }) {
 export function App() {
   const hash = useHash();
   const route = parseRoute(hash);
+  const project = useProjectStore((s) => s.path);
   useEffect(() => {
     document.querySelector("main")?.scrollTo(0, 0);
   }, [hash]);
@@ -61,6 +68,11 @@ export function App() {
       <div className="flex h-full flex-col">
         <header className="z-10 flex h-12 shrink-0 items-center gap-6 border-b bg-band px-4">
           <ProjectSwitcher />
+          {project && (
+            <a href={projectHref(project)} className="text-sm">
+              Project page
+            </a>
+          )}
           <a
             href="#/rules"
             className="flex items-center gap-2 font-semibold tracking-tight text-foreground hover:no-underline"

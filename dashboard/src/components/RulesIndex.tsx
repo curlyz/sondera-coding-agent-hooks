@@ -3,7 +3,10 @@ import { Badge } from "@/components/ui/badge";
 import { ruleHref } from "@/lib/router";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
+import { useMemo } from "react";
 import { useResetProject, useRuleStates, useRules } from "@/queries";
+import { useRuleIncidentCounts } from "@/queries/incidents";
+import { Sparkline } from "./Sparkline";
 import { useProjectStore } from "@/stores/project-store";
 import { RuleModeCell } from "./RuleModeCell";
 import type { RuleSummary } from "@/types";
@@ -59,24 +62,41 @@ export function RulesIndex() {
   const project = useProjectStore((s) => s.path);
   const states = useRuleStates(project).data;
   const reset = useResetProject(project);
-  const columns: ColumnDef<Row, unknown>[] = project
-    ? [
-        ...baseColumns,
-        {
-          id: "mode",
-          header: "Mode here",
-          enableSorting: false,
-          cell: ({ row }) => {
-            const st = states?.find((x) => x.ruleId === row.original.id);
-            return st ? (
-              <RuleModeCell project={project} state={st} />
-            ) : (
-              <span className="text-muted-foreground">...</span>
-            );
-          },
+  const counts = useRuleIncidentCounts(project).data;
+  const columns = useMemo<ColumnDef<Row, unknown>[]>(() => {
+    const incidents: ColumnDef<Row, unknown> = {
+      id: "incidents",
+      header: "Incidents",
+      accessorFn: (r) => counts?.get(r.id)?.total ?? 0,
+      cell: ({ row }) => {
+        const c = counts?.get(row.original.id);
+        return (
+          <span className="flex items-center gap-2 tabular-nums">
+            {c?.total ?? 0}
+            {c && c.total > 0 && <Sparkline values={c.series} />}
+          </span>
+        );
+      },
+    };
+    if (!project) return [...baseColumns, incidents];
+    return [
+      ...baseColumns,
+      incidents,
+      {
+        id: "mode",
+        header: "Mode here",
+        enableSorting: false,
+        cell: ({ row }) => {
+          const st = states?.find((x) => x.ruleId === row.original.id);
+          return st ? (
+            <RuleModeCell project={project} state={st} />
+          ) : (
+            <span className="text-muted-foreground">...</span>
+          );
         },
-      ]
-    : baseColumns;
+      },
+    ];
+  }, [project, states, counts]);
   return (
     <div>
       <div className="border-b bg-band px-6 py-5">

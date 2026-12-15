@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import type { ResultOf } from "@graphql-typed-document-node/core";
 import type { RuleMode } from "@/gql/graphql";
 import { ApiError, gql, pickSample } from "@/api";
@@ -122,7 +123,27 @@ export function useSetRuleMode(project: string | null) {
       );
       return { prev };
     },
-    onError: (_e, _v, ctx) => ctx?.prev && client.setQueryData(key, ctx.prev),
+    onSuccess: (r, v, ctx) => {
+      const before = ctx?.prev?.find((x) => x.ruleId === v.ruleId);
+      const saved = r.setProjectRuleMode.savedIn ?? "~/.sondera/projects.toml";
+      toast(v.mode ? `${v.ruleId}: ${v.mode.toLowerCase()}` : `${v.ruleId}: back to default`, {
+        description: `Saved in ${saved}`,
+        duration: 8000,
+        action: {
+          label: "Undo",
+          onClick: () => {
+            const mode = before?.source === "PROJECT" ? before.mode : null;
+            void gql(SetRuleModeMutation, { path: project!, ruleId: v.ruleId, mode }).then(() =>
+              client.invalidateQueries({ queryKey: key }),
+            );
+          },
+        },
+      });
+    },
+    onError: (e, _v, ctx) => {
+      if (ctx?.prev) client.setQueryData(key, ctx.prev);
+      toast.error(e.message);
+    },
     onSettled: () => client.invalidateQueries({ queryKey: key }),
   });
 }
