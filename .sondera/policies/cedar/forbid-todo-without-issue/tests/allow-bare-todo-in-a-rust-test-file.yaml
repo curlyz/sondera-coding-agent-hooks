@@ -1,0 +1,7 @@
+name: allows a bare TODO in a Rust test file (the exempted branch)
+event:
+  tool: Write
+  input: { file_path: /workspace/src/parser_test.rs, content: "// TODO: more cases\n" }
+expect:
+  decision: Allow
+  matched: [forbid-todo-without-issue.bare-todo]

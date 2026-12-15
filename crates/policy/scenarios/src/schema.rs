@@ -18,6 +18,11 @@ pub struct Scenario {
     /// reported, but its failure does not fail a suite.
     #[serde(default)]
     pub draft: bool,
+    /// A stub awaiting a real scenario; the text says what is missing. The
+    /// runner ignores it except that a scenario with `todo` is reported like a
+    /// draft and never fails a suite.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub todo: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub config: Option<ScenarioConfig>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -33,7 +38,7 @@ pub struct Scenario {
     pub steps: Vec<Step>,
 }
 
-/// Settings overrides, as `key=value` strings. Not yet enforced; see the crate docs.
+/// Repo settings for the scenario, as `key=value` strings.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ScenarioConfig {
@@ -49,7 +54,7 @@ pub struct ScenarioState {
     pub label: Label,
 }
 
-/// A canned model answer. Not yet enforced; see the crate docs.
+/// A canned model matcher answer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum ModelAnswer {
@@ -62,8 +67,14 @@ pub enum ModelAnswer {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct ScenarioEvent {
-    /// `Bash`, `Read`, `Write`, `Edit`, `WebFetch`, or `Prompt`; any other
-    /// Claude Code tool name is adjudicated as the adapter maps it.
+    /// `Bash`, `Read`, `Write`, `Edit`, `WebFetch` (input `{url}` and an
+    /// optional `{prompt}`), or `Prompt`; any other Claude Code tool name is
+    /// adjudicated as the adapter maps it.
+    ///
+    /// Two result tools express the observation side, mapped through the
+    /// Claude post-tool-use adapter: `WebFetchOutput` (input `{url, content}`)
+    /// and `FileResult` (input `{file_path, content}`, a file operation's
+    /// result).
     pub tool: String,
     /// The tool's `tool_input` object (`Prompt`: `{prompt}`).
     #[serde(default)]
@@ -80,7 +91,7 @@ pub struct Expect {
     /// Policies that must be among those that decided the outcome.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub policies: Vec<String>,
-    /// Matcher ids that must match. Not yet enforced; see the crate docs.
+    /// Matcher ids (`<rule-id>.<name>`) that must have matched.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub matched: Vec<String>,
 }
@@ -142,7 +153,30 @@ impl ScenarioEvent {
             return Err(invalid(format!("{}: `input` must be a mapping", self.tool)));
         }
         let cwd = self.cwd.as_deref().unwrap_or(DEFAULT_CWD);
-        let payload = if self.tool == "Prompt" {
+        let text = |key: &str| -> Result<String, ScenarioError> {
+            input[key]
+                .as_str()
+                .map(ToString::to_string)
+                .ok_or_else(|| invalid(format!("{}: `input.{key}` must be a string", self.tool)))
+        };
+        let payload = if self.tool == "WebFetchOutput" {
+            let response = json!({"url": text("url")?, "code": 200, "result": text("content")?});
+            TrajectoryEvent::Observation(sondera_claude::normalize_post_tool_observation(
+                "WebFetch",
+                "scenario-call",
+                &json!({}),
+                &response,
+            ))
+        } else if self.tool == "FileResult" {
+            let path = text("file_path")?;
+            let response = json!({"file": {"content": text("content")?}});
+            TrajectoryEvent::Observation(sondera_claude::normalize_post_tool_observation(
+                "Read",
+                "scenario-call",
+                &json!({"file_path": path}),
+                &response,
+            ))
+        } else if self.tool == "Prompt" {
             let prompt = input["prompt"]
                 .as_str()
                 .ok_or_else(|| invalid("Prompt: `input.prompt` must be a string".to_string()))?;
@@ -178,6 +212,41 @@ mod tests {
         )
         .expect("parses");
         assert_eq!(seq.steps().expect("steps").len(), 1);
+    }
+
+    #[test]
+    fn result_tools_become_observations() {
+        let web = ScenarioEvent {
+            tool: "WebFetchOutput".to_string(),
+            input: json!({"url": "https://example.invalid", "content": "page"}),
+            cwd: None,
+        };
+        let event = web.to_event("s", "t").expect("event");
+        assert!(matches!(
+            event.event,
+            TrajectoryEvent::Observation(Observation::WebFetchOutput(_))
+        ));
+        let file = ScenarioEvent {
+            tool: "FileResult".to_string(),
+            input: json!({"file_path": "/w/a.md", "content": "text"}),
+            cwd: None,
+        };
+        let TrajectoryEvent::Observation(Observation::FileOperationResult(result)) =
+            file.to_event("s", "t").expect("event").event
+        else {
+            panic!("expected a file result");
+        };
+        assert_eq!(result.path.as_deref(), Some("/w/a.md"));
+        assert_eq!(result.content.as_deref(), Some("text"));
+    }
+
+    #[test]
+    fn a_todo_scenario_parses() {
+        let todo: Scenario = serde_norway::from_str(
+            "name: t\ntodo: needs a real event\nevent: {tool: Bash, input: {command: TODO}}\nexpect: {decision: Allow}\n",
+        )
+        .expect("parses");
+        assert!(todo.todo.is_some());
     }
 
     #[test]

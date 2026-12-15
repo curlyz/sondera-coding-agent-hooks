@@ -1,0 +1,6 @@
+name: allows a kebab-case file in a repo without the setting
+event:
+  tool: Write
+  input: { file_path: /workspace/src/my-file.ts, content: "export {};" }
+expect:
+  decision: Allow

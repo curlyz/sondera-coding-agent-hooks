@@ -121,6 +121,53 @@ type SignatureContext = {
     severity: Long,
 };
 
+// Facts about the file a file operation names, computed from the path alone
+// (owned by `sondera_matchers::FileFacts`). Present on file operations only.
+type FileFacts = {
+    // Last path component, e.g. "my-file.ts".
+    basename: String,
+    // Basename up to its first dot after leading dots, e.g. "my-file".
+    stem: String,
+    // Text after the last dot of the basename; "" when there is none.
+    extension: String,
+    // Everything before the basename; "" for a bare name.
+    dir: String,
+    // Number of directory components in `dir`.
+    depth: Long,
+    // Casing of the stem: "kebab", "snake", "camel", "pascal",
+    // "screaming_snake", "lower" (one lowercase word) or "other".
+    name_style: String,
+    // True for test files (`*.test.ts`, `test_*.py`, `tests/` directories...).
+    is_test_file: Bool,
+    // True when the basename starts with a dot.
+    is_dotfile: Bool,
+};
+
+// The repo-level `.sondera` cascade that applies to the event, resolved per
+// event from the file path (file operations) or the working directory (shell
+// commands) by `sondera_settings::RepoConfigResolver`. Absent when no
+// `.sondera/repo.toml` applies. A repo can set these facts, so a rule may use
+// them to opt itself in (`context.repo.settings.contains("k=v")`) but must
+// never treat them as a grant of trust: a repo-supplied value can only
+// tighten, never loosen, a forbid rule.
+type RepoContext = {
+    // Declarative `key=value` facts from `[settings]` in `repo.toml`.
+    settings: Set<String>,
+    // The applied `.sondera` directories, nearest first.
+    dirs: Set<String>,
+    // SHA-256 over the applied `repo.toml` files; changes when they do.
+    digest: String,
+};
+
+// Verdicts of model matchers (`rule.yaml` `models:`), as
+// "<rule-id>.<name>=yes|no|unknown" strings. A model verdict can only
+// tighten: use it inside `forbid` conditions only, never to grant a permit.
+// A model that fails or has no provider yields "unknown" (or what the
+// matcher's `on_error` says), never a silent "no".
+type ModelContext = {
+    verdicts: Set<String>,
+};
+
 // Workspace context available on normalized events. `cwd` is populated for
 // ShellCommand actions from their typed `working_dir`; other events use "".
 type WorkspaceContext = {
@@ -141,6 +188,12 @@ type PromptContext = {
     workspace: WorkspaceContext,
     signature: SignatureContext,
     label: Label,
+    // Ids ("<rule-id>.<matcher>") of the glob/regex matchers declared in
+    // rule folders' `rule.yaml` that matched this event. Absent when no rule
+    // declares matchers.
+    matched?: Set<String>,
+    // Model matcher verdicts. Absent when no rule declares matchers.
+    model?: ModelContext,
 };
 
 action "Prompt" appliesTo {
@@ -249,7 +302,15 @@ type ShellCommandContext = {
     working_dir: String,
     // Structured tree-sitter-bash parse of `command`. `parse.ok == false` means
     // the command could not be fully parsed and should be treated conservatively.
-    parse: ShellParseContext
+    parse: ShellParseContext,
+    // Repo-level `.sondera` cascade for `working_dir`. Absent when none applies.
+    repo?: RepoContext,
+    // Ids ("<rule-id>.<matcher>") of the glob/regex matchers declared in
+    // rule folders' `rule.yaml` that matched this event. Absent when no rule
+    // declares matchers.
+    matched?: Set<String>,
+    // Model matcher verdicts. Absent when no rule declares matchers.
+    model?: ModelContext,
 };
 
 action "ShellCommand" appliesTo {
@@ -324,7 +385,13 @@ type WebFetchContext = {
     prompt: String,
     // Structured parse of `url` (host/scheme/port). `url_parse.ok == false`
     // means the URL could not be parsed and should be treated conservatively.
-    url_parse: UrlParseContext
+    url_parse: UrlParseContext,
+    // Ids ("<rule-id>.<matcher>") of the glob/regex matchers declared in
+    // rule folders' `rule.yaml` that matched this event. Absent when no rule
+    // declares matchers.
+    matched?: Set<String>,
+    // Model matcher verdicts. Absent when no rule declares matchers.
+    model?: ModelContext,
 };
 
 action "WebFetch" appliesTo {
@@ -377,6 +444,17 @@ type FileOperationContext = {
     content?: String,
     // For Edit, the text being replaced, verbatim. Absent otherwise.
     old_content?: String,
+    // Facts derived from `path`. Always present on file operations; guard with
+    // `context has file` so a rule also validates against older events.
+    file?: FileFacts,
+    // Repo-level `.sondera` cascade for the file's directory. Absent when none applies.
+    repo?: RepoContext,
+    // Ids ("<rule-id>.<matcher>") of the glob/regex matchers declared in
+    // rule folders' `rule.yaml` that matched this event. Absent when no rule
+    // declares matchers.
+    matched?: Set<String>,
+    // Model matcher verdicts. Absent when no rule declares matchers.
+    model?: ModelContext,
 };
 
 action "FileRead" appliesTo {

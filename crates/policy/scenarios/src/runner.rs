@@ -1,8 +1,9 @@
 //! Running scenarios through the engine.
 
-use super::{Scenario, ScenarioError};
+use super::{ModelAnswer, Scenario, ScenarioError};
 use serde::Serialize;
 use sondera_cedar_policy::CedarPolicyHarness;
+use sondera_matchers::{StubModelProvider, Verdict};
 use sondera_types::Decision;
 use std::path::Path;
 
@@ -77,7 +78,7 @@ impl Runner {
     pub async fn run(&self, scenario: &Scenario) -> ScenarioOutcome {
         let mut outcome = ScenarioOutcome {
             name: scenario.name.clone(),
-            draft: scenario.draft,
+            draft: scenario.draft || scenario.todo.is_some(),
             passed: false,
             steps: Vec::new(),
             error: None,
@@ -97,6 +98,29 @@ impl Runner {
         let steps = scenario.steps()?;
         let label = scenario.state.as_ref().map(|state| state.label);
         let mut session = self.engine.explain_session().await?;
+
+        // CONTEXT: repo config is resolved from a temp directory rather than the
+        // event's own path, so a scenario never inherits the `.sondera` of
+        // whatever checkout it runs from, and its pinned paths stay as written.
+        let repo_dir = tempfile::tempdir().map_err(|source| ScenarioError::Io {
+            path: std::env::temp_dir(),
+            source,
+        })?;
+        write_repo_settings(scenario, repo_dir.path())?;
+        session.anchor_repo_at(repo_dir.path().to_path_buf());
+
+        if !scenario.models.is_empty() {
+            let mut stub = StubModelProvider::new();
+            for (id, answer) in &scenario.models {
+                let verdict = match answer {
+                    ModelAnswer::Yes => Verdict::Yes,
+                    ModelAnswer::No => Verdict::No,
+                    ModelAnswer::Unknown => Verdict::Unknown,
+                };
+                stub = stub.answer(id, verdict, "scenario answer");
+            }
+            session.use_stub_models(stub);
+        }
         let trajectory_id = format!("scenario-{}", scenario.name);
 
         for (index, step) in steps.iter().enumerate() {
@@ -119,6 +143,23 @@ impl Runner {
                     ));
                 }
             }
+            let matched: Vec<String> = trace
+                .stage("matchers")
+                .and_then(|stage| stage.output["matched"].as_array())
+                .map(|ids| {
+                    ids.iter()
+                        .filter_map(|id| id.as_str().map(ToString::to_string))
+                        .collect()
+                })
+                .unwrap_or_default();
+            for id in &step.expect.matched {
+                if !matched.contains(id) {
+                    failures.push(format!(
+                        "matcher {id} did not match (matched: [{}])",
+                        matched.join(", ")
+                    ));
+                }
+            }
             outcome.steps.push(StepOutcome {
                 index,
                 decision: trace.decision,
@@ -129,4 +170,38 @@ impl Runner {
         }
         Ok(())
     }
+}
+
+/// Write the scenario's `config.settings` as `<dir>/.sondera/repo.toml`.
+fn write_repo_settings(scenario: &Scenario, dir: &Path) -> Result<(), ScenarioError> {
+    let Some(config) = &scenario.config else {
+        return Ok(());
+    };
+    if config.settings.is_empty() {
+        return Ok(());
+    }
+    let mut toml = String::from("[settings]\n");
+    for setting in &config.settings {
+        let Some((key, value)) = setting.split_once('=') else {
+            return Err(ScenarioError::Invalid {
+                name: scenario.name.clone(),
+                message: format!("config.settings entry {setting:?} is not `key=value`"),
+            });
+        };
+        // JSON strings are valid TOML basic strings.
+        toml.push_str(&format!(
+            "{} = {}\n",
+            serde_json::Value::from(key.trim()),
+            serde_json::Value::from(value.trim())
+        ));
+    }
+    let io = |path: &Path| {
+        let path = path.to_path_buf();
+        move |source| ScenarioError::Io { path, source }
+    };
+    let sondera = dir.join(".sondera");
+    std::fs::create_dir_all(&sondera).map_err(io(&sondera))?;
+    let file = sondera.join("repo.toml");
+    std::fs::write(&file, toml).map_err(io(&file))?;
+    Ok(())
 }

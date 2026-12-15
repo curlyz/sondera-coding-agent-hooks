@@ -17,13 +17,25 @@
 //! The label classifier is an LLM, so a scenario pins the label with
 //! `state.label` and the runner never calls a model.
 //!
-//! # Accepted but not yet enforced
+//! # Matchers, settings and models
 //!
-//! `config.settings`, `models` and `expect.matched` parse and round-trip but
-//! the runner does not act on them: they belong to the settings-override and
-//! matcher workstreams. A scenario that sets them is judged on `decision` and
-//! `policies` alone until those land. Tracked as a note here rather than a
-//! `TODO`, which would need an issue number.
+//! `config.settings` (`key=value` strings) become a temp repo's
+//! `.sondera/repo.toml`, and repo resolution is anchored there, so a rule that
+//! reads `context.repo.settings` sees them. `models` maps a model matcher id
+//! (`<rule-id>.<name>`) to a canned `yes`/`no`/`unknown`; a matcher with no
+//! entry fails and yields its `on_error` verdict. `expect.matched` lists
+//! matcher ids that must have matched.
+
+//! # Tools, results and stubs
+//!
+//! Beyond the Claude Code tool shapes, `WebFetch` input takes an optional
+//! `prompt` next to `url` (the build-script rule reads it). Two tools express
+//! the observation side, mapped by the Claude post-tool-use adapter so they are
+//! exactly what a live hook sends: `WebFetchOutput` with `{url, content}` and
+//! `FileResult` (a file operation's result) with `{file_path, content}`.
+//!
+//! A scenario with `todo: "..."` is a stub awaiting a real event: it is
+//! reported like a `draft` and never fails a suite.
 
 mod discover;
 mod runner;

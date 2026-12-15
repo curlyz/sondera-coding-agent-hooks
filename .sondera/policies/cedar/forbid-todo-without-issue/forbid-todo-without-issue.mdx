@@ -1,0 +1,34 @@
+---
+id: forbid-todo-without-issue
+title: "TODO or FIXME without an issue"
+effect: forbid
+actions: [FileWrite, FileEdit]
+---
+
+# TODO or FIXME without an issue
+
+## What it blocks
+
+Writing text that contains `TODO` or `FIXME` not followed by an issue reference
+such as `TODO(#12)`.
+
+## Why
+
+A marker with no issue is a promise nobody tracks.
+
+## How it decides
+
+Two regex matchers in `rule.yaml` read the written `file.content`; their ids reach
+Cedar in `context.matched`. The policy is `(bare-todo || bare-fixme) && !(test
+file && .rs)`, so Rust test files may keep bare markers.
+
+<Cedar/>
+
+## Scenarios
+
+<Scenarios/>
+
+## Known gaps
+
+The regex looks at the text being written, not the whole file after an edit, and
+does not know about comments versus strings.

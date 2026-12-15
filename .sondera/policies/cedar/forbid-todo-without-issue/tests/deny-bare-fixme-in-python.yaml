@@ -1,0 +1,8 @@
+name: denies a bare FIXME in a non-Rust file
+event:
+  tool: Write
+  input: { file_path: /workspace/app/main.py, content: "# FIXME later\nprint(1)" }
+expect:
+  decision: Deny
+  policies: [forbid-todo-without-issue]
+  matched: [forbid-todo-without-issue.bare-fixme]

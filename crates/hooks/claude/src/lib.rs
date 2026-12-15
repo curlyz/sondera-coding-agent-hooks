@@ -38,7 +38,7 @@ use crate::event::HookPlatform;
 use crate::install::{InstallScope, install_hooks, uninstall_hooks};
 use crate::response::{HookResponse, fail_closed_response as claude_fail_closed_response};
 use clap::{Args, Subcommand};
-pub use hooks::{Hooks, normalize_pre_tool_action};
+pub use hooks::{Hooks, normalize_post_tool_observation, normalize_pre_tool_action};
 use serde_json::Value;
 use sondera_harness_client::Agent;
 use sondera_hooks::diagnostics::{hook_debug_enabled, should_warn};

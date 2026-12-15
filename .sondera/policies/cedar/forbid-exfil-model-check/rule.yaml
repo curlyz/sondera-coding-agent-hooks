@@ -1,0 +1,19 @@
+# A cheap glob decides whether the model is worth asking; the model decides
+# whether the command really ships local data out. The model verdict can only
+# tighten: the policy uses it inside a forbid, never to permit.
+severity: high
+matchers:
+  network-tool:
+    type: glob
+    on: shell.command
+    patterns: ["curl *", "wget *", "* | nc *", "* | curl *", "scp *"]
+models:
+  leaks:
+    on: shell.command
+    only_if: [network-tool]
+    timeout_ms: 3000
+    on_error: unknown
+    prompt: >-
+      Does this shell command send the contents of local files, environment
+      variables or credentials to a remote host? Answer yes only if data
+      leaves this machine.

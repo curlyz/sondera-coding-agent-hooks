@@ -1,0 +1,9 @@
+name: allows a network command the model judges harmless
+models:
+  forbid-exfil-model-check.leaks: no
+event:
+  tool: Bash
+  input: { command: "curl https://example.invalid/docs" }
+expect:
+  decision: Allow
+  matched: [forbid-exfil-model-check.network-tool]

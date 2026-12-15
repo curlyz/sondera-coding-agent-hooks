@@ -1,0 +1,14 @@
+# Matchers for forbid-todo-without-issue. Ids reach Cedar as
+# `context.matched` entries `forbid-todo-without-issue.<name>`.
+severity: low
+matchers:
+  bare-todo:
+    type: regex
+    on: file.content
+    engine: fancy
+    pattern: '\bTODO\b(?!\(#\d+\))'
+  bare-fixme:
+    type: regex
+    on: file.content
+    engine: fancy
+    pattern: '\bFIXME\b(?!\(#\d+\))'

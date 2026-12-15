@@ -1,0 +1,8 @@
+name: allows a snake_case file in a repo that opted in to snake_case
+config:
+  settings: ["file_naming=snake_case"]
+event:
+  tool: Write
+  input: { file_path: /workspace/src/my_file.ts, content: "export {};" }
+expect:
+  decision: Allow

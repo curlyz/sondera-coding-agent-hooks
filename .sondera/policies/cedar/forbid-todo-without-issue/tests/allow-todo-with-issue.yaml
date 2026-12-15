@@ -1,0 +1,6 @@
+name: allows a TODO that names its issue
+event:
+  tool: Write
+  input: { file_path: /workspace/src/lib.rs, content: "// TODO(#12): handle errors\nfn f() {}" }
+expect:
+  decision: Allow

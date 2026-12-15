@@ -6024,10 +6024,13 @@ name = "sondera-cedar-policy"
 version = "0.1.0"
 dependencies = [
  "anyhow",
+ "async-trait",
  "cedar-policy",
+ "schemars 1.2.1",
  "serde",
  "serde_json",
  "sondera-information-flow-control",
+ "sondera-matchers",
  "sondera-policy",
  "sondera-provider",
  "sondera-settings",
@@ -6328,6 +6331,7 @@ dependencies = [
  "serde_norway",
  "sondera-cedar-policy",
  "sondera-claude",
+ "sondera-matchers",
  "sondera-types",
  "tempfile",
  "thiserror 2.0.21",
