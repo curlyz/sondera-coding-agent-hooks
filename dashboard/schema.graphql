@@ -1,0 +1,434 @@
+"""
+The Sondera API as the dashboard uses it. The Rust server will implement this same schema
+(docs/intention.md, "API: GraphQL"); the dashboard's Bun server is the stopgap.
+"""
+scalar JSON
+
+enum Effect {
+  forbid
+  permit
+}
+
+enum Verdict {
+  Allow
+  Deny
+  Escalate
+}
+
+enum Mode {
+  Enforce
+  Monitor
+}
+
+enum StageId {
+  normalize
+  signature
+  matchers
+  label
+  context
+  cedar
+}
+
+type Query {
+  rules(category: [String!], effect: Effect, text: String): [Rule!]!
+  rule(id: ID!): Rule
+  categories: [Category!]!
+  coverage: Coverage!
+  runs(first: Int, after: String): RunConnection!
+  run(id: ID!): Run
+  health: Health!
+  "Projects on this computer: discovered under the configured roots, seen in trajectories, or pinned."
+  projects(search: String): [Project!]!
+  project(path: String!): Project
+  "Every rule with its effective mode; with projectPath, as that project sees it."
+  ruleStates(projectPath: String): [RuleState!]!
+  "Events from the trajectories, newest first; `after` pages to older ones."
+  events(first: Int, after: String, projectPath: String, runId: ID): EventConnection!
+  "Every time a rule denied or escalated (or would have in monitor mode), newest first."
+  incidents(
+    ruleId: ID
+    project: ID
+    since: String
+    outcome: IncidentOutcome
+    first: Int
+    after: String
+  ): IncidentConnection!
+  incident(id: ID!): Incident
+}
+
+type Mutation {
+  "Run one event through the engine and return how it was decided."
+  explain(event: EventInput!, config: RepoConfigInput): Trace!
+  "Run the scenarios of one rule, or only the named ones, against the real engine."
+  runScenarios(ruleId: ID, names: [String!]): [ScenarioResult!]!
+  "Re-read the policy registry; a broken set is reported, not loaded."
+  reload: ReloadResult!
+  "Set one rule's mode for one project; mode null resets that rule to the default. Refuses a locked rule."
+  setProjectRuleMode(path: String!, ruleId: ID!, mode: RuleMode): RuleState!
+  "Drop every per-project override of the project (locked rules are untouched)."
+  resetProject(path: String!): [RuleState!]!
+  pinProject(path: String!, pinned: Boolean!): Project!
+  "Add a directory to the discovery roots in ~/.sondera/dashboard.toml; returns all roots."
+  addProjectRoot(path: String!): [String!]!
+  "Mark or unmark an incident as a false positive (stored in ~/.sondera/incident-flags.json)."
+  markIncidentFalsePositive(id: ID!, value: Boolean!): Incident!
+  # promoteIncidentToScenario(id: ID!): Scenario!   (planned: writes the incident as a scenario under the rule's tests/)
+}
+
+type Subscription {
+  "New events as they are appended to any trajectory; filter by run or project. Decisions are joined to their action."
+  events(runId: ID, projectPath: String): Event!
+  "Decisions as they are recorded."
+  decisions(projectPath: String): Decision!
+}
+
+input EventInput {
+  tool: String!
+  input: JSON!
+  cwd: String
+}
+
+input RepoConfigInput {
+  settings: [String!]
+}
+
+type Rule {
+  id: ID!
+  title: String!
+  description: String!
+  effect: Effect!
+  actions: [String!]!
+  severity: String
+  "Folders between cedar/ and the rule folder; any depth."
+  category: [String!]!
+  "Path of the Cedar file relative to the policies folder."
+  file: String!
+  "metadata, folder or flat: how the registry found this rule."
+  layout: String!
+  cedar: String!
+  mdx: String
+  hasDoc: Boolean!
+  needs: [String!]!
+  scenarioCount: Int!
+  scenarioCounts: ScenarioCounts!
+  "The MDX page without frontmatter, split into its fixed sections."
+  sections: RuleSections!
+  body: String!
+  incidents(first: Int, after: String, project: ID, since: String): IncidentConnection!
+  incidentStats(project: ID): IncidentStats!
+  realCount: Int!
+  draftCount: Int!
+  todoCount: Int!
+  scenarios: [Scenario!]!
+}
+
+enum ScenarioKind {
+  DENY
+  ALLOW
+  GAP
+}
+
+type ScenarioCounts {
+  deny: Int!
+  allow: Int!
+  gap: Int!
+  draft: Int!
+  todo: Int!
+  total: Int!
+}
+
+type RuleSections {
+  whatItBlocks: String
+  why: String
+  howItDecides: String
+  knownGaps: String
+  "The whole body, as written."
+  body: String!
+}
+
+type Scenario {
+  file: String!
+  name: String
+  kind: ScenarioKind!
+  "Plain-language reason from the YAML `why:` field, when present."
+  why: String
+  "The event of the first step."
+  event: JSON
+  steps: JSON
+  expect: JSON
+  "Expected decision of the first step: Allow, Deny or Escalate."
+  expected: String
+  sourceYaml: String!
+  draft: Boolean!
+  todo: String
+  "The scenario file as written (YAML)."
+  text: String!
+}
+
+type Category {
+  path: [String!]!
+  name: String!
+  "Rules in this category and below."
+  count: Int!
+}
+
+type Coverage {
+  rules: Int!
+  real: Int!
+  draft: Int!
+  todo: Int!
+  withoutDoc: Int!
+  rows: [CoverageRow!]!
+}
+
+type CoverageRow {
+  id: ID!
+  category: [String!]!
+  realCount: Int!
+  draftCount: Int!
+  todoCount: Int!
+  hasDoc: Boolean!
+  needs: [String!]!
+}
+
+type ScenarioResult {
+  file: String!
+  name: String!
+  draft: Boolean!
+  passed: Boolean!
+  status: String!
+  error: String
+  steps: [StepResult!]!
+}
+
+type StepResult {
+  index: Int!
+  decision: Verdict!
+  expected: Verdict
+  determining: [String!]!
+  failures: [String!]!
+}
+
+type Trace {
+  event: JSON!
+  configs: [TraceConfig!]!
+  stages: [Stage!]!
+  decision: Verdict!
+  mode: Mode!
+}
+
+type TraceConfig {
+  dir: String!
+  hash: String!
+}
+
+"""
+A pipeline stage. Output shapes: signature {matches, categories, severity}, matchers {matched,
+models}, label {label}, context (the Cedar context), cedar {policies, decision, determining}.
+"""
+type Stage {
+  id: StageId!
+  label: String!
+  output: JSON!
+}
+
+type ReloadResult {
+  ok: Boolean!
+  rules: Int!
+  layout: String!
+  warnings: [String!]!
+}
+
+type Agent {
+  id: String!
+  provider: String!
+  platform: String!
+}
+
+type Run {
+  id: ID!
+  agent: Agent
+  startedAt: String!
+  lastAt: String!
+  eventCount: Int!
+  denyCount: Int!
+  items: [Event!]!
+}
+
+type RunConnection {
+  edges: [RunEdge!]!
+  pageInfo: PageInfo!
+}
+
+type RunEdge {
+  cursor: String!
+  node: Run!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+type Event {
+  agent: String
+  ruleIds: [ID!]!
+  runId: ID
+  projectPath: String
+  cwd: String
+  id: ID!
+  timestamp: String!
+  category: String!
+  type: String!
+  data: JSON!
+  decision: Decision
+}
+
+type Decision {
+  "The event this decision is about."
+  eventId: ID
+  runId: ID
+  projectPath: String
+  timestamp: String
+  decision: Verdict!
+  mode: String
+  policies: [PolicyRef!]!
+}
+
+type PolicyRef {
+  id: ID!
+  description: String!
+}
+
+type Health {
+  ok: Boolean!
+  home: String!
+  policies: String!
+  engine: Boolean!
+  registry: Registry!
+}
+
+type Registry {
+  layout: String!
+  metadataFiles: Int!
+  rules: Int!
+  warnings: [String!]!
+}
+
+type EventConnection {
+  edges: [EventEdge!]!
+  pageInfo: PageInfo!
+}
+
+type EventEdge {
+  cursor: String!
+  node: Event!
+}
+
+enum RuleMode {
+  ACTIVE
+  MONITOR
+  OFF
+}
+
+enum ModeSource {
+  DEFAULT
+  USER
+  PROJECT
+}
+
+type Project {
+  path: String!
+  name: String!
+  "git, jj or plain."
+  kind: String!
+  hasSondera: Boolean!
+  pinned: Boolean!
+  lastSeen: String
+  runs: Int!
+  denies: Int!
+}
+
+type RuleState {
+  ruleId: ID!
+  mode: RuleMode!
+  source: ModeSource!
+  locked: Boolean!
+  "Where the setting is stored, for example ~/.sondera/projects.toml."
+  savedIn: String
+}
+
+enum IncidentOutcome {
+  RETRIED_DIFFERENTLY
+  ASKED_USER
+  STOPPED
+  CONTINUED
+  UNKNOWN
+}
+
+"""
+One time a rule denied or escalated an action, or in monitor mode would have. Derived from the
+trajectories until the engine writes its own ledger.
+"""
+type Incident {
+  id: ID!
+  at: String!
+  rule: Rule!
+  "Every rule that decided this action together."
+  ruleIds: [ID!]!
+  decision: Decision!
+  mode: String!
+  project: Project
+  cwd: String
+  agent: String!
+  sessionId: String!
+  "shell, file-read, file-write, file-delete, web-fetch, prompt or result."
+  actionKind: String!
+  "The action as attempted (command, path, url), secrets redacted."
+  action: JSON!
+  "The text the agent was shown: how it was prevented."
+  reason: String!
+  "A bounded excerpt around the incident: the last user message and the assistant text before it."
+  conversation: [ConversationLine!]!
+  outcome: IncidentOutcome!
+  falsePositive: Boolean!
+}
+
+type ConversationLine {
+  role: String!
+  text: String!
+  at: String
+}
+
+type IncidentConnection {
+  edges: [IncidentEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type IncidentEdge {
+  cursor: String!
+  node: Incident!
+}
+
+"denies counts every Deny, including monitor-mode ones; monitorWouldDeny is the monitor-mode subset."
+type IncidentStats {
+  total: Int!
+  denies: Int!
+  escalations: Int!
+  monitorWouldDeny: Int!
+  perDay: [DayCount!]!
+  byProject: [ProjectCount!]!
+  lastAt: String
+}
+
+type DayCount {
+  day: String!
+  count: Int!
+}
+
+type ProjectCount {
+  path: String!
+  name: String!
+  count: Int!
+}

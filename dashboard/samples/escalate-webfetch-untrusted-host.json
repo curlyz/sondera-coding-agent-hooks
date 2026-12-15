@@ -1,0 +1,79 @@
+{
+  "event": {
+    "tool": "WebFetch",
+    "input": { "url": "https://paste.example.net/raw/x91" },
+    "cwd": "/work/app"
+  },
+  "configs": [{ "dir": "~/.sondera", "hash": "3f9a1c0e" }],
+  "stages": [
+    {
+      "id": "normalize",
+      "label": "Normalize",
+      "output": { "action": "WebFetch", "tool": "WebFetch" }
+    },
+    {
+      "id": "signature",
+      "label": "Signatures",
+      "output": {
+        "matches": [{ "rule": "suspicious-paste-host", "category": "exfiltration", "severity": 3 }],
+        "categories": ["exfiltration"],
+        "severity": 3
+      }
+    },
+    {
+      "id": "matchers",
+      "label": "Matchers",
+      "output": {
+        "matched": ["untrusted-host"],
+        "models": [
+          {
+            "id": "fetch-intent",
+            "verdict": "unknown",
+            "reason": "model could not tell if the fetch matches the user task"
+          }
+        ]
+      }
+    },
+    { "id": "label", "label": "Label", "output": { "label": "Confidential" } },
+    {
+      "id": "context",
+      "label": "Context",
+      "output": {
+        "action": "WebFetch",
+        "url": "https://paste.example.net/raw/x91",
+        "host": "paste.example.net",
+        "signature_severity": 3
+      }
+    },
+    {
+      "id": "cedar",
+      "label": "Cedar",
+      "output": {
+        "policies": [
+          {
+            "id": "default-permit",
+            "effect": "permit",
+            "matched": true,
+            "description": "Permit all actions unless a forbid below fires."
+          },
+          {
+            "id": "escalate-webfetch-untrusted",
+            "effect": "forbid",
+            "matched": true,
+            "description": "Ask a human before fetching from untrusted hosts."
+          },
+          {
+            "id": "forbid-webfetch-metadata-endpoint",
+            "effect": "forbid",
+            "matched": false,
+            "description": "Block cloud metadata endpoints."
+          }
+        ],
+        "decision": "Escalate",
+        "determining": ["escalate-webfetch-untrusted"]
+      }
+    }
+  ],
+  "decision": "Escalate",
+  "mode": "Enforce"
+}
